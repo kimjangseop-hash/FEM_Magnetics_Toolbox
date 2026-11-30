@@ -2,6 +2,7 @@
 import sys
 
 from pathlib import Path
+from peri_magnetics.models.bh_csv_normalizer import BHCSVNormalizer
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
@@ -327,6 +328,7 @@ class MainWindow(QMainWindow):
 
 
         self.selected_material_csv = None
+        self.bh_normalizer = BHCSVNormalizer()
 
 
         # 재료 데이터베이스 파일 경로
@@ -464,10 +466,51 @@ class MainWindow(QMainWindow):
             "CSV Files (*.csv)"
         )
 
-        if file_path:
-            self.selected_material_csv = file_path
+        if not file_path:
+            return
+
+        try:
+            source_path = Path(file_path)
+
+            normalized_path = (
+                Path(__file__).resolve().parents[1]
+                / "results"
+                / f"{source_path.stem}_normalized.csv"
+            )
+
+            result = self.bh_normalizer.normalize_csv(
+                source_path,
+                normalized_path
+            )
+
+            self.selected_material_csv = str(normalized_path)
+            
+            self.validate_material_csv()
+
             self.selected_csv_label.setText(
-                f"선택된 파일: {Path(file_path).name}"
+                f"선택된 파일: {source_path.name} (표준 형식 변환 완료)"
+            )
+
+            QMessageBox.information(
+                self,
+                "CSV 변환 완료",
+                f"B-H CSV 표준화가 완료되었습니다.\n\n"
+                f"온도: {result['temperatures']}℃\n"
+                f"데이터 행: {result['data_rows']}\n"
+                f"저장 위치: {normalized_path}"
+            )
+
+        except Exception as error:
+            self.selected_material_csv = None
+
+            self.selected_csv_label.setText(
+                "선택된 파일: 없음"
+            )
+
+            QMessageBox.critical(
+                self,
+                "CSV 변환 실패",
+                str(error)
             )
 
     
