@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -167,6 +168,15 @@ class BHCSVNormalizer:
         detected = self.detect_columns(df.columns)
 
         normalized_data = {}
+                # 원본 데이터 기본 검사
+        if df.empty:
+            raise ValueError("CSV 파일에 데이터가 없습니다.")
+
+        if len(df.columns) == 0:
+            raise ValueError("CSV 파일에 열이 없습니다.")
+
+        if df.isnull().any().any():
+            raise ValueError("CSV 파일에 빈 셀 또는 결측값이 있습니다.")
 
         for temperature in sorted(detected):
 
@@ -182,6 +192,36 @@ class BHCSVNormalizer:
                 df[b_info["column"]],
                 errors="raise"
             )
+                        # 숫자 및 무한대 값 검사
+            if not np.isfinite(h_values).all():
+                raise ValueError(
+                    f"{temperature:g}℃ H 데이터에 무한대 값이 있습니다."
+                )
+
+            if not np.isfinite(b_values).all():
+                raise ValueError(
+                    f"{temperature:g}℃ B 데이터에 무한대 값이 있습니다."
+                )
+                        # 음수 데이터 검사
+            if (h_values < 0).any():
+                raise ValueError(
+                    f"{temperature:g}℃ H 데이터에 음수 값이 있습니다."
+                )
+
+            if (b_values < 0).any():
+                raise ValueError(
+                    f"{temperature:g}℃ B 데이터에 음수 값이 있습니다."
+                )
+                        # H와 B 데이터 단조 증가 검사
+            if not h_values.is_monotonic_increasing:
+                raise ValueError(
+                    f"{temperature:g}℃ H 데이터가 단조 증가하지 않습니다."
+                )
+
+            if not b_values.is_monotonic_increasing:
+                raise ValueError(
+                    f"{temperature:g}℃ B 데이터가 단조 증가하지 않습니다."
+                )
 
             # 표준 단위로 변환
             normalized_data[
