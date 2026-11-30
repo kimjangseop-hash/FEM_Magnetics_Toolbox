@@ -377,6 +377,13 @@ class MainWindow(QMainWindow):
 
         # 선택한 재료 상세 정보 버튼
         detail_button = QPushButton("View Material Details")
+
+        edit_button = QPushButton("Edit Selected Material")
+        edit_button.clicked.connect(
+            self.edit_selected_material
+        )
+        layout.addWidget(edit_button)
+
         detail_button.setMinimumHeight(38)
         detail_button.clicked.connect(
             self.show_material_details
@@ -803,6 +810,128 @@ class MainWindow(QMainWindow):
             )
 
     
+    def edit_selected_material(self):
+
+        import csv
+        from pathlib import Path
+        from PySide6.QtWidgets import QInputDialog, QMessageBox
+
+        selected_rows = self.material_table.selectionModel().selectedRows()
+
+        if not selected_rows:
+            QMessageBox.warning(
+                self,
+                "알림",
+                "수정할 재료를 먼저 선택하세요."
+            )
+            return
+
+        row_index = selected_rows[0].row()
+        material_id = self.material_table.item(row_index, 0).text()
+
+        database_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        with open(
+            database_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+            rows = list(csv.DictReader(file))
+            fieldnames = [
+                "material_id",
+                "manufacturer",
+                "material_name",
+                "bh_data_file",
+                "available_temperatures_C",
+                "data_source",
+                "notes"
+            ]
+
+        target = next(
+            (
+                row for row in rows
+                if row["material_id"].lower() == material_id.lower()
+            ),
+            None
+        )
+
+        if target is None:
+            QMessageBox.warning(self, "오류", "재료 정보를 찾을 수 없습니다.")
+            return
+
+        manufacturer, accepted = QInputDialog.getText(
+            self,
+            "제조사 수정",
+            "제조사명:",
+            text=target["manufacturer"]
+        )
+
+        if not accepted:
+            return
+
+        material_name, accepted = QInputDialog.getText(
+            self,
+            "재료명 수정",
+            "재료명:",
+            text=target["material_name"]
+        )
+
+        if not accepted:
+            return
+
+        manufacturer = manufacturer.strip()
+        material_name = material_name.strip()
+
+        if not manufacturer or not material_name:
+            QMessageBox.warning(
+                self,
+                "입력 오류",
+                "제조사명과 재료명은 비워둘 수 없습니다."
+            )
+            return
+
+        duplicate_exists = any(
+            row is not target
+            and row["manufacturer"].strip().lower() == manufacturer.lower()
+            and row["material_name"].strip().lower() == material_name.lower()
+            for row in rows
+        )
+
+        if duplicate_exists:
+            QMessageBox.warning(
+                self,
+                "중복 오류",
+                "동일한 제조사와 재료명이 이미 등록되어 있습니다."
+            )
+            return
+
+        target["manufacturer"] = manufacturer
+        target["material_name"] = material_name
+
+        with open(
+            database_file,
+            "w",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+
+        self.refresh_material_table()
+
+        QMessageBox.information(
+            self,
+            "수정 완료",
+            "재료 정보가 수정되었습니다."
+        )
+
     def show_material_details(self):
 
         from pathlib import Path
