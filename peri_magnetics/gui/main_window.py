@@ -1,0 +1,997 @@
+
+import sys
+
+from pathlib import Path
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QPixmap
+from PySide6.QtWidgets import (
+    QApplication,
+    QMainWindow,
+    QWidget,
+    QLabel,
+    QVBoxLayout,
+    QHBoxLayout,
+    QPushButton,
+    QStackedWidget,
+    QFrame,
+    QTableWidget,
+    QTableWidgetItem,
+    QHeaderView,
+    QLineEdit,
+    QFileDialog,
+    QMessageBox,
+)
+
+
+class MainWindow(QMainWindow):
+
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("PERI Technology - Magnetics Design Tool")
+        self.resize(1200, 800)
+
+        self.create_main_ui()
+
+    def create_main_ui(self):
+
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+
+        main_layout = QHBoxLayout(central_widget)
+
+        # 왼쪽 메뉴 영역
+        menu_layout = QVBoxLayout()
+
+        logo_label = QLabel()
+
+        logo_path = Path(__file__).resolve().parent / "peri_logo.png"
+        logo = QPixmap(str(logo_path))
+
+        if not logo.isNull():
+            logo_label.setPixmap(
+                logo.scaled(
+                    220,
+                    80,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+        else:
+            logo_label.setText("PERI Technology")
+
+        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        menu_layout.addWidget(logo_label)
+
+        # 오른쪽 화면 전환 영역
+        self.pages = QStackedWidget()
+
+        self.menu_buttons = []
+
+        menu_names = [
+            "Dashboard",
+            "Material Database",
+            "Core Database",
+            "Inductor Design",
+            "DC Bias Analysis",
+            "Temperature Analysis",
+        ]
+
+        for index, menu_name in enumerate(menu_names):
+
+            button = QPushButton(menu_name)
+            button.setMinimumHeight(45)
+
+            button.clicked.connect(
+                lambda checked=False, page=index:
+                self.change_page(page)
+            )
+
+            menu_layout.addWidget(button)
+            self.menu_buttons.append(button)
+
+            if index == 0:
+                page = self.create_dashboard_page()
+            elif index == 1:
+                page = self.create_material_database_page()
+            else:
+                page = self.create_page(menu_name)
+            self.pages.addWidget(page)
+
+        menu_layout.addStretch()
+
+        main_layout.addLayout(menu_layout, 1)
+        main_layout.addWidget(self.pages, 4)
+
+        self.change_page(0)
+
+    
+    def create_dashboard_page(self):
+
+        page = QWidget()
+        layout = QVBoxLayout(page)
+
+        title = QLabel("Dashboard")
+        title.setStyleSheet(
+            "font-size: 28px; font-weight: bold; padding: 15px;"
+        )
+        layout.addWidget(title)
+
+        subtitle = QLabel(
+            "PERI Magnetics Design Tool - System Overview"
+        )
+        subtitle.setStyleSheet(
+            "font-size: 14px; color: gray; padding-left: 18px;"
+        )
+        layout.addWidget(subtitle)
+
+        # 등록된 자성재료 수 확인
+        material_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        material_count = 0
+
+        if material_file.exists():
+            import csv
+
+            with open(
+                material_file,
+                "r",
+                encoding="utf-8-sig",
+                newline=""
+            ) as file:
+                material_count = sum(1 for row in csv.DictReader(file))
+
+        # 현황 카드
+        card_layout = QHBoxLayout()
+
+        card_data = [
+            ("등록된 자성재료", f"{material_count}개"),
+            ("등록된 코어", "준비 중"),
+            ("최근 계산 이력", "기록 없음"),
+        ]
+
+        for card_title, card_value in card_data:
+
+            card = QFrame()
+            card.setFrameShape(QFrame.Shape.StyledPanel)
+            card.setStyleSheet(
+                "QFrame {"
+                "background-color: #F5F7FA;"
+                "border: 1px solid #DDE2E8;"
+                "border-radius: 8px;"
+                "}"
+            )
+
+            card_content = QVBoxLayout(card)
+
+            name_label = QLabel(card_title)
+            name_label.setStyleSheet(
+                "font-size: 14px; color: #555555; border: none;"
+            )
+
+            value_label = QLabel(card_value)
+            value_label.setStyleSheet(
+                "font-size: 25px; font-weight: bold;"
+                "color: #263B59; border: none;"
+            )
+
+            card_content.addWidget(name_label)
+            card_content.addWidget(value_label)
+
+            card_layout.addWidget(card)
+
+        layout.addLayout(card_layout)
+
+        info_title = QLabel("Analysis Modules")
+        info_title.setStyleSheet(
+            "font-size: 20px; font-weight: bold; padding: 20px 10px 5px;"
+        )
+        layout.addWidget(info_title)
+
+        info_text = QLabel(
+            "• Material Database - 자성재료 및 B-H 데이터 관리\n"
+            "• Core Database - 코어 형상 및 사양 관리\n"
+            "• Inductor Design - 인덕턴스, 권선수, 갭 설계\n"
+            "• DC Bias Analysis - 전류에 따른 인덕턴스 분석\n"
+            "• Temperature Analysis - 온도별 특성 비교"
+        )
+        info_text.setStyleSheet(
+            "font-size: 14px; line-height: 1.8; padding: 10px 18px;"
+        )
+
+        layout.addWidget(info_text)
+        layout.addStretch()
+
+        return page
+
+    
+    def create_material_database_page(self):
+
+        import csv
+
+        page = QWidget()
+        layout = QVBoxLayout(page)
+
+        title = QLabel("Material Database")
+        title.setStyleSheet(
+            "font-size: 28px; font-weight: bold; padding: 15px;"
+        )
+        layout.addWidget(title)
+
+        description = QLabel(
+            "Registered magnetic materials and B-H data"
+        )
+        description.setStyleSheet(
+            "font-size: 14px; color: gray; padding-left: 18px;"
+        )
+        layout.addWidget(description)
+
+        # 자성재료 검색 영역
+        search_layout = QHBoxLayout()
+
+        self.material_search_input = QLineEdit()
+        self.material_search_input.setPlaceholderText(
+            "Material ID / Manufacturer / Material Name 검색"
+        )
+
+        search_button = QPushButton("Search")
+        search_button.clicked.connect(
+            self.search_materials
+        )
+
+        reset_search_button = QPushButton("Show All")
+        reset_search_button.clicked.connect(
+            self.refresh_material_table
+        )
+
+        search_layout.addWidget(self.material_search_input)
+        search_layout.addWidget(search_button)
+        search_layout.addWidget(reset_search_button)
+
+        layout.addLayout(search_layout)
+
+        # 신규 자성재료 입력 영역
+        input_title = QLabel("Register New Material")
+        input_title.setStyleSheet(
+            "font-size: 20px; font-weight: bold; padding-top: 15px;"
+        )
+        layout.addWidget(input_title)
+
+        # 제조사명 입력
+        manufacturer_label = QLabel("Manufacturer")
+        self.manufacturer_input = QLineEdit()
+        self.manufacturer_input.setPlaceholderText(
+            "예: TDK, DMEGC, TAIYO YUDEN"
+        )
+
+        manufacturer_layout = QHBoxLayout()
+        manufacturer_layout.addWidget(manufacturer_label)
+        manufacturer_layout.addWidget(self.manufacturer_input)
+
+        layout.addLayout(manufacturer_layout)
+
+        # 재료명 입력
+        material_label = QLabel("Material Name")
+        self.material_name_input = QLineEdit()
+        self.material_name_input.setPlaceholderText(
+            "예: PC40, N87"
+        )
+
+        material_layout = QHBoxLayout()
+        material_layout.addWidget(material_label)
+        material_layout.addWidget(self.material_name_input)
+
+        layout.addLayout(material_layout)
+
+        # B-H CSV 파일 선택
+        self.selected_csv_label = QLabel("선택된 파일: 없음")
+
+        select_file_button = QPushButton("Select B-H CSV File")
+        select_file_button.setMinimumHeight(38)
+        select_file_button.clicked.connect(
+            self.select_material_csv
+        )
+
+        layout.addWidget(select_file_button)
+        layout.addWidget(self.selected_csv_label)
+
+                # B-H 데이터 검증 버튼
+        validate_button = QPushButton("Validate B-H Data")
+        validate_button.setMinimumHeight(38)
+        validate_button.clicked.connect(
+            self.validate_material_csv
+        )
+
+        layout.addWidget(validate_button)
+
+        self.validation_result_label = QLabel(
+            "검증 상태: 아직 검증하지 않았습니다."
+        )
+        layout.addWidget(self.validation_result_label)
+
+
+        # 신규 자성재료 등록 버튼
+        register_button = QPushButton("Register Material")
+        register_button.setMinimumHeight(42)
+        register_button.clicked.connect(
+            self.register_material
+        )
+
+        layout.addWidget(register_button)
+
+
+        self.selected_material_csv = None
+
+
+        # 재료 데이터베이스 파일 경로
+        database_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        # 등록 재료 목록
+        table = QTableWidget()
+        self.material_table = table
+        table.setColumnCount(5)
+
+        table.setHorizontalHeaderLabels([
+            "Material ID",
+            "Manufacturer",
+            "Material Name",
+            "Temperatures",
+            "Data Source",
+        ])
+
+        table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+
+        table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+
+        table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+
+        layout.addWidget(table)
+
+
+        # 선택한 자성재료 삭제 버튼
+        delete_button = QPushButton("Delete Selected Material")
+        delete_button.setMinimumHeight(38)
+        delete_button.clicked.connect(
+            self.delete_selected_material
+        )
+
+        layout.addWidget(delete_button)
+
+
+        # 선택한 재료 상세 정보 버튼
+        detail_button = QPushButton("View Material Details")
+        detail_button.setMinimumHeight(38)
+        detail_button.clicked.connect(
+            self.show_material_details
+        )
+
+        layout.addWidget(detail_button)
+
+        # CSV 데이터 읽기
+        if database_file.exists():
+
+            with open(
+                database_file,
+                "r",
+                encoding="utf-8-sig",
+                newline=""
+            ) as file:
+
+                reader = csv.DictReader(file)
+                materials = list(reader)
+
+            table.setRowCount(len(materials))
+
+            for row_index, material in enumerate(materials):
+
+                values = [
+                    material.get("material_id", ""),
+                    material.get("manufacturer", ""),
+                    material.get("material_name", ""),
+                    material.get("available_temperatures_C", ""),
+                    material.get("data_source", ""),
+                ]
+
+                for column_index, value in enumerate(values):
+
+                    item = QTableWidgetItem(str(value))
+
+                    table.setItem(
+                        row_index,
+                        column_index,
+                        item
+                    )
+
+            status_text = (
+                f"등록된 자성재료: {len(materials)}개"
+            )
+           
+            self.material_status_label = QLabel(status_text)
+            layout.addWidget(self.material_status_label)
+
+        else:
+
+            status_text = "재료 데이터베이스 파일을 찾을 수 없습니다."
+
+        status = QLabel(status_text)
+        status.setStyleSheet(
+            "font-size: 14px; padding: 10px; color: #263B59;"
+        )
+
+        layout.addWidget(status)
+        layout.addStretch()
+
+        return page
+
+    
+    def select_material_csv(self):
+
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Select B-H CSV File",
+            "",
+            "CSV Files (*.csv)"
+        )
+
+        if file_path:
+            self.selected_material_csv = file_path
+            self.selected_csv_label.setText(
+                f"선택된 파일: {Path(file_path).name}"
+            )
+
+    
+    def validate_material_csv(self):
+
+        if not self.selected_material_csv:
+            self.validation_result_label.setText(
+                "검증 실패: 먼저 CSV 파일을 선택하세요."
+            )
+            return
+
+        try:
+            import pandas as pd
+            from peri_magnetics.models.bh_interpolation import BHInterpolator
+
+            bh_model = BHInterpolator(
+                csv_path=self.selected_material_csv
+            )
+
+            validation_df = pd.read_csv(
+                self.selected_material_csv,
+                encoding="cp949"
+            )
+
+            if validation_df.empty:
+                raise ValueError("CSV 데이터가 비어 있습니다.")
+
+            self.validation_result_label.setText(
+                "검증 완료: PASS | "
+                f"데이터 행: {len(validation_df)} | "
+                f"온도: {bh_model.temperatures}℃"
+            )
+
+        except Exception as error:
+            self.validation_result_label.setText(
+                f"검증 실패: {error}"
+            )
+
+    
+    def register_material(self):
+
+        from pathlib import Path
+        import csv
+        import shutil
+        import re
+
+        manufacturer = self.manufacturer_input.text().strip()
+        material_name = self.material_name_input.text().strip()
+
+        if not manufacturer or not material_name:
+            self.validation_result_label.setText(
+                "등록 실패: 제조사명과 재료명을 입력하세요."
+            )
+            return
+
+        if not self.selected_material_csv:
+            self.validation_result_label.setText(
+                "등록 실패: B-H CSV 파일을 선택하세요."
+            )
+            return
+
+        if not self.validation_result_label.text().startswith(
+            "검증 완료: PASS"
+        ):
+            self.validation_result_label.setText(
+                "등록 실패: 먼저 B-H 데이터 검증을 실행하세요."
+            )
+            return
+
+        try:
+            data_dir = (
+                Path(__file__).resolve().parents[1] / "data"
+            )
+            materials_dir = data_dir / "materials"
+            database_file = materials_dir / "material_database.csv"
+
+            safe_manufacturer = re.sub(
+                r"[^A-Za-z0-9_-]", "_", manufacturer
+            )
+            safe_material = re.sub(
+                r"[^A-Za-z0-9_-]", "_", material_name
+            )
+
+            material_id = (
+                f"{safe_manufacturer}_{safe_material}".lower()
+            )
+
+            with open(
+                database_file,
+                "r",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                reader = csv.DictReader(file)
+                rows = list(reader)
+                fieldnames = reader.fieldnames
+
+            
+            duplicate_exists = any(
+                row["material_id"].strip().lower()
+                == material_id.lower()
+                or (
+                    row["manufacturer"].strip().lower()
+                    == manufacturer.lower()
+                    and row["material_name"].strip().lower()
+                    == material_name.lower()
+                )
+                for row in rows
+            )
+
+            if duplicate_exists:
+                raise ValueError(
+                    "이미 등록된 제조사 또는 재료명입니다."
+                )
+
+
+            destination_dir = materials_dir / safe_manufacturer
+            destination_dir.mkdir(parents=True, exist_ok=True)
+
+            source_file = Path(self.selected_material_csv)
+            destination_file = (
+                destination_dir / f"{safe_material}.csv"
+            )
+
+            if destination_file.exists():
+                raise ValueError(
+                    "같은 이름의 B-H 데이터 파일이 이미 존재합니다."
+                )
+
+            shutil.copy2(source_file, destination_file)
+
+            import pandas as pd
+
+            df = pd.read_csv(
+                destination_file,
+                encoding="cp949"
+            )
+
+            temperatures = sorted({
+                float(match.group(1))
+                for column in df.columns
+                if (match := re.match(
+                    r"^H\s*(-?\d+(?:\.\d+)?)℃\s*\(A/m\)$",
+                    column
+                ))
+            })
+
+            if not temperatures:
+                raise ValueError("온도 데이터를 찾을 수 없습니다.")
+
+            relative_path = destination_file.relative_to(
+                materials_dir
+            ).as_posix()
+
+            new_row = {
+                "material_id": material_id,
+                "manufacturer": manufacturer,
+                "material_name": material_name,
+                "bh_data_file": relative_path,
+                "available_temperatures_C": ";".join(
+                    str(int(t)) if t.is_integer() else str(t)
+                    for t in temperatures
+                ),
+                "data_source": "manufacturer_table_derived",
+                "notes": "Registered through PERI Magnetics GUI"
+            }
+
+            rows.append(new_row)
+
+            with open(
+                database_file,
+                "w",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=fieldnames
+                )
+                writer.writeheader()
+                writer.writerows(rows)
+
+            self.validation_result_label.setText(
+                f"등록 완료: {material_id}"
+            )
+
+            self.refresh_material_table()
+
+        except Exception as error:
+            self.validation_result_label.setText(
+                f"등록 실패: {error}"
+            )
+
+    
+    def refresh_material_table(self):
+
+        import csv
+        from pathlib import Path
+
+        database_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        with open(
+            database_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+            rows = list(csv.DictReader(file))
+
+        self.material_table.setRowCount(len(rows))
+
+        for row_index, row in enumerate(rows):
+
+            values = [
+                row["material_id"],
+                row["manufacturer"],
+                row["material_name"],
+                row["available_temperatures_C"],
+                row["data_source"]
+            ]
+
+            for column_index, value in enumerate(values):
+                self.material_table.setItem(
+                    row_index,
+                    column_index,
+                    QTableWidgetItem(value)
+                )
+
+        self.material_status_label.setText(
+            f"등록된 자성재료: {len(rows)}개"
+        )
+
+    
+    def delete_selected_material(self):
+
+        import csv
+        from pathlib import Path
+
+        selected_rows = self.material_table.selectionModel().selectedRows()
+
+        if not selected_rows:
+            QMessageBox.warning(
+                self,
+                "Delete Material",
+                "삭제할 재료를 먼저 선택하세요."
+            )
+            return
+
+        row_index = selected_rows[0].row()
+
+        material_id = self.material_table.item(
+            row_index, 0
+        ).text()
+
+        if material_id.strip().lower() == "tdk_pc40":
+            QMessageBox.warning(
+                self,
+                "Delete Material",
+                "기본 재료인 TDK_PC40은 삭제할 수 없습니다."
+            )
+            return
+
+        answer = QMessageBox.question(
+            self,
+            "Confirm Delete",
+            f"{material_id} 재료를 삭제하시겠습니까?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            materials_dir = (
+                Path(__file__).resolve().parents[1]
+                / "data"
+                / "materials"
+            )
+
+            database_file = materials_dir / "material_database.csv"
+
+            with open(
+                database_file,
+                "r",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                reader = csv.DictReader(file)
+                fieldnames = reader.fieldnames
+                rows = list(reader)
+
+            target = next(
+                (
+                    row for row in rows
+                    if row["material_id"].strip().lower()
+                    == material_id.strip().lower()
+                ),
+                None
+            )
+
+            if target is None:
+                raise ValueError("데이터베이스에서 재료를 찾을 수 없습니다.")
+
+            remaining_rows = [
+                row for row in rows
+                if row["material_id"].strip().lower()
+                != material_id.strip().lower()
+            ]
+
+            with open(
+                database_file,
+                "w",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=fieldnames
+                )
+                writer.writeheader()
+                writer.writerows(remaining_rows)
+
+            csv_file = materials_dir / target["bh_data_file"]
+            if csv_file.exists():
+                csv_file.unlink()
+
+            self.refresh_material_table()
+
+            QMessageBox.information(
+                self,
+                "Delete Material",
+                f"{material_id} 재료가 삭제되었습니다."
+            )
+
+        except Exception as error:
+            QMessageBox.critical(
+                self,
+                "Delete Error",
+                f"재료 삭제 실패: {error}"
+            )
+
+    
+    def show_material_details(self):
+
+        from pathlib import Path
+        import csv
+
+        selected_rows = self.material_table.selectionModel().selectedRows()
+
+        if not selected_rows:
+            QMessageBox.warning(
+                self,
+                "Material Details",
+                "상세 정보를 확인할 재료를 먼저 선택하세요."
+            )
+            return
+
+        row_index = selected_rows[0].row()
+
+        material_id = self.material_table.item(
+            row_index, 0
+        ).text()
+
+        materials_dir = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+        )
+
+        database_file = materials_dir / "material_database.csv"
+
+        try:
+            with open(
+                database_file,
+                "r",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                rows = list(csv.DictReader(file))
+
+            material = next(
+                (
+                    row for row in rows
+                    if row["material_id"].strip().lower()
+                    == material_id.strip().lower()
+                ),
+                None
+            )
+
+            if material is None:
+                raise ValueError("재료 정보를 찾을 수 없습니다.")
+
+            csv_path = (
+                materials_dir / material["bh_data_file"]
+            )
+
+            details = (
+                f"Material ID: {material['material_id']}\n"
+                f"Manufacturer: {material['manufacturer']}\n"
+                f"Material Name: {material['material_name']}\n"
+                f"Available Temperatures: "
+                f"{material['available_temperatures_C']} ℃\n"
+                f"Data Source: {material['data_source']}\n"
+                f"B-H CSV File: {csv_path}\n"
+                f"File Exists: {csv_path.exists()}"
+            )
+
+            QMessageBox.information(
+                self,
+                "Material Details",
+                details
+            )
+
+        except Exception as error:
+            QMessageBox.critical(
+                self,
+                "Material Details Error",
+                str(error)
+            )
+    
+    def search_materials(self):
+
+        keyword = self.material_search_input.text().strip().lower()
+
+        if not keyword:
+            self.refresh_material_table()
+            return
+
+        import csv
+        from pathlib import Path
+
+        database_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        with open(
+            database_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+            rows = list(csv.DictReader(file))
+
+        filtered_rows = [
+            row for row in rows
+            if keyword in row["material_id"].lower()
+            or keyword in row["manufacturer"].lower()
+            or keyword in row["material_name"].lower()
+        ]
+
+        self.material_table.setRowCount(len(filtered_rows))
+
+        for row_index, row in enumerate(filtered_rows):
+
+            values = [
+                row["material_id"],
+                row["manufacturer"],
+                row["material_name"],
+                row["available_temperatures_C"],
+                row["data_source"]
+            ]
+
+            for column_index, value in enumerate(values):
+                self.material_table.setItem(
+                    row_index,
+                    column_index,
+                    QTableWidgetItem(value)
+                )
+
+        self.material_status_label.setText(
+            f"검색 결과: {len(filtered_rows)}개"
+        )
+
+    def create_page(self, page_name):
+
+        page = QWidget()
+        layout = QVBoxLayout(page)
+
+        title = QLabel(page_name)
+        title.setStyleSheet(
+            "font-size: 28px; font-weight: bold; padding: 15px;"
+        )
+
+        description = QLabel(
+            "PERI Magnetics Design and Analysis"
+        )
+
+        description.setStyleSheet(
+            "font-size: 14px; color: gray; padding-left: 18px;"
+        )
+
+        layout.addWidget(title)
+        layout.addWidget(description)
+
+        layout.addStretch()
+
+        return page
+
+    def change_page(self, index):
+
+        self.pages.setCurrentIndex(index)
+
+        for button_index, button in enumerate(self.menu_buttons):
+
+            if button_index == index:
+                button.setStyleSheet(
+                    "background-color: #263B59;"
+                    "color: white;"
+                    "font-weight: bold;"
+                    "padding: 8px;"
+                )
+            else:
+                button.setStyleSheet(
+                    "background-color: #F0F2F5;"
+                    "color: #222222;"
+                    "padding: 8px;"
+                )
+
+
+def main():
+
+    app = QApplication(sys.argv)
+
+    window = MainWindow()
+    window.show()
+
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
