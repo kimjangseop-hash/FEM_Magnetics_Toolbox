@@ -59,11 +59,16 @@ class BHCSVNormalizer:
         )
 
     def detect_columns(self, columns):
-        """열 이름에서 온도별 H와 B 데이터 열 및 단위를 찾는다."""
+        """제조사별 열 이름에서 온도, H/B 종류 및 단위를 찾는다."""
         detected = {}
 
         for column in columns:
             name = self.normalize_column_name(column)
+            name = re.sub(r"[\s_\-]+", "", name)
+
+            # 온도 표기 정규화
+            name = name.replace("degc", "c")
+            name = name.replace("degreec", "c")
 
             temperature_match = re.search(
                 r"(\d+(?:\.\d+)?)c",
@@ -83,20 +88,42 @@ class BHCSVNormalizer:
 
                 temperature = float(temperature_match.group(1))
 
+            # H 데이터 열 판별
+            h_keywords = (
+                "magneticfield",
+                "fieldstrength",
+                "magnetizingforce",
+                "magnetisingforce",
+                "magneticintensity",
+                "magnetizingfield",
+                "magnetisingfield",
+            )
+
             is_h = (
                 name.startswith("h")
-                or "magneticfield" in name
-                or "fieldstrength" in name
+                or any(keyword in name for keyword in h_keywords)
+            )
+
+            # B 데이터 열 판별
+            b_keywords = (
+                "fluxdensity",
+                "magneticfluxdensity",
+                "magneticinduction",
+                "induction",
             )
 
             is_b = (
                 name.startswith("b")
-                or "fluxdensity" in name
-                or "magneticfluxdensity" in name
+                or any(keyword in name for keyword in b_keywords)
             )
 
             if not is_h and not is_b:
                 continue
+
+            if is_h and is_b:
+                raise ValueError(
+                    f"열 종류를 명확하게 구분할 수 없습니다: {column}"
+                )
 
             detected.setdefault(temperature, {})
 
@@ -127,7 +154,6 @@ class BHCSVNormalizer:
             )
 
         return detected
-
     def normalize_csv(self, source_file, output_file):
         """원본 CSV를 PERI 표준 CSV 형식으로 변환한다."""
         source_file = Path(source_file)
