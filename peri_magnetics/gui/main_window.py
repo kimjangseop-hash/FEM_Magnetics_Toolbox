@@ -379,6 +379,13 @@ class MainWindow(QMainWindow):
         detail_button = QPushButton("View Material Details")
 
         edit_button = QPushButton("Edit Selected Material")
+
+        replace_csv_button = QPushButton("Replace B-H CSV File")
+        replace_csv_button.clicked.connect(
+            self.replace_material_csv
+        )
+        layout.addWidget(replace_csv_button)
+
         edit_button.clicked.connect(
             self.edit_selected_material
         )
@@ -931,6 +938,189 @@ class MainWindow(QMainWindow):
             "수정 완료",
             "재료 정보가 수정되었습니다."
         )
+
+    
+    def replace_material_csv(self):
+
+        import csv
+        import re
+        import shutil
+        import os
+        from pathlib import Path
+        from PySide6.QtWidgets import QFileDialog, QMessageBox
+        from peri_magnetics.models.bh_interpolation import BHInterpolator
+
+        selected_rows = self.material_table.selectionModel().selectedRows()
+
+        if not selected_rows:
+            QMessageBox.warning(
+                self,
+                "알림",
+                "B-H 파일을 교체할 재료를 먼저 선택하세요."
+            )
+            return
+
+        row_index = selected_rows[0].row()
+        material_id = self.material_table.item(row_index, 0).text()
+
+        database_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_database.csv"
+        )
+
+        with open(
+            database_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+            reader = csv.DictReader(file)
+            fieldnames = reader.fieldnames
+            rows = list(reader)
+
+        target = next(
+            (
+                row for row in rows
+                if row["material_id"].lower() == material_id.lower()
+            ),
+            None
+        )
+
+        if target is None:
+            QMessageBox.warning(
+                self,
+                "오류",
+                "재료 정보를 찾을 수 없습니다."
+            )
+            return
+
+        source_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "새 B-H CSV 파일 선택",
+            "",
+            "CSV Files (*.csv)"
+        )
+
+        if not source_path:
+            return
+
+        source_file = Path(source_path)
+
+        try:
+            new_bh_model = BHInterpolator(
+                csv_path=str(source_file)
+            )
+
+            temperatures = sorted(new_bh_model.temperatures)
+
+            if not temperatures:
+                raise ValueError("온도별 B-H 데이터가 없습니다.")
+
+            destination_file = (
+                database_file.parent
+                / target["bh_data_file"]
+            )
+
+            if not destination_file.exists():
+                raise FileNotFoundError(
+                    "기존 B-H 데이터 파일을 찾을 수 없습니다."
+                )
+
+
+            temp_file = destination_file.with_name(
+                destination_file.name + ".tmp"
+            )
+
+            database_temp_file = database_file.with_name(
+                database_file.name + ".tmp"
+            )
+
+            backup_file = destination_file.with_name(
+                destination_file.name + ".bak"
+            )
+
+            try:
+                # 기존 B-H 파일 백업
+                shutil.copy2(destination_file, backup_file)
+
+                # 새 B-H 파일 임시 복사
+                shutil.copy2(source_file, temp_file)
+
+                # 온도 정보 갱신
+                target["available_temperatures_C"] = ";".join(
+                    f"{temperature:g}"
+                    for temperature in temperatures
+                )
+
+                # 데이터베이스 임시 파일 작성
+                with open(
+                    database_temp_file,
+                    "w",
+                    newline="",
+                    encoding="utf-8-sig"
+                ) as file:
+                    writer = csv.DictWriter(
+                        file,
+                        fieldnames=fieldnames
+                    )
+                    writer.writeheader()
+                    writer.writerows(rows)
+
+                # B-H 파일 교체
+                os.replace(temp_file, destination_file)
+
+                try:
+                    # 데이터베이스 파일 교체
+                    os.replace(database_temp_file, database_file)
+
+                except Exception:
+                    # 데이터베이스 교체 실패 시 기존 B-H 파일 복원
+                    shutil.copy2(backup_file, destination_file)
+                    backup_file.unlink()
+                    raise
+
+                # 모든 교체 성공 시 백업 삭제
+                backup_file.unlink()
+
+            except Exception:
+                # 오류 발생 시 백업 파일이 있으면 원본 복원
+                if backup_file.exists():
+                    try:
+                        shutil.copy2(backup_file, destination_file)
+                        backup_file.unlink()
+                    except Exception:
+                        pass
+
+                raise
+
+            finally:
+                # 임시 파일 정리
+                if temp_file.exists():
+                    temp_file.unlink()
+
+                if database_temp_file.exists():
+                    database_temp_file.unlink()
+
+
+            self.refresh_material_table()
+
+            QMessageBox.information(
+                self,
+                "교체 완료",
+                "B-H CSV 파일이 교체되었습니다.\n"
+                f"적용 온도: {temperatures}℃"
+            )
+
+        except Exception as error:
+            QMessageBox.critical(
+                self,
+                "교체 실패",
+                str(error)
+            )
+
+
 
     def show_material_details(self):
 
