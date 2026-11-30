@@ -471,6 +471,7 @@ class MainWindow(QMainWindow):
             )
 
     
+    
     def validate_material_csv(self):
 
         if not self.selected_material_csv:
@@ -481,12 +482,12 @@ class MainWindow(QMainWindow):
 
         try:
             import pandas as pd
+            import numpy as np
+            import re
+
             from peri_magnetics.models.bh_interpolation import BHInterpolator
 
-            bh_model = BHInterpolator(
-                csv_path=self.selected_material_csv
-            )
-
+            # B-H 데이터 파일 읽기
             validation_df = pd.read_csv(
                 self.selected_material_csv,
                 encoding="cp949"
@@ -495,16 +496,88 @@ class MainWindow(QMainWindow):
             if validation_df.empty:
                 raise ValueError("CSV 데이터가 비어 있습니다.")
 
+            if len(validation_df) < 2:
+                raise ValueError("B-H 데이터는 최소 2행 이상이어야 합니다.")
+
+            # B-H 보간 모델 생성 및 온도 확인
+            bh_model = BHInterpolator(
+                csv_path=self.selected_material_csv
+            )
+
+            checked_temperatures = []
+
+            # 온도별 H, B 열 검사
+            for temperature in bh_model.temperatures:
+
+                h_column = f"H {temperature:g}℃ (A/m)"
+                b_column = f"B {temperature:g}℃ (T)"
+
+                if h_column not in validation_df.columns:
+                    raise ValueError(f"H 데이터 열이 없습니다: {h_column}")
+
+                if b_column not in validation_df.columns:
+                    raise ValueError(f"B 데이터 열이 없습니다: {b_column}")
+
+                # 숫자 형식 검사
+                h_values = pd.to_numeric(
+                    validation_df[h_column],
+                    errors="coerce"
+                )
+
+                b_values = pd.to_numeric(
+                    validation_df[b_column],
+                    errors="coerce"
+                )
+
+                # 빈 셀 및 숫자가 아닌 값 검사
+                if h_values.isna().any() or b_values.isna().any():
+                    raise ValueError(
+                        f"{temperature:g}℃ 데이터에 빈 셀 또는 숫자가 아닌 값이 있습니다."
+                    )
+
+                # 무한대 및 NaN 검사
+                if not np.isfinite(h_values).all():
+                    raise ValueError(
+                        f"{temperature:g}℃ H 데이터에 유효하지 않은 값이 있습니다."
+                    )
+
+                if not np.isfinite(b_values).all():
+                    raise ValueError(
+                        f"{temperature:g}℃ B 데이터에 유효하지 않은 값이 있습니다."
+                    )
+
+                # 음수 검사
+                if (h_values < 0).any() or (b_values < 0).any():
+                    raise ValueError(
+                        f"{temperature:g}℃ 데이터에 음수 값이 있습니다."
+                    )
+
+                # H 단조 증가 검사
+                if not h_values.is_monotonic_increasing:
+                    raise ValueError(
+                        f"{temperature:g}℃ H 데이터가 단조 증가하지 않습니다."
+                    )
+
+                # B 단조 증가 검사
+                if not b_values.is_monotonic_increasing:
+                    raise ValueError(
+                        f"{temperature:g}℃ B 데이터가 단조 증가하지 않습니다."
+                    )
+
+                checked_temperatures.append(temperature)
+
             self.validation_result_label.setText(
                 "검증 완료: PASS | "
                 f"데이터 행: {len(validation_df)} | "
-                f"온도: {bh_model.temperatures}℃"
+                f"온도: {checked_temperatures}℃ | "
+                "숫자/결측값/음수/단조 증가 검사 통과"
             )
 
         except Exception as error:
             self.validation_result_label.setText(
                 f"검증 실패: {error}"
             )
+
 
     
     def register_material(self):
