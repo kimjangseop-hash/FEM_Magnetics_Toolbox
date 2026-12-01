@@ -290,41 +290,59 @@ class MainWindow(QMainWindow):
 
         layout.addLayout(material_layout)
 
-        # B-H CSV 파일 선택
-        self.selected_csv_label = QLabel("선택된 파일: 없음")
+        # B-H CSV 파일 및 등록 버튼 영역
+
+        file_action_layout = QHBoxLayout()
+
+        # 첫 번째 영역: CSV 파일 선택 버튼 + 파일 상태
+        select_file_layout = QVBoxLayout()
 
         select_file_button = QPushButton("Select B-H CSV File")
-        select_file_button.setMinimumHeight(38)
+        select_file_button.setMinimumHeight(36)
         select_file_button.clicked.connect(
             self.select_material_csv
         )
 
-        layout.addWidget(select_file_button)
-        layout.addWidget(self.selected_csv_label)
+        self.selected_csv_label = QLabel("선택된 파일: 없음")
 
-                # B-H 데이터 검증 버튼
+        select_file_layout.addWidget(select_file_button)
+        select_file_layout.addWidget(self.selected_csv_label)
+
+        # 두 번째 영역: 데이터 검증 버튼 + 검증 상태
+        validate_layout = QVBoxLayout()
+
         validate_button = QPushButton("Validate B-H Data")
-        validate_button.setMinimumHeight(38)
+        validate_button.setMinimumHeight(36)
         validate_button.clicked.connect(
             self.validate_material_csv
         )
 
-        layout.addWidget(validate_button)
-
         self.validation_result_label = QLabel(
             "검증 상태: 아직 검증하지 않았습니다."
         )
-        layout.addWidget(self.validation_result_label)
 
+        validate_layout.addWidget(validate_button)
+        validate_layout.addWidget(self.validation_result_label)
 
-        # 신규 자성재료 등록 버튼
+        # 세 번째 영역: 신규 재료 등록 버튼
+        register_layout = QVBoxLayout()
+
         register_button = QPushButton("Register Material")
-        register_button.setMinimumHeight(42)
+        register_button.setMinimumHeight(36)
         register_button.clicked.connect(
             self.register_material
         )
 
-        layout.addWidget(register_button)
+        register_layout.addWidget(register_button)
+        register_layout.addWidget(QLabel(""))
+
+        # 세 영역을 가로로 배치
+        file_action_layout.addLayout(select_file_layout, 1)
+        file_action_layout.addLayout(validate_layout, 1)
+        file_action_layout.addLayout(register_layout, 1)
+
+        layout.addLayout(file_action_layout)
+
 
 
         self.selected_material_csv = None
@@ -338,6 +356,44 @@ class MainWindow(QMainWindow):
             / "materials"
             / "material_database.csv"
         )
+
+                # 자성재료 관리 버튼 영역
+        management_layout = QHBoxLayout()
+
+        # 선택한 자성재료 삭제 버튼
+        delete_button = QPushButton("Delete Selected Material")
+        delete_button.setMinimumHeight(30)
+        delete_button.clicked.connect(
+            self.delete_selected_material
+        )
+
+        # B-H CSV 파일 교체 버튼
+        replace_csv_button = QPushButton("Replace B-H CSV File")
+        replace_csv_button.setMinimumHeight(30)
+        replace_csv_button.clicked.connect(
+            self.replace_material_csv
+        )
+
+        # 선택한 재료 수정 버튼
+        edit_button = QPushButton("Edit Selected Material")
+        edit_button.setMinimumHeight(30)
+        edit_button.clicked.connect(
+            self.edit_selected_material
+        )
+
+        # 재료 상세 정보 버튼
+        detail_button = QPushButton("View Material Details")
+        detail_button.setMinimumHeight(30)
+        detail_button.clicked.connect(
+            self.show_material_details
+        )
+
+        management_layout.addWidget(delete_button)
+        management_layout.addWidget(replace_csv_button)
+        management_layout.addWidget(edit_button)
+        management_layout.addWidget(detail_button)
+
+        layout.addLayout(management_layout)
 
         # 등록 재료 목록
         table = QTableWidget()
@@ -365,40 +421,6 @@ class MainWindow(QMainWindow):
         )
 
         layout.addWidget(table)
-
-
-        # 선택한 자성재료 삭제 버튼
-        delete_button = QPushButton("Delete Selected Material")
-        delete_button.setMinimumHeight(38)
-        delete_button.clicked.connect(
-            self.delete_selected_material
-        )
-
-        layout.addWidget(delete_button)
-
-
-        # 선택한 재료 상세 정보 버튼
-        detail_button = QPushButton("View Material Details")
-
-        edit_button = QPushButton("Edit Selected Material")
-
-        replace_csv_button = QPushButton("Replace B-H CSV File")
-        replace_csv_button.clicked.connect(
-            self.replace_material_csv
-        )
-        layout.addWidget(replace_csv_button)
-
-        edit_button.clicked.connect(
-            self.edit_selected_material
-        )
-        layout.addWidget(edit_button)
-
-        detail_button.setMinimumHeight(38)
-        detail_button.clicked.connect(
-            self.show_material_details
-        )
-
-        layout.addWidget(detail_button)
 
         # CSV 데이터 읽기
         if database_file.exists():
