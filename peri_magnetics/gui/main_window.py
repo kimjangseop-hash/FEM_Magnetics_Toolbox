@@ -6,6 +6,7 @@ from pathlib import Path
 from peri_magnetics.models.bh_csv_normalizer import BHCSVNormalizer
 from peri_magnetics.models.manufacturer_database import ManufacturerDatabase
 from peri_magnetics.models.core_database import CoreDatabase
+from peri_magnetics.models.material_database import MaterialDatabase
 
 
 
@@ -48,6 +49,7 @@ class MainWindow(QMainWindow):
 
         self.manufacturer_db = ManufacturerDatabase()
         self.core_db = CoreDatabase()
+        self.material_db = MaterialDatabase()
         print("Loaded file:", core_module.__file__)
         print("Available methods:", [
             name for name in dir(self.core_db)
@@ -2175,7 +2177,7 @@ class MainWindow(QMainWindow):
         def refresh_material_table():
 
             mappings = self.core_db.get_core_materials(core_id)
-            materials = self.core_db.material_db.load_materials()
+            materials = self.material_db.load_materials()
 
             material_table.setRowCount(0)
 
@@ -2214,7 +2216,7 @@ class MainWindow(QMainWindow):
 
         def open_add_material_dialog():
 
-            materials = self.core_db.material_db.load_materials()
+            materials = self.material_db.load_materials()
 
             material_dialog = QDialog(dialog)
             material_dialog.setWindowTitle("Add Material")
