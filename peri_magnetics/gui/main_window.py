@@ -2588,6 +2588,8 @@ class MainWindow(QMainWindow):
             "RM",
         ])
 
+        
+
         # Nominal Size
         size_input = QLineEdit()
         size_input.setPlaceholderText("Enter nominal size")
@@ -2639,6 +2641,44 @@ class MainWindow(QMainWindow):
         drawing_layout = QVBoxLayout()
         drawing_title = QLabel("Core Drawing")
         drawing_layout.addWidget(drawing_title)
+
+        # Core Drawing Preview
+        drawing_image = QLabel()
+        drawing_image.setFixedSize(350, 300)
+        drawing_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        drawing_image.setScaledContents(False)
+
+        drawing_layout.addWidget(drawing_image)
+
+        # Update Core Drawing by Geometry
+        def update_core_drawing(geometry):
+
+            drawing_path = (
+                Path(__file__).resolve().parent.parent
+                / "data"
+                / "cores"
+                / "drawings"
+                / f"{geometry}.png"
+            )
+
+            pixmap = QPixmap(str(drawing_path))
+
+            if not pixmap.isNull():
+                drawing_image.setPixmap(
+                    pixmap.scaled(
+                        drawing_image.size(),
+                        Qt.AspectRatioMode.KeepAspectRatio,
+                        Qt.TransformationMode.SmoothTransformation
+                    )
+                )
+            else:
+                drawing_image.clear()
+
+        geometry_combo.currentTextChanged.connect(
+            update_core_drawing
+        )
+
+        update_core_drawing(geometry_combo.currentText())
 
         # Right: Core Dimensions
         dimension_layout = QVBoxLayout()
