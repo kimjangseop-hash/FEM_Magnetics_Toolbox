@@ -2205,10 +2205,13 @@ class MainWindow(QMainWindow):
                 ]
 
                 for column, value in enumerate(values):
+                    cell = QTableWidgetItem(str(value))
+                    cell.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
                     material_table.setItem(
                         table_row,
                         column,
-                        QTableWidgetItem(str(value))
+                        cell
                     )
 
         # Add Material
