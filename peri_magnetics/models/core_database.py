@@ -287,6 +287,34 @@ class CoreDatabase:
 
         return target
 
+    def set_core_material_default(self, core_id, material_id):
+
+        target = None
+
+        for material in self.core_materials:
+
+            if (
+                material["core_id"] == core_id
+                and material["material_id"] == material_id
+            ):
+                target = material
+
+        if target is None:
+            raise ValueError("Material mapping not found.")
+
+        for material in self.core_materials:
+
+            if material["core_id"] == core_id:
+
+                if material["material_id"] == material_id:
+                    material["is_default"] = "1"
+                else:
+                    material["is_default"] = "0"
+
+        self.save_core_materials()
+
+        return target
+
     def add_core(
         self,
         core_type,

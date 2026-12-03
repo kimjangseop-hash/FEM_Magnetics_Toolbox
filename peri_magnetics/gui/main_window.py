@@ -2340,6 +2340,42 @@ class MainWindow(QMainWindow):
         remove_button.clicked.connect(remove_selected_material)
         layout.addWidget(remove_button)
 
+                # Set Default Material
+        default_button = QPushButton("Set as Default Material")
+
+        def set_default_material():
+
+            selected = material_table.selectionModel().selectedRows()
+
+            if not selected:
+                QMessageBox.information(
+                    dialog,
+                    "Information",
+                    "Please select a material first."
+                )
+                return
+
+            selected_row = selected[0].row()
+            material_id = material_table.item(selected_row, 0).text()
+
+            try:
+                self.core_db.set_core_material_default(
+                    core_id,
+                    material_id
+                )
+
+                refresh_material_table()
+
+            except Exception as error:
+                QMessageBox.warning(
+                    dialog,
+                    "Warning",
+                    f"Failed to change default material: {error}"
+                )
+
+        default_button.clicked.connect(set_default_material)
+        layout.addWidget(default_button)
+
         refresh_material_table()
 
         dialog.exec()
