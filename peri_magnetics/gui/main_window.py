@@ -2037,7 +2037,7 @@ class MainWindow(QMainWindow):
 
         dialog = QDialog(self)
         dialog.setWindowTitle("Core Details")
-        dialog.resize(750, 730)
+        dialog.resize(750, 850)
 
         layout = QVBoxLayout(dialog)
 
@@ -2082,12 +2082,16 @@ class MainWindow(QMainWindow):
 
         layout.addWidget(drawing_label)
 
+
         # Core Dimensions
         layout.addWidget(QLabel("Core Dimensions"))
 
         dimension_table = QTableWidget()
-        dimension_table.setColumnCount(3)
+        dimension_table.setColumnCount(6)
         dimension_table.setHorizontalHeaderLabels([
+            "Dimension",
+            "Value",
+            "Unit",
             "Dimension",
             "Value",
             "Unit",
@@ -2105,9 +2109,13 @@ class MainWindow(QMainWindow):
             "G": "Center Leg Length",
         }
 
-        dimension_table.setRowCount(len(dimensions))
+        row_count = (len(dimensions) + 1) // 2
+        dimension_table.setRowCount(row_count)
 
-        for row, item in enumerate(dimensions):
+        for index, item in enumerate(dimensions):
+
+            row = index // 2
+            start_column = (index % 2) * 3
 
             code = item["dimension_code"]
 
@@ -2117,13 +2125,15 @@ class MainWindow(QMainWindow):
                 item.get("unit", "mm"),
             ]
 
-            for column, value in enumerate(values):
-                dimension_table.setItem(
-                    row,
-                    column,
-                    QTableWidgetItem(value)
-                )
+            for offset, value in enumerate(values):
+                    cell = QTableWidgetItem(value)
+                    cell.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
 
+                    dimension_table.setItem(
+                        row,
+                        start_column + offset,
+                        cell
+                    )
         dimension_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
@@ -2134,6 +2144,7 @@ class MainWindow(QMainWindow):
         )
 
         layout.addWidget(dimension_table)
+
 
         # Available Materials
         layout.addWidget(QLabel("Available Materials"))
