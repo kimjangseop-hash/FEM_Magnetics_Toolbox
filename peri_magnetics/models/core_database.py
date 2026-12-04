@@ -34,6 +34,15 @@ class CoreDatabase:
 
         self.core_dimensions = []
         self.load_core_dimensions()
+        self.core_dimension_definitions_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "cores"
+            / "core_dimension_definitions.csv"
+        )
+
+        self.core_dimension_definitions = []
+        self.load_core_dimension_definitions()
 
     def load_cores(self):
 
@@ -104,6 +113,37 @@ class CoreDatabase:
                 self.core_dimensions.append(row)
 
         return self.core_dimensions
+
+    def load_core_dimension_definitions(self):
+
+        self.core_dimension_definitions = []
+
+        if not self.core_dimension_definitions_file.exists():
+            return self.core_dimension_definitions
+
+        with open(
+            self.core_dimension_definitions_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                self.core_dimension_definitions.append(row)
+
+        return self.core_dimension_definitions
+
+    def get_dimension_definitions(self, geometry):
+
+        geometry = str(geometry).strip().upper()
+
+        return [
+            item
+            for item in self.core_dimension_definitions
+            if item["geometry"].strip().upper() == geometry
+        ]
 
     def save_core_dimensions(self):
 

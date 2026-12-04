@@ -2101,14 +2101,10 @@ class MainWindow(QMainWindow):
 
         dimensions = self.core_db.get_core_dimensions(core_id)
 
-        dimension_labels = {
-            "A": "Overall Width",
-            "B": "Overall Height",
-            "C": "Center Leg Width",
-            "D": "Window Width",
-            "E": "Window Height",
-            "F": "Depth",
-            "G": "Center Leg Length",
+
+        dimension_definitions = {
+            item["dimension_code"]: item
+            for item in self.core_db.get_dimension_definitions(geometry)
         }
 
         row_count = (len(dimensions) + 1) // 2
@@ -2121,8 +2117,18 @@ class MainWindow(QMainWindow):
 
             code = item["dimension_code"]
 
+            definition = dimension_definitions.get(code)
+
+            if definition:
+                dimension_name = (
+                    f'{definition["manufacturer_symbol"]} : '
+                    f'{definition["display_name"]}'
+                )
+            else:
+                dimension_name = code
+
             values = [
-                dimension_labels.get(code, code),
+                dimension_name,
                 str(item["dimension_value"]),
                 item.get("unit", "mm"),
             ]
@@ -2136,9 +2142,26 @@ class MainWindow(QMainWindow):
                         start_column + offset,
                         cell
                     )
-        dimension_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        header = dimension_table.horizontalHeader()
+
+        for column in (0, 3):
+            header.setSectionResizeMode(
+                column,
+                QHeaderView.ResizeMode.Stretch
+            )
+
+        for column in (1, 4):
+            header.setSectionResizeMode(
+                column,
+                QHeaderView.ResizeMode.ResizeToContents
+            )
+
+        for column in (2, 5):
+            header.setSectionResizeMode(
+                column,
+                QHeaderView.ResizeMode.Fixed
+            )
+            dimension_table.setColumnWidth(column, 45)
 
         dimension_table.verticalHeader().setVisible(False)
         dimension_table.setEditTriggers(
@@ -2564,7 +2587,7 @@ class MainWindow(QMainWindow):
 
         dialog = QDialog(self)
         dialog.setWindowTitle("Register Core")
-        dialog.resize(900, 520)
+        dialog.setMinimumWidth(900)
 
         layout = QVBoxLayout(dialog)
         form_layout = QFormLayout()
@@ -2639,6 +2662,7 @@ class MainWindow(QMainWindow):
 
         # Left: Core Drawing
         drawing_layout = QVBoxLayout()
+        drawing_layout.setContentsMargins(0, 10, 0, 0)
         drawing_title = QLabel("Core Drawing")
         drawing_layout.addWidget(drawing_title)
 
@@ -2682,11 +2706,27 @@ class MainWindow(QMainWindow):
 
         # Right: Core Dimensions
         dimension_layout = QVBoxLayout()
+        dimension_layout.setAlignment(
+            Qt.AlignmentFlag.AlignTop
+        )
+        dimension_layout.setContentsMargins(0, 10, 0, 0)
+
+        # Core Dimensions Title
+        title_layout = QHBoxLayout()
+
         dimension_title = QLabel("Core Dimensions (mm)")
-        dimension_layout.addWidget(dimension_title)
+        title_layout.addWidget(dimension_title)
+        title_layout.addStretch()
+
+        title_layout.setContentsMargins(0, 15, 0, -15)
+
+        dimension_layout.addLayout(title_layout)
 
         # Core Dimension Inputs
         dimension_form = QFormLayout()
+        dimension_form.setHorizontalSpacing(30)
+
+        dimension_layout.addSpacing(20)
         dimension_layout.addLayout(dimension_form)
 
         dimension_inputs = {}
@@ -2698,86 +2738,52 @@ class MainWindow(QMainWindow):
 
             dimension_inputs.clear()
 
-            dimension_templates = {
-                "EE": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-                "ER": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                    ("G", "Center Leg Length"),
-                ],
-                "EQ": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-                "EFD": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-                "ETD": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-                "PQ": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-                "RM": [
-                    ("A", "Overall Width"),
-                    ("B", "Overall Height"),
-                    ("C", "Center Leg Width"),
-                    ("D", "Window Width"),
-                    ("E", "Window Height"),
-                    ("F", "Core Depth"),
-                ],
-            }
+            definitions = self.core_db.get_dimension_definitions(
+                geometry
+            )
 
-            fields = dimension_templates.get(geometry, [])
+            definitions = self.core_db.get_dimension_definitions(
+                geometry
+            )
 
-            for code, description in fields:
+            definitions = sorted(
+                definitions,
+                key=lambda item: int(item["sort_order"])
+            )
+
+            for item in definitions:
+
+                code = item["dimension_code"]
+                symbol = item["manufacturer_symbol"]
+                display_name = item["display_name"]
+                view = item["view"]
+
                 input_field = QLineEdit()
-                dimension_form.addRow(
-                    f"{code} - {description}:",
-                    input_field
-                )
+                input_field.setPlaceholderText("Enter value in mm")
+                input_field.setFixedWidth(120)
+
+                label = f"{symbol} : {display_name}"
+
+                dimension_form.addRow(label, input_field)
+
                 dimension_inputs[code] = input_field
 
-        create_dimension_fields(geometry_combo.currentText())
+        core_detail_layout.addLayout(drawing_layout, 1)
+
+        dimension_layout.setContentsMargins(150, 0, 0, 0)
+
+        core_detail_layout.addLayout(dimension_layout, 1)
+
+        core_detail_layout.setStretch(0, 1)
+        core_detail_layout.setStretch(1, 1)
+
+        layout.addLayout(core_detail_layout)            
 
         geometry_combo.currentTextChanged.connect(
             create_dimension_fields
         )
 
-        core_detail_layout.addLayout(drawing_layout, 1)
-        core_detail_layout.addLayout(dimension_layout, 1)
-
-        layout.addLayout(core_detail_layout)
+        create_dimension_fields(geometry_combo.currentText())
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Save
@@ -2813,13 +2819,25 @@ class MainWindow(QMainWindow):
             for code, input_field in dimension_inputs.items():
                 dimensions[code] = input_field.text().strip()
 
-            if not any(dimensions.values()):
-                QMessageBox.warning(
-                    dialog,
-                    "Input Error",
-                    "At least one core dimension is required."
-                )
-                return
+            definitions = self.core_db.get_dimension_definitions(
+                geometry
+            )
+
+            for item in definitions:
+
+                code = item["dimension_code"]
+                display_name = item["display_name"]
+                symbol = item["manufacturer_symbol"]
+
+                value = dimensions.get(code, "").strip()
+
+                if item["required"].strip().lower() == "true" and not value:
+                    QMessageBox.warning(
+                        dialog,
+                        "Input Error",
+                        f"{display_name} ({symbol}) is required."
+                    )
+                    return
 
             for code, value in dimensions.items():
 
