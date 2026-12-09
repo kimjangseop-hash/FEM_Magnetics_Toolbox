@@ -53,11 +53,6 @@ class MainWindow(QMainWindow):
         self.manufacturer_db = ManufacturerDatabase()
         self.core_db = CoreDatabase()
         self.material_db = MaterialDatabase()
-        print("Loaded file:", core_module.__file__)
-        print("Available methods:", [
-            name for name in dir(self.core_db)
-            if "dimension" in name
-        ])
 
         self.create_main_ui()
 
@@ -1423,6 +1418,7 @@ class MainWindow(QMainWindow):
             f"검색 결과: {len(filtered_rows)}개"
         )
 
+
     def create_core_database_page(self):
 
         page = QWidget()
@@ -1434,6 +1430,7 @@ class MainWindow(QMainWindow):
         title.setStyleSheet(
             "font-size: 26px; font-weight: bold; padding: 5px;"
         )
+
         description = QLabel(
             "Ferrite Core Database Management"
         )
@@ -1442,82 +1439,7 @@ class MainWindow(QMainWindow):
         root_layout.addWidget(title)
         root_layout.addWidget(description)
 
-        splitter = QSplitter(Qt.Orientation.Horizontal)
-        splitter.setChildrenCollapsible(False)
-
-        # ---------------------------------------------------------
-        # LEFT: View List
-        # ---------------------------------------------------------
-        left_frame = QFrame()
-        left_frame.setFrameShape(QFrame.Shape.StyledPanel)
-        left_layout = QVBoxLayout(left_frame)
-        left_layout.setContentsMargins(8, 8, 8, 8)
-
-        list_title = QLabel("View List")
-        list_title.setStyleSheet("font-size: 17px; font-weight: bold;")
-        left_layout.addWidget(list_title)
-
-        filter_layout = QHBoxLayout()
-        self.core_search_input = QLineEdit()
-        self.core_search_input.setPlaceholderText(
-            "Search Manufacturer / Part Number / Size"
-        )
-        self.core_geometry_filter = QComboBox()
-        self.core_geometry_filter.addItems([
-            "All Geometries", "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
-        ])
-        filter_layout.addWidget(self.core_search_input, 3)
-        filter_layout.addWidget(self.core_geometry_filter, 1)
-        left_layout.addLayout(filter_layout)
-
-        self.core_table = QTableWidget()
-        self.core_table.setColumnCount(5)
-        self.core_table.setHorizontalHeaderLabels([
-            "Manufacturer",
-            "Part Number",
-            "Geometry",
-            "Nominal Size",
-            "Core Type",
-        ])
-        self.core_table.setSelectionBehavior(
-            QAbstractItemView.SelectionBehavior.SelectRows
-        )
-        self.core_table.setSelectionMode(
-            QAbstractItemView.SelectionMode.SingleSelection
-        )
-        self.core_table.setEditTriggers(
-            QAbstractItemView.EditTrigger.NoEditTriggers
-        )
-        self.core_table.verticalHeader().setVisible(False)
-        self.core_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
-        self.core_table.setAlternatingRowColors(True)
-        left_layout.addWidget(self.core_table, 1)
-
-        action_layout = QHBoxLayout()
-        self.new_core_button = QPushButton("New")
-        self.copy_core_button = QPushButton("Copy")
-        self.edit_core_button = QPushButton("Edit")
-        self.delete_core_button = QPushButton("Delete")
-
-        for button in (
-            self.new_core_button,
-            self.copy_core_button,
-            self.edit_core_button,
-            self.delete_core_button,
-        ):
-            button.setMinimumHeight(34)
-            action_layout.addWidget(button)
-
-        left_layout.addLayout(action_layout)
-
-        splitter.addWidget(left_frame)
-
-        # ---------------------------------------------------------
-        # RIGHT: detail / registration form stack
-        # ---------------------------------------------------------
-        self.core_right_stack = QStackedWidget()
+        # Core information and detail page
         self._selected_core_id = None
         self._core_form_mode = "new"
         self._core_form_core_id = None
@@ -1528,56 +1450,25 @@ class MainWindow(QMainWindow):
 
         self.core_empty_page = self._create_core_empty_page()
         self.core_detail_page = self._create_core_detail_page()
-        self.core_form_page = self._create_core_form_page()
 
+        self.core_right_stack = QStackedWidget()
         self.core_right_stack.addWidget(self.core_empty_page)
         self.core_right_stack.addWidget(self.core_detail_page)
-        self.core_right_stack.addWidget(self.core_form_page)
 
-        splitter.addWidget(self.core_right_stack)
-        splitter.setStretchFactor(0, 4)
-        splitter.setStretchFactor(1, 7)
-        splitter.setSizes([430, 770])
+        root_layout.addWidget(self.core_right_stack, 1)
 
-        root_layout.addWidget(splitter, 1)
+        # Initial state
+        self._selected_core_id = None
+        self._selected_part_number = None
+        self._selected_material_id = None
 
-        self.new_core_button.clicked.connect(
-            lambda: self.start_core_form("new")
+        self.core_right_stack.setCurrentWidget(
+            self.core_detail_page
         )
-        self.copy_core_button.clicked.connect(
-            lambda: self.start_core_form("copy")
-        )
-        self.edit_core_button.clicked.connect(
-            lambda: self.start_core_form("edit")
-        )
-        self.delete_core_button.clicked.connect(
-            self.delete_selected_core
-        )
-
-        self.core_search_input.textChanged.connect(
-            self.filter_core_table
-        )
-        self.core_geometry_filter.currentTextChanged.connect(
-            self.filter_core_table
-        )
-        self.core_table.itemDoubleClicked.connect(
-            self.on_core_list_double_clicked
-        )
-
-        self.core_table.itemSelectionChanged.connect(
-            self.on_core_selection_changed
-        )
-
-        self.refresh_core_table()
-
-        cores = self.core_db.get_cores()
-        if cores:
-            self._selected_core_id = cores[0]["core_id"]
-            self.show_core_details(self._selected_core_id)
-        else:
-            self.core_right_stack.setCurrentWidget(self.core_empty_page)
+        self._refresh_core_part_numbers()
 
         return page
+
 
     def _create_core_empty_page(self):
 
@@ -1595,159 +1486,539 @@ class MainWindow(QMainWindow):
 
         return page
 
+
     def _create_core_detail_page(self):
 
         page = QWidget()
         outer_layout = QVBoxLayout(page)
         outer_layout.setContentsMargins(4, 4, 4, 4)
-        outer_layout.setSpacing(3)
+        outer_layout.setSpacing(6)
 
-        # Top: compact horizontal core/material information selectors
+        # ---------------------------------------------------------
+        # Core Information
+        # ---------------------------------------------------------
         top_frame = QFrame()
         top_frame.setFrameShape(QFrame.Shape.StyledPanel)
         top_layout = QVBoxLayout(top_frame)
-        top_layout.setContentsMargins(6, 4, 6, 5)
-        top_layout.setSpacing(2)
-        top_title = QLabel("Core Information & Available Materials")
+        top_layout.setContentsMargins(8, 6, 8, 8)
+        top_layout.setSpacing(6)
+
+        top_title = QLabel("Core Information")
         top_title.setStyleSheet("font-weight: bold; font-size: 16px;")
         top_layout.addWidget(top_title)
 
         info_layout = QGridLayout()
         info_layout.setHorizontalSpacing(10)
-        info_layout.setVerticalSpacing(3)
+        info_layout.setVerticalSpacing(4)
 
         self.core_detail_manufacturer_combo = QComboBox()
-        self.core_detail_geometry_label = QLabel("-")
-        self.core_detail_part_number_label = QLabel("-")
+        self.core_detail_geometry_combo = QComboBox()
+        self.core_detail_geometry_combo.addItems([
+            "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
+        ])
+
+        self.core_detail_part_number_combo = QComboBox()
+        self.core_detail_part_number_combo.setEditable(True)
+        self.core_detail_part_number_combo.setInsertPolicy(
+            QComboBox.InsertPolicy.NoInsert
+        )
+        self.core_detail_part_number_combo.setMinimumWidth(180)
+
         self.core_detail_material_combo = QComboBox()
-        for widget in (self.core_detail_geometry_label,
-                       self.core_detail_part_number_label):
-            widget.setMinimumHeight(30)
-            widget.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-            widget.setStyleSheet("QLabel { background: palette(base); border: 1px solid palette(mid); padding: 5px; border-radius: 3px; }")
+
 
         fields = [
+            ("Geometry", self.core_detail_geometry_combo),
+            ("Part Number", self.core_detail_part_number_combo),
             ("Manufacturer", self.core_detail_manufacturer_combo),
-            ("Geometry", self.core_detail_geometry_label),
-            ("Part Number", self.core_detail_part_number_label),
             ("Material Name", self.core_detail_material_combo),
         ]
+
         for column, (caption, widget) in enumerate(fields):
             label = QLabel(caption)
             label.setStyleSheet("font-weight: bold;")
             info_layout.addWidget(label, 0, column)
             info_layout.addWidget(widget, 1, column)
             info_layout.setColumnStretch(column, 1)
+
         top_layout.addLayout(info_layout)
+
+
+        # Core Registration / Edit Fields
+        self.core_form_widget = QWidget()
+        form_layout = QGridLayout(self.core_form_widget)
+        form_layout.setContentsMargins(0, 5, 0, 5)
+        form_layout.setHorizontalSpacing(10)
+        form_layout.setVerticalSpacing(5)
+
+        self.core_form_core_type = QComboBox()
+        self.core_form_core_type.addItems(["Standard", "Custom"])
+
+        self.core_form_geometry = QComboBox()
+        self.core_form_geometry.addItems([
+            "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
+        ])
+
+        self.core_form_size = QLineEdit()
+
+        self.core_form_manufacturer = QComboBox()
+
+        self.core_form_part_number = QLineEdit()
+
+        form_fields = [
+            ("Core Type", self.core_form_core_type),
+            ("Geometry", self.core_form_geometry),
+            ("Nominal Size", self.core_form_size),
+            ("Manufacturer", self.core_form_manufacturer),
+            ("Part Number", self.core_form_part_number),
+        ]
+
+        for column, (caption, widget) in enumerate(form_fields):
+            label = QLabel(caption)
+            label.setStyleSheet("font-weight: bold;")
+            form_layout.addWidget(label, 0, column)
+            form_layout.addWidget(widget, 1, column)
+            form_layout.setColumnStretch(column, 1)
+
+        # ---------------------------------------------------------
+        # Registration Drawing + Dimension Input
+        # ---------------------------------------------------------
+        self.core_form_dimension_container = QWidget()
+
+        form_dimension_layout = QHBoxLayout(
+            self.core_form_dimension_container
+        )
+        form_dimension_layout.setContentsMargins(0, 5, 0, 5)
+        form_dimension_layout.setSpacing(15)
+
+        # 왼쪽: Core Drawing
+        self.core_form_drawing_label = QLabel()
+        self.core_form_drawing_label.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+        self.core_form_drawing_label.setMinimumWidth(300)
+        self.core_form_drawing_label.setMinimumHeight(250)
+        self.core_form_drawing_label.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Expanding
+        )
+
+        form_dimension_layout.addWidget(
+            self.core_form_drawing_label, 1
+        )
+
+        # 오른쪽: Dimension Input
+        self._core_form_dimension_layout = QFormLayout()
+        self._core_form_dimension_layout.setContentsMargins(
+            5, 5, 5, 5
+        )
+        self._core_form_dimension_layout.setHorizontalSpacing(20)
+        self._core_form_dimension_layout.setVerticalSpacing(8)
+
+        dimension_input_widget = QWidget()
+
+        dimension_input_outer_layout = QVBoxLayout(
+            dimension_input_widget
+        )
+        dimension_input_outer_layout.setContentsMargins(
+            0, 20, 0, 0
+        )
+
+        dimension_input_outer_layout.addLayout(
+            self._core_form_dimension_layout
+        )
+
+        form_dimension_layout.addWidget(
+            dimension_input_widget, 1
+        )
+
+        form_layout.addWidget(
+            self.core_form_dimension_container, 2, 0, 1, 5
+        )
+
+        self.core_form_widget.hide()
+        top_layout.addWidget(self.core_form_widget)
+
+        # Save / Cancel Buttons
+        self.core_form_button_widget = QWidget()
+        form_button_layout = QHBoxLayout(self.core_form_button_widget)
+        form_button_layout.setContentsMargins(0, 0, 0, 0)
+
+        self.core_form_save_button = QPushButton("Save")
+        self.core_form_cancel_button = QPushButton("Cancel")
+
+        form_button_layout.addStretch()
+        form_button_layout.addWidget(self.core_form_save_button)
+        form_button_layout.addWidget(self.core_form_cancel_button)
+
+        self.core_form_button_widget.hide()
+        top_layout.addWidget(self.core_form_button_widget)
+
+        # Core management buttons
+        action_layout = QHBoxLayout()
+
+
+        self.new_core_button = QPushButton("New")
+        self.copy_core_button = QPushButton("Copy")
+        self.edit_core_button = QPushButton("Edit")
+        self.delete_core_button = QPushButton("Delete")
+
+        for button in (
+            self.new_core_button,
+            self.copy_core_button,
+            self.edit_core_button,
+            self.delete_core_button,
+        ):
+            button.setMinimumHeight(32)
+            action_layout.addWidget(button)
+
+        action_layout.addStretch()
+        top_layout.addLayout(action_layout)
+
         outer_layout.addWidget(top_frame)
 
-        material_actions = QHBoxLayout()
+        # ---------------------------------------------------------
+        # Material Information
+        # ---------------------------------------------------------
+        self.core_material_frame = QFrame()
+        material_frame = self.core_material_frame
+        material_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        material_layout = QHBoxLayout(material_frame)
+        material_layout.setContentsMargins(8, 5, 8, 5)
+
+        material_title = QLabel("Material Information")
+        material_title.setStyleSheet("font-weight: bold;")
+        material_layout.addWidget(material_title)
+
         self.add_core_material_button = QPushButton("+ Add Material")
         self.remove_core_material_button = QPushButton("Remove Material")
         self.set_default_core_material_button = QPushButton("Set as Default")
-        material_actions.addWidget(self.add_core_material_button)
-        material_actions.addWidget(self.remove_core_material_button)
-        material_actions.addWidget(self.set_default_core_material_button)
-        material_actions.addStretch()
-        outer_layout.addLayout(material_actions)
 
-        # Bottom: drawing above dimensions, with magnetic properties alongside
+        material_layout.addWidget(self.add_core_material_button)
+        material_layout.addWidget(self.remove_core_material_button)
+        material_layout.addWidget(self.set_default_core_material_button)
+        material_layout.addStretch()
+
+        outer_layout.addWidget(material_frame)
+
+        # ---------------------------------------------------------
+        # Core Drawing and Dimensions
+        # ---------------------------------------------------------
         bottom_layout = QHBoxLayout()
         bottom_layout.setContentsMargins(0, 0, 0, 0)
         bottom_layout.setSpacing(4)
 
-        dimension_frame = QFrame()
+        self.core_dimension_frame = QFrame()
+        dimension_frame = self.core_dimension_frame
         dimension_frame.setFrameShape(QFrame.Shape.StyledPanel)
         dimension_layout = QVBoxLayout(dimension_frame)
         dimension_layout.setContentsMargins(4, 0, 4, 3)
         dimension_layout.setSpacing(0)
+
         self.core_detail_dimension_layout = dimension_layout
 
-        dimension_title = QLabel("Core Dimensions (mm)", dimension_frame)
-        self.core_detail_title_label = dimension_title
+        dimension_title = QLabel("Core Dimensions (mm)")
         dimension_title.setStyleSheet("font-weight: bold;")
-        dimension_title.setContentsMargins(0, 0, 0, 0)
         dimension_title.setFixedHeight(20)
-        dimension_layout.addWidget(
-            dimension_title,
-            alignment=Qt.AlignmentFlag.AlignTop
-        )
+        dimension_layout.addWidget(dimension_title)
 
-        # 도면은 별도 메뉴 없이 Core Dimensions 제목 바로 아래,
-        # 치수표 바로 위에 표시한다.
         self.core_detail_drawing_label = QLabel()
         self.core_detail_drawing_label.setAlignment(
-            Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter
+            Qt.AlignmentFlag.AlignTop |
+            Qt.AlignmentFlag.AlignHCenter
         )
-        self.core_detail_drawing_label.setFixedHeight(100)
-        self.core_detail_drawing_label.setContentsMargins(0, 0, 0, 0)
+        self.core_detail_drawing_label.setFixedHeight(200)
         self.core_detail_drawing_label.setSizePolicy(
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Fixed
         )
-        dimension_layout.addWidget(
-            self.core_detail_drawing_label,
-            alignment=Qt.AlignmentFlag.AlignTop
-)
+        dimension_layout.addWidget(self.core_detail_drawing_label)
 
         self.core_detail_dimension_table = QTableWidget()
-        self.core_detail_dimension_table.setColumnCount(2)
-        self.core_detail_dimension_table.setHorizontalHeaderLabels(["Dimension", "Value"])
+        self.core_detail_dimension_table.setColumnCount(3)
+        self.core_detail_dimension_table.setHorizontalHeaderLabels([
+            "Dimension", "Value", "Unit"
+        ])
         self.core_detail_dimension_table.verticalHeader().setVisible(False)
-        self.core_detail_dimension_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.core_detail_dimension_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.core_detail_dimension_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.core_detail_dimension_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.core_detail_dimension_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.core_detail_dimension_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.core_detail_dimension_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+
+        header = self.core_detail_dimension_table.horizontalHeader()
+        header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.Stretch
+        )
+        header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.Stretch
+        )
+        header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.Stretch
+        )
+
+        self.core_detail_dimension_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+
         dimension_layout.addWidget(self.core_detail_dimension_table)
 
-        magnetic_frame = QFrame()
+        self.core_detail_dimension_table.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Fixed
+        )
+
+        # ---------------------------------------------------------
+        # Magnetic Properties
+        # ---------------------------------------------------------
+        self.core_magnetic_frame = QFrame()
+        magnetic_frame = self.core_magnetic_frame
         magnetic_frame.setFrameShape(QFrame.Shape.StyledPanel)
         magnetic_layout = QVBoxLayout(magnetic_frame)
-        magnetic_layout.setContentsMargins(4, 3, 4, 3)
-        magnetic_layout.setSpacing(2)
+        magnetic_layout.setContentsMargins(4, 0, 4, 3)
+        magnetic_layout.setSpacing(0)
+
+        magnetic_title_layout = QHBoxLayout()
+
         magnetic_title = QLabel("Magnetic Properties")
         magnetic_title.setStyleSheet("font-weight: bold;")
-        magnetic_layout.addWidget(magnetic_title)
+
+        magnetic_title_layout.addWidget(magnetic_title)
+        magnetic_title_layout.addStretch()
+
+        magnetic_layout.addLayout(magnetic_title_layout)
+
         self.core_magnetic_table = QTableWidget()
-        self.core_magnetic_table.setColumnCount(3)
-        self.core_magnetic_table.setHorizontalHeaderLabels(["Parameter", "Value", "Unit"])
+        self.core_magnetic_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.core_magnetic_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.core_magnetic_table.setColumnCount(5)
+        self.core_magnetic_table.setHorizontalHeaderLabels([
+            "Parameter",
+            "Condition",
+            "Manufacturer\nData",
+            "Calculated\nData",
+            "Unit"
+        ])
+
+        self.core_magnetic_table.horizontalHeader().setMinimumHeight(40)
+
+        # Magnetic Properties 열 너비 자동 조정
+        header = self.core_magnetic_table.horizontalHeader()
+
+        header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+        header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.ResizeToContents
+        )
+        header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.Fixed
+        )
+        header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.Fixed
+        )
+        header.setSectionResizeMode(
+            4, QHeaderView.ResizeMode.ResizeToContents
+        )
+
+        # 제조사 데이터와 계산 데이터 열 너비 동일하게 설정
+        self.core_magnetic_table.setColumnWidth(2, 120)
+        self.core_magnetic_table.setColumnWidth(3, 120)
+
         magnetic_rows = [
-            ("Initial Permeability (μi)", "-", "-"),
-            ("Saturation Flux Density (Bsat)", "-", "T"),
-            ("Effective Area (Ae)", "-", "mm²"),
-            ("Effective Length (le)", "-", "mm"),
-            ("Core Volume (Ve)", "-", "mm³"),
-            ("Inductance Factor (AL)", "-", "nH/N²"),
-            ("Core Loss", "-", "kW/m³"),
+            ("Initial Permeability (μi)", "25℃", "-", "-", "-"),
+            ("", "100℃", "-", "-", "-"),
+
+            ("Saturation Flux Density (Bsat)", "25℃", "-", "-", "T"),
+            ("", "100℃", "-", "-", "T"),
+
+            ("Effective Area (Ae)", "-", "-", "-", "mm²"),
+            ("Effective Length (le)", "-", "-", "-", "mm"),
+            ("Core Volume (Ve)", "-", "-", "-", "mm³"),
+            ("Inductance Factor (AL)", "-", "-", "-", "nH/N²"),
+
+            ("Core Loss", "25℃", "-", "-", "kW/m³"),
+            ("", "100℃", "-", "-", "kW/m³"),
         ]
+
         self.core_magnetic_table.setRowCount(len(magnetic_rows))
+
         for row, values in enumerate(magnetic_rows):
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)
+
+                # Parameter 왼쪽 정렬
                 if column == 0:
-                    item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-                self.core_magnetic_table.setItem(row, column, item)
+                    item.setTextAlignment(
+                        Qt.AlignmentFlag.AlignLeft |
+                        Qt.AlignmentFlag.AlignVCenter
+                    )
+
+                # Manufacturer Data 열만 편집 허용
+                if column == 2:
+                    item.setFlags(
+                        item.flags() |
+                        Qt.ItemFlag.ItemIsEditable
+                    )
+                else:
+                    item.setFlags(
+                        item.flags() &
+                        ~Qt.ItemFlag.ItemIsEditable
+                    )
+
+                self.core_magnetic_table.setItem(
+                    row, column, item
+                )
+
+        # 온도별 2행 항목의 Parameter 및 Unit 셀 병합
+        for row in (0, 2, 8):
+            self.core_magnetic_table.setSpan(row, 0, 2, 1)
+            self.core_magnetic_table.setSpan(row, 4, 2, 1)
+
         self.core_magnetic_table.verticalHeader().setVisible(False)
-        self.core_magnetic_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.core_magnetic_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.DoubleClicked |
+            QAbstractItemView.EditTrigger.EditKeyPressed
+        )
         self.core_magnetic_table.setWordWrap(False)
-        self.core_magnetic_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
-        self.core_magnetic_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self.core_magnetic_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.core_magnetic_table.setColumnWidth(0, 205)
+        self.core_magnetic_table.resizeRowsToContents()
+
+        # 데이터 열 가운데 정렬
+        for row in range(self.core_magnetic_table.rowCount()):
+            for column in (2, 3):
+                item = self.core_magnetic_table.item(row, column)
+                if item:
+                    item.setTextAlignment(
+                        Qt.AlignmentFlag.AlignCenter
+                    )
+
+        # 헤더 가운데 정렬
+        self.core_magnetic_table.horizontalHeader().setDefaultAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+
+        for row in range(self.core_magnetic_table.rowCount()):
+            self.core_magnetic_table.setRowHeight(
+                row,
+                int(self.core_magnetic_table.rowHeight(row) * 1.2)
+            )
+
+        row_height = sum(
+            self.core_magnetic_table.rowHeight(row)
+            for row in range(self.core_magnetic_table.rowCount())
+        )
+
+        header_height = self.core_magnetic_table.horizontalHeader().height()
+
+        self.core_magnetic_table.setMinimumHeight(
+            row_height + header_height + 4
+        )
+
+        self.core_magnetic_table.setMaximumHeight(
+            row_height + header_height + 4
+        )
+
+        header = self.core_magnetic_table.horizontalHeader()
+
+        header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.Stretch
+        )
+        header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.ResizeToContents
+        )
+        header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.ResizeToContents
+        )
         self.core_magnetic_table.verticalHeader().setDefaultSectionSize(27)
-        self.core_magnetic_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.core_magnetic_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.core_magnetic_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.core_magnetic_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+
+        magnetic_layout.addSpacing(10)
         magnetic_layout.addWidget(self.core_magnetic_table)
 
-        bottom_layout.addWidget(dimension_frame, 1)
-        bottom_layout.addWidget(magnetic_frame, 1)
-        outer_layout.addLayout(bottom_layout, 1)
+        dimension_frame.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Maximum
+        )
+        magnetic_frame.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Maximum
+        )
 
-        self.add_core_material_button.clicked.connect(self.add_material_to_selected_core)
-        self.remove_core_material_button.clicked.connect(self.remove_material_from_selected_core)
-        self.set_default_core_material_button.clicked.connect(self.set_selected_core_default_material)
-        self.core_detail_manufacturer_combo.currentIndexChanged.connect(self._on_detail_manufacturer_changed)
+        bottom_layout.addWidget(
+            dimension_frame, 1, Qt.AlignmentFlag.AlignTop
+        )
+        bottom_layout.addWidget(
+            magnetic_frame, 1, Qt.AlignmentFlag.AlignTop
+        )
+
+        outer_layout.addLayout(bottom_layout)
+        outer_layout.addStretch(1)
+
+        # Signals
+        self.new_core_button.clicked.connect(
+            lambda: self.start_core_form("new")
+        )
+        self.copy_core_button.clicked.connect(
+            lambda: self.start_core_form("copy")
+        )
+        self.edit_core_button.clicked.connect(
+            lambda: self.start_core_form("edit")
+        )
+        self.delete_core_button.clicked.connect(
+            self.delete_selected_core
+        )
+
+        self.add_core_material_button.clicked.connect(
+            self.add_material_to_selected_core
+        )
+        self.remove_core_material_button.clicked.connect(
+            self.remove_material_from_selected_core
+        )
+        self.set_default_core_material_button.clicked.connect(
+            self.set_selected_core_default_material
+        )
+
+        self.core_detail_manufacturer_combo.currentIndexChanged.connect(
+            self._on_detail_manufacturer_changed
+        )
+
+        self.core_detail_geometry_combo.currentTextChanged.connect(
+            self._on_detail_geometry_changed
+        )
+
+        self.core_detail_part_number_combo.currentIndexChanged.connect(
+            self._on_detail_part_number_changed
+        )
+
+        self.core_detail_material_combo.currentIndexChanged.connect(
+            self._on_detail_material_changed
+        )
+
+        self.core_form_save_button.clicked.connect(
+            self.save_core_form
+        )
+
+        self.core_form_cancel_button.clicked.connect(
+            self.cancel_core_form
+        )
+
+        self.core_form_geometry.currentTextChanged.connect(
+            self.rebuild_core_form_dimension_fields
+        )
+
+        self.core_form_geometry.currentTextChanged.connect(
+            self.update_core_form_drawing
+        )
 
         return page
 
@@ -1855,6 +2126,7 @@ class MainWindow(QMainWindow):
             self.core_form_geometry.currentText()
         )
 
+
         return page
 
     def refresh_core_form_manufacturers(self):
@@ -1876,6 +2148,7 @@ class MainWindow(QMainWindow):
             if index >= 0:
                 self.core_form_manufacturer.setCurrentIndex(index)
 
+
     def update_core_form_drawing(self, geometry):
 
         drawing_path = (
@@ -1883,19 +2156,53 @@ class MainWindow(QMainWindow):
             / "data" / "cores" / "drawings"
             / f"{str(geometry).upper()}.png"
         )
+
         pixmap = QPixmap(str(drawing_path))
 
+        # ---------------------------------------------------------
+        # Registration / Edit / Copy Drawing
+        # ---------------------------------------------------------
         if pixmap.isNull():
+
             self.core_form_drawing_label.setText(
                 f"{geometry} Core Drawing Not Found"
             )
             self.core_form_drawing_label.setPixmap(QPixmap())
+
             return
 
         self.core_form_drawing_label.setText("")
+
         self.core_form_drawing_label.setPixmap(
             pixmap.scaled(
-                420, 210,
+                350, 230,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation
+            )
+        )
+
+    def update_core_detail_drawing(self, geometry):
+
+        drawing_path = (
+            Path(__file__).resolve().parents[1]
+            / "data" / "cores" / "drawings"
+            / f"{str(geometry).upper()}.png"
+        )
+
+        pixmap = QPixmap(str(drawing_path))
+
+        if pixmap.isNull():
+            self.core_detail_drawing_label.setText(
+                f"{geometry} Core Drawing Not Found"
+            )
+            self.core_detail_drawing_label.setPixmap(QPixmap())
+            return
+
+        self.core_detail_drawing_label.setText("")
+
+        self.core_detail_drawing_label.setPixmap(
+            pixmap.scaled(
+                350, 195,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation
             )
@@ -1936,16 +2243,17 @@ class MainWindow(QMainWindow):
 
     def start_core_form(self, mode):
 
-        selected_id = self.get_selected_core_id()
+        selected_id = self._selected_core_id
 
         if mode in ("copy", "edit") and not selected_id:
             QMessageBox.warning(
                 self, "Selection Required",
-                "Select a core in View List first."
+                "Select a core first."
             )
             return
 
         source_core = None
+
         if selected_id:
             source_core = next(
                 (
@@ -1972,30 +2280,49 @@ class MainWindow(QMainWindow):
 
         self.refresh_core_form_manufacturers()
 
+        self.core_detail_manufacturer_combo.setEnabled(False)
+        self.core_detail_geometry_combo.setEnabled(False)
+        self.core_detail_part_number_combo.setEnabled(False)
+        self.core_detail_material_combo.setEnabled(False)
+
+        self.new_core_button.setEnabled(False)
+        self.copy_core_button.setEnabled(False)
+        self.edit_core_button.setEnabled(False)
+        self.delete_core_button.setEnabled(False)
+
         if mode == "new":
-            self.core_form_title.setText("Register New Core")
+
             self.core_form_core_type.setCurrentText("Standard")
             self.core_form_geometry.setCurrentText("EE")
             self.core_form_size.clear()
             self.core_form_part_number.clear()
             self.core_form_manufacturer.setCurrentIndex(0)
+
             self.rebuild_core_form_dimension_fields("EE")
 
         else:
-            self.core_form_title.setText(
-                "Edit Core" if mode == "edit" else "Copy Core"
-            )
+
             self.core_form_core_type.setCurrentText(
                 source_core.get("core_type", "Standard")
             )
-            self.core_form_geometry.setCurrentText(source_core["geometry"])
-            self.core_form_size.setText(source_core["nominal_size"])
-            self.core_form_part_number.setText(
-                source_core["manufacturer_part_number"]
+
+            self.core_form_geometry.setCurrentText(
+                source_core["geometry"]
             )
+
+            self.core_form_size.setText(
+                source_core["nominal_size"]
+            )
+
+            self.core_form_part_number.setText(
+                "" if mode == "copy"
+                else source_core["manufacturer_part_number"]
+            )
+
             manufacturer_index = self.core_form_manufacturer.findData(
                 source_core["manufacturer_id"]
             )
+
             self.core_form_manufacturer.setCurrentIndex(
                 manufacturer_index
             )
@@ -2003,33 +2330,41 @@ class MainWindow(QMainWindow):
             self.rebuild_core_form_dimension_fields(
                 source_core["geometry"]
             )
+
             source_dimensions = {
                 item["dimension_code"]: item["dimension_value"]
                 for item in self.core_db.get_core_dimensions(selected_id)
             }
+
             for code, field in self._core_form_dimension_inputs.items():
-                field.setText(str(source_dimensions.get(code, "")))
+                field.setText(
+                    str(source_dimensions.get(code, ""))
+                )
 
         self.update_core_form_drawing(
             self.core_form_geometry.currentText()
         )
-        self.core_right_stack.setCurrentWidget(self.core_form_page)
+        # ---------------------------------------------------------
+        # Registration / Edit / Copy Mode UI
+        # ---------------------------------------------------------
+
+        # 기존 조회 영역 숨김
+        self.core_material_frame.hide()
+        self.core_dimension_frame.hide()
+        self.core_magnetic_frame.hide()
+
+        # 등록용 도면 및 치수 입력 영역 표시
+        self.core_form_widget.show()
+        self.core_form_button_widget.show()
+        self.core_form_dimension_container.show()
+
+        # Material 선택 비활성화
+        self.core_detail_material_combo.setEnabled(False)
 
     def get_selected_core_id(self):
 
-        if not hasattr(self, "core_table"):
-            return None
+        return self._selected_core_id
 
-        selected_rows = self.core_table.selectionModel().selectedRows()
-        if not selected_rows:
-            return self._selected_core_id
-
-        row = selected_rows[0].row()
-        item = self.core_table.item(row, 0)
-        if item is None:
-            return None
-
-        return item.data(Qt.ItemDataRole.UserRole)
 
     def filter_core_table(self):
 
@@ -2101,10 +2436,13 @@ class MainWindow(QMainWindow):
 
         row = selected[0].row()
         item = self.core_table.item(row, 0)
+
         if item:
-            self._selected_core_id = item.data(
-                Qt.ItemDataRole.UserRole
-            )
+            core_id = item.data(Qt.ItemDataRole.UserRole)
+
+            if core_id:
+                self._selected_core_id = core_id
+                self.show_core_details(core_id)
 
     def on_core_list_double_clicked(self, item):
 
@@ -2137,9 +2475,322 @@ class MainWindow(QMainWindow):
             self._selected_core_id = core_id
             self.show_core_details(core_id)
 
+
+
     def _on_detail_manufacturer_changed(self, index):
-        # Display-only selector; saved core data changes only through Edit.
-        return
+
+        if index < 0:
+            return
+
+        manufacturer_id = (
+            self.core_detail_manufacturer_combo.currentData()
+        )
+
+        if not manufacturer_id:
+            return
+
+        geometry = (
+            self.core_detail_geometry_combo.currentText().upper()
+        )
+
+        part_number = (
+            self.core_detail_part_number_combo.currentText().strip()
+        )
+
+        matching_core = next(
+            (
+                core for core in self.core_db.get_cores()
+                if core["manufacturer_id"] == manufacturer_id
+                and core["geometry"].upper() == geometry
+                and core["manufacturer_part_number"].strip().lower()
+                == part_number.lower()
+            ),
+            None
+        )
+
+        if not matching_core:
+            self._selected_core_id = None
+            self.core_detail_material_combo.clear()
+            self.core_detail_dimension_table.setRowCount(0)
+            self.core_detail_drawing_label.setPixmap(QPixmap())
+            self.core_detail_drawing_label.setText(
+                "No matching core found"
+            )
+            return
+
+        self.show_core_details(matching_core["core_id"])
+
+
+
+    def _on_detail_geometry_changed(self, geometry):
+
+        if not geometry:
+            return
+
+        self._refresh_core_part_numbers()
+
+
+
+
+    def _refresh_core_part_numbers(self):
+
+        geometry = (
+            self.core_detail_geometry_combo.currentText().upper()
+        )
+
+        part_combo = self.core_detail_part_number_combo
+
+        part_combo.blockSignals(True)
+        part_combo.clear()
+
+        matching_cores = [
+            core for core in self.core_db.get_cores()
+            if core["geometry"].upper() == geometry
+        ]
+
+        matching_cores.sort(
+            key=lambda item: item["manufacturer_part_number"].lower()
+        )
+
+        for core in matching_cores:
+            part_combo.addItem(
+                core["manufacturer_part_number"],
+                core["core_id"]
+            )
+
+        part_combo.setCurrentIndex(-1)
+
+        if part_combo.isEditable():
+            part_combo.setEditText("")
+
+        selected_core_id = None
+
+        # Enable case-insensitive partial matching
+        completer = part_combo.completer()
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)
+        completer.setCaseSensitivity(
+            Qt.CaseSensitivity.CaseInsensitive
+        )
+
+        part_combo.blockSignals(False)
+
+        if selected_core_id:
+            self.show_core_details(selected_core_id)
+        else:
+            self._selected_core_id = None
+            self.core_detail_material_combo.clear()
+            
+            manufacturer_combo = self.core_detail_manufacturer_combo
+            manufacturer_combo.blockSignals(True)
+            manufacturer_combo.clear()
+
+            manufacturers = self.manufacturer_db.get_manufacturers()
+
+            for manufacturer in manufacturers:
+                manufacturer_combo.addItem(
+                    manufacturer["manufacturer_name"],
+                    manufacturer["manufacturer_id"]
+                )
+
+            manufacturer_combo.setCurrentIndex(-1)
+            manufacturer_combo.blockSignals(False)
+            # Core Drawing
+            self.update_core_detail_drawing(geometry)
+
+            # Core Dimensions
+            definitions = self.core_db.get_dimension_definitions(geometry)
+
+            self.core_detail_dimension_table.setRowCount(
+                len(definitions)
+            )
+
+            for row, definition in enumerate(definitions):
+                code = definition["dimension_code"]
+                symbol = definition.get("manufacturer_symbol", code)
+                display_name = (
+                    f"{symbol} : "
+                    f"{definition.get('display_name', code)}"
+                )
+                unit = definition.get("unit", "mm")
+
+                self.core_detail_dimension_table.setItem(
+                    row, 0, QTableWidgetItem(display_name)
+                )
+                self.core_detail_dimension_table.setItem(
+                    row, 1, QTableWidgetItem("")
+                )
+                self.core_detail_dimension_table.setItem(
+                    row, 2, QTableWidgetItem(unit)
+                )
+
+            self.core_detail_dimension_table.resizeRowsToContents()
+
+            table_height = (
+                self.core_detail_dimension_table.horizontalHeader().height()
+                + sum(
+                    self.core_detail_dimension_table.rowHeight(row)
+                    for row in range(
+                        self.core_detail_dimension_table.rowCount()
+                    )
+                )
+                + 4
+            )
+
+            self.core_detail_dimension_table.setFixedHeight(
+                table_height
+            )
+
+    def _on_detail_part_number_changed(self, index):
+
+        if index < 0:
+            return
+
+        part_number = (
+            self.core_detail_part_number_combo.currentText().strip()
+        )
+
+        if not part_number:
+            return
+
+        self._selected_part_number = part_number
+        self._selected_core_id = None
+
+        self.core_detail_material_combo.clear()
+        self._selected_material_id = None
+
+        geometry = (
+            self.core_detail_geometry_combo.currentText().upper()
+        )
+
+        matching_core = next(
+            (
+                core for core in self.core_db.get_cores()
+                if core["geometry"].upper() == geometry
+                and core["manufacturer_part_number"].strip().lower()
+                == part_number.lower()
+            ),
+            None
+        )
+
+        if matching_core:
+            source_dimensions = {
+                item["dimension_code"]: item["dimension_value"]
+                for item in self.core_db.get_core_dimensions(
+                    matching_core["core_id"]
+                )
+            }
+
+            definitions = self.core_db.get_dimension_definitions(
+                geometry
+            )
+
+            for row, definition in enumerate(definitions):
+                code = definition["dimension_code"]
+                value = source_dimensions.get(code, "")
+
+                self.core_detail_dimension_table.setItem(
+                    row, 1, QTableWidgetItem(str(value))
+                )
+
+
+
+
+
+    def _on_detail_material_changed(self, index):
+
+        if index < 0:
+            return
+
+        material_id = (
+            self.core_detail_material_combo.currentData()
+        )
+
+        if not material_id:
+            return
+
+        self._selected_material_id = material_id
+
+        # 제조사 데이터 표시값 초기화
+        for row in range(self.core_magnetic_table.rowCount()):
+            item = self.core_magnetic_table.item(row, 2)
+            if item:
+                item.setText("-")
+
+        material_info = self.material_db.get_material(material_id)
+
+        if not material_info:
+            return
+
+        manufacturer = material_info["manufacturer"]
+        material_name = material_info["material_name"]
+
+        property_data = self.material_db.get_material_property(
+            manufacturer,
+            material_name
+        )
+
+        if not property_data:
+            return
+
+        # 제조사 제공 초기 투자율 μi (25℃)
+        manufacturer_mu = property_data.get(
+            "initial_permeability", ""
+        )
+
+        self.core_magnetic_table.item(0, 2).setText(
+            f"{float(manufacturer_mu):.2f}"
+            if manufacturer_mu else "-"
+        )
+
+        # 제조사 제공 Bsat (25℃ / 100℃)
+        bsat_25 = property_data.get(
+            "saturation_flux_density_25C_mT", ""
+        )
+
+        bsat_100 = property_data.get(
+            "saturation_flux_density_100C_mT", ""
+        )
+
+        self.core_magnetic_table.item(2, 2).setText(
+            f"{float(bsat_25) / 1000:.3f}"
+            if bsat_25 else "-"
+        )
+
+        self.core_magnetic_table.item(3, 2).setText(
+            f"{float(bsat_100) / 1000:.3f}"
+            if bsat_100 else "-"
+        )
+
+
+    def _on_magnetic_temperature_changed(self, index):
+
+        if index < 0:
+            return
+
+        material_id = self._selected_material_id
+
+        if not material_id:
+            return
+
+        temperature = (
+            self.core_magnetic_temperature_combo.currentData()
+        )
+
+        try:
+            mu_i = self.material_db.get_initial_permeability(
+                material_id,
+                temperature
+            )
+
+            self.core_magnetic_table.item(0, 1).setText(
+                f"{mu_i:.2f}"
+            )
+
+        except Exception as error:
+            self.core_magnetic_table.item(0, 1).setText("-")
+            print(
+                f"Initial permeability calculation error: {error}"
+            )
 
     def show_core_details(self, core_id):
 
@@ -2150,153 +2801,240 @@ class MainWindow(QMainWindow):
             ),
             None
         )
-        if core is None:
-            self.core_right_stack.setCurrentWidget(self.core_empty_page)
+
+        if not core:
             return
 
         self._selected_core_id = core_id
-        manufacturer = next(
-            (
-                item["manufacturer_name"]
-                for item in self.manufacturer_db.get_manufacturers()
-                if item["manufacturer_id"] == core["manufacturer_id"]
-            ),
-            "Unknown"
-        )
 
-        mappings = self.core_db.get_core_materials(core_id)
-        materials = self.material_db.load_materials()
-        material_by_id = {
-            item["material_id"]: item for item in materials
+        # ---------------------------------------------------------
+        # Manufacturer
+        # ---------------------------------------------------------
+        manufacturers = self.manufacturer_db.get_manufacturers()
+
+        manufacturer_names = {
+            item["manufacturer_id"]: item["manufacturer_name"]
+            for item in manufacturers
         }
 
-        manufacturer_combo = self.core_detail_manufacturer_combo
-        manufacturer_combo.blockSignals(True)
-        manufacturer_combo.clear()
-        manufacturers = self.manufacturer_db.get_manufacturers()
-        selected_index = -1
-        for index, item in enumerate(manufacturers):
-            manufacturer_combo.addItem(item["manufacturer_name"], item["manufacturer_id"])
-            if item["manufacturer_id"] == core["manufacturer_id"]:
-                selected_index = index
-        if selected_index >= 0:
-            manufacturer_combo.setCurrentIndex(selected_index)
-        manufacturer_combo.blockSignals(False)
+        manufacturer_id = core["manufacturer_id"]
+        manufacturer_name = manufacturer_names.get(
+            manufacturer_id, ""
+        )
 
-        self.core_detail_geometry_label.setText(core["geometry"])
-        self.core_detail_part_number_label.setText(core["manufacturer_part_number"])
+        combo = self.core_detail_manufacturer_combo
+        combo.blockSignals(True)
+        combo.clear()
+
+        for manufacturer in manufacturers:
+            combo.addItem(
+                manufacturer["manufacturer_name"],
+                manufacturer["manufacturer_id"]
+            )
+
+        manufacturer_index = combo.findData(manufacturer_id)
+        combo.setCurrentIndex(manufacturer_index)
+
+        combo.blockSignals(False)
+
+        # ---------------------------------------------------------
+        # Geometry
+        # ---------------------------------------------------------
+        geometry_combo = self.core_detail_geometry_combo
+        geometry_combo.blockSignals(True)
+
+        geometry = core["geometry"].upper()
+        geometry_index = geometry_combo.findText(geometry)
+
+        if geometry_index < 0:
+            geometry_combo.addItem(geometry)
+            geometry_index = geometry_combo.findText(geometry)
+
+        geometry_combo.setCurrentIndex(geometry_index)
+        geometry_combo.blockSignals(False)
+
+        # ---------------------------------------------------------
+        # Part Number
+        # Filter by Geometry only
+        # ---------------------------------------------------------
+        part_combo = self.core_detail_part_number_combo
+        part_combo.blockSignals(True)
+        part_combo.clear()
+
+        matching_cores = [
+            item for item in self.core_db.get_cores()
+            if item["geometry"].upper() == geometry
+        ]
+
+        matching_cores.sort(
+            key=lambda item: item["manufacturer_part_number"].lower()
+        )
+
+        for item in matching_cores:
+            part_combo.addItem(
+                item["manufacturer_part_number"],
+                item["core_id"]
+            )
+
+        part_index = part_combo.findData(core_id)
+
+        if part_index >= 0:
+            part_combo.setCurrentIndex(part_index)
+        else:
+            part_combo.setCurrentText(
+                core["manufacturer_part_number"]
+            )
+
+        part_combo.blockSignals(False)
+        self._refresh_core_detail_materials(manufacturer_id)
+        # ---------------------------------------------------------
+        # Core Drawing
+        # ---------------------------------------------------------
+        self.update_core_form_drawing(geometry)
+
+        # ---------------------------------------------------------
+        # Core Dimensions
+        # ---------------------------------------------------------
+        definitions = self.core_db.get_dimension_definitions(geometry)
+
+        source_dimensions = {
+            item["dimension_code"]: item["dimension_value"]
+            for item in self.core_db.get_core_dimensions(core_id)
+        }
+
+        self.core_detail_dimension_table.setRowCount(len(definitions))
+
+        for row, definition in enumerate(definitions):
+            code = definition["dimension_code"]
+            symbol = definition.get("manufacturer_symbol", code)
+            display_name = f"{symbol} : {definition.get('display_name', code)}"
+            value = source_dimensions.get(code, "")
+            unit = definition.get("unit", "mm")
+
+            self.core_detail_dimension_table.setItem(
+                row, 0, QTableWidgetItem(display_name)
+            )
+            self.core_detail_dimension_table.setItem(
+                row, 1, QTableWidgetItem(str(value))
+            )
+            self.core_detail_dimension_table.setItem(
+                row, 2, QTableWidgetItem(unit)
+            )
+
+        self.core_detail_dimension_table.resizeRowsToContents()
+
+                # ---------------------------------------------------------
+        # Calculated Magnetic Properties
+        # ---------------------------------------------------------
+        # Calculated Data 초기화
+        self.core_magnetic_table.item(4, 3).setText("-")
+
+        # EE Core Effective Area 계산
+        if geometry == "EE":
+
+            dimension_c = source_dimensions.get("C", "")
+            dimension_e = source_dimensions.get("E", "")
+
+            try:
+                c_value = float(dimension_c)
+                e_value = float(dimension_e)
+
+                ae = c_value * e_value
+
+                self.core_magnetic_table.item(4, 3).setText(
+                    f"{ae:.2f}"
+                )
+
+            except (ValueError, TypeError):
+                pass
+
+        self.core_right_stack.setCurrentWidget(self.core_detail_page)
+
+    def _refresh_core_detail_materials(self, manufacturer_id=None):
 
         material_combo = self.core_detail_material_combo
         material_combo.blockSignals(True)
         material_combo.clear()
+
         self._detail_material_ids = []
-        default_index = 0
-        for index, mapping in enumerate(mappings):
-            material = material_by_id.get(mapping["material_id"])
-            if not material:
-                continue
-            material_combo.addItem(material.get("material_name", mapping["material_id"]), mapping["material_id"])
-            self._detail_material_ids.append(mapping["material_id"])
-            if str(mapping.get("is_default", "")).strip().lower() in ("1", "true", "yes"):
-                default_index = material_combo.count() - 1
-        if material_combo.count():
-            material_combo.setCurrentIndex(default_index)
+
+        all_materials = self.material_db.load_materials()
+
+        all_materials.sort(
+            key=lambda item: (
+                item["manufacturer"].lower(),
+                item["material_name"].lower()
+            )
+        )
+
+        for material in all_materials:
+
+            material_id = material["material_id"]
+            manufacturer = material["manufacturer"]
+            material_name = material["material_name"]
+
+            display_name = f"{manufacturer} / {material_name}"
+
+            material_combo.addItem(display_name, material_id)
+            self._detail_material_ids.append(material_id)
+
         material_combo.blockSignals(False)
 
-        drawing_path = (
-            Path(__file__).resolve().parents[1]
-            / "data" / "cores" / "drawings"
-            / f'{core["geometry"].upper()}.png'
+
+    def _refresh_core_detail_materials(self, manufacturer_id=None):
+
+        material_combo = self.core_detail_material_combo
+        material_combo.blockSignals(True)
+        material_combo.clear()
+
+        self._detail_material_ids = []
+        self._selected_material_id = None
+
+        if not manufacturer_id:
+            material_combo.blockSignals(False)
+            return
+
+        manufacturers = self.manufacturer_db.get_manufacturers()
+
+        manufacturer = next(
+            (
+                item for item in manufacturers
+                if item["manufacturer_id"] == manufacturer_id
+            ),
+            None
         )
-        pixmap = QPixmap(str(drawing_path))
-        if pixmap.isNull():
-            self.core_detail_drawing_label.setPixmap(QPixmap())
-            self.core_detail_drawing_label.setText(
-                f'{core["geometry"]} Core Drawing Not Found'
-            )
-        else:
-            self.core_detail_drawing_label.setText("")
 
-            scaled_pixmap = pixmap.scaled(
-                100,
-                100,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation
-            )
+        if not manufacturer:
+            material_combo.blockSignals(False)
+            return
 
-            print("Scaled Drawing size:", scaled_pixmap.size())
+        manufacturer_name = manufacturer["manufacturer_name"]
 
-            self.core_detail_drawing_label.setPixmap(scaled_pixmap)
-            self.core_detail_dimension_layout.activate()
+        all_materials = self.material_db.load_materials()
 
-            print("===== ACTUAL LAYOUT =====")
-            print("Title:", self.core_detail_title_label.geometry())
-            print("Drawing:", self.core_detail_drawing_label.geometry())
-            print("Table:", self.core_detail_dimension_table.geometry())
-            print("=========================")
-
-            print("===== WIDGET PARENT CHECK =====")
-            print("Title parent:", type(self.core_detail_title_label.parentWidget()).__name__)
-            print("Drawing parent:", type(self.core_detail_drawing_label.parentWidget()).__name__)
-            print("Title geometry:", self.core_detail_title_label.geometry())
-            print("Drawing geometry:", self.core_detail_drawing_label.geometry())
-            print("================================")
-            print("Title object:", self.core_detail_title_label)
-            print("Title object name:", self.core_detail_title_label.objectName()) 
-
-        dimensions = self.core_db.get_core_dimensions(core_id)
-        definitions = {
-            item["dimension_code"]: item
-            for item in self.core_db.get_dimension_definitions(
-                core["geometry"]
-            )
-        }
-        dimensions_by_code = {
-            item["dimension_code"]: item for item in dimensions
-        }
-        ordered_codes = [
-            item["dimension_code"]
-            for item in sorted(
-                definitions.values(),
-                key=lambda value: int(value.get("sort_order", 0))
-            )
+        matching_materials = [
+            item for item in all_materials
+            if item["manufacturer"].strip().lower()
+            == manufacturer_name.strip().lower()
         ]
-        for item in dimensions:
-            if item["dimension_code"] not in ordered_codes:
-                ordered_codes.append(item["dimension_code"])
 
-        dimension_table = self.core_detail_dimension_table
-        dimension_table.setRowCount(len(ordered_codes))
-
-        for row, code in enumerate(ordered_codes):
-            definition = definitions.get(code, {})
-            dimension = dimensions_by_code.get(code, {})
-            symbol = definition.get("manufacturer_symbol", code)
-            name = definition.get("display_name", code)
-            values = [
-                f"{symbol} : {name}",
-                str(dimension.get("dimension_value", "-")),
-            ]
-            for column, value in enumerate(values):
-                cell = QTableWidgetItem(value)
-                if column > 0:
-                    cell.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-                dimension_table.setItem(row, column, cell)
-
-        dimension_table.resizeRowsToContents()
-        dimension_table.setFixedHeight(
-            dimension_table.horizontalHeader().height()
-            + sum(dimension_table.rowHeight(row) for row in range(dimension_table.rowCount()))
-            + 4
-        )
-        self.core_magnetic_table.resizeRowsToContents()
-        self.core_magnetic_table.setFixedHeight(
-            self.core_magnetic_table.horizontalHeader().height()
-            + sum(self.core_magnetic_table.rowHeight(row) for row in range(self.core_magnetic_table.rowCount()))
-            + 4
+        matching_materials.sort(
+            key=lambda item: item["material_name"].lower()
         )
 
-        self.core_right_stack.setCurrentWidget(self.core_detail_page)
+        for material in matching_materials:
+
+            material_id = material["material_id"]
+            material_name = material["material_name"]
+
+            display_name = f"{manufacturer_name} / {material_name}"
+
+            material_combo.addItem(display_name, material_id)
+            self._detail_material_ids.append(material_id)
+
+        material_combo.setCurrentIndex(-1)
+        material_combo.blockSignals(False)
+
 
     def update_core_dimension_table(self, core_id):
 
@@ -2452,10 +3190,11 @@ class MainWindow(QMainWindow):
             )
             return
 
+
         self._selected_core_id = saved_core_id
-        self.refresh_core_table()
-        self.select_core_in_list(saved_core_id)
-        self.show_core_details(saved_core_id)
+
+        # Close registration / edit mode and restore detail view
+        self.cancel_core_form()
 
         QMessageBox.information(
             self, "Saved",
@@ -2464,10 +3203,40 @@ class MainWindow(QMainWindow):
 
     def cancel_core_form(self):
 
+        # ---------------------------------------------------------
+        # Restore Normal View Mode
+        # ---------------------------------------------------------
+
+        # 등록용 영역 숨김
+        self.core_form_widget.hide()
+        self.core_form_button_widget.hide()
+
+        # 기존 조회 영역 다시 표시
+        self.core_material_frame.show()
+        self.core_dimension_frame.show()
+        self.core_magnetic_frame.show()
+
+        # Re-enable core selection controls
+        self.core_detail_manufacturer_combo.setEnabled(True)
+        self.core_detail_geometry_combo.setEnabled(True)
+        self.core_detail_part_number_combo.setEnabled(True)
+        self.core_detail_material_combo.setEnabled(True)
+
+        # Re-enable core management buttons
+        self.new_core_button.setEnabled(True)
+        self.copy_core_button.setEnabled(True)
+        self.edit_core_button.setEnabled(True)
+        self.delete_core_button.setEnabled(True)
+
+        # Restore the selected core
         if self._selected_core_id:
             self.show_core_details(self._selected_core_id)
         else:
-            self.core_right_stack.setCurrentWidget(self.core_empty_page)
+            # 신규 등록 취소 시 기존 Core Database 화면 유지
+            self.core_right_stack.setCurrentWidget(
+                self.core_detail_page
+            )
+
 
     def select_core_in_list(self, core_id):
 
@@ -2496,40 +3265,16 @@ class MainWindow(QMainWindow):
             self.select_core_in_list(core_id)
         self.start_core_form("edit")
 
+
     def delete_selected_core(self, core_table=None):
 
-        if core_table is not None and core_table is not self.core_table:
-            selected = core_table.selectionModel().selectedRows()
-            if not selected:
-                QMessageBox.warning(
-                    self, "Selection Required",
-                    "Select a core to delete."
-                )
-                return
-            core_id = core_table.item(selected[0].row(), 0).text()
-            row = next(
-                (
-                    index for index in range(self.core_table.rowCount())
-                    if self.core_table.item(index, 0).data(
-                        Qt.ItemDataRole.UserRole
-                    ) == core_id
-                ),
-                None
-            )
-        else:
-            selected = self.core_table.selectionModel().selectedRows()
-            if not selected:
-                QMessageBox.warning(
-                    self, "Selection Required",
-                    "Select a core to delete."
-                )
-                return
-            row = selected[0].row()
-            core_id = self.core_table.item(row, 0).data(
-                Qt.ItemDataRole.UserRole
-            )
+        core_id = self._selected_core_id
 
         if not core_id:
+            QMessageBox.warning(
+                self, "Selection Required",
+                "Select a core using the Part Number selector."
+            )
             return
 
         core = next(
@@ -2539,10 +3284,11 @@ class MainWindow(QMainWindow):
             ),
             None
         )
-        part_number = (
-            core.get("manufacturer_part_number", "")
-            if core else ""
-        )
+
+        if not core:
+            return
+
+        part_number = core.get("manufacturer_part_number", "")
 
         reply = QMessageBox.question(
             self,
@@ -2552,19 +3298,21 @@ class MainWindow(QMainWindow):
             | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
+
         if reply != QMessageBox.StandardButton.Yes:
             return
 
         try:
             self.core_db.delete_core(core_id)
 
-            # Remove dependent records to prevent orphaned CSV mappings.
+            # Remove related dimension records
             self.core_db.core_dimensions = [
                 item for item in self.core_db.core_dimensions
                 if item["core_id"] != core_id
             ]
             self.core_db.save_core_dimensions()
 
+            # Remove related material mappings
             self.core_db.core_materials = [
                 item for item in self.core_db.core_materials
                 if item["core_id"] != core_id
@@ -2572,26 +3320,31 @@ class MainWindow(QMainWindow):
             self.core_db.save_core_materials()
 
             self._selected_core_id = None
-            self.refresh_core_table()
 
             remaining = self.core_db.get_cores()
+
             if remaining:
-                self._selected_core_id = remaining[0]["core_id"]
-                self.select_core_in_list(self._selected_core_id)
-                self.show_core_details(self._selected_core_id)
+                self.show_core_details(remaining[0]["core_id"])
             else:
+                self.core_detail_manufacturer_combo.clear()
+                self.core_detail_geometry_combo.setCurrentIndex(-1)
+                self.core_detail_part_number_combo.clear()
+                self.core_detail_material_combo.clear()
+                self.core_detail_dimension_table.setRowCount(0)
                 self.core_right_stack.setCurrentWidget(
                     self.core_empty_page
                 )
 
             QMessageBox.information(
-                self, "Deleted", "Core and related mappings deleted."
+                self, "Deleted",
+                "Core and related mappings deleted."
             )
 
         except Exception as error:
             QMessageBox.critical(
                 self, "Delete Failed", str(error)
             )
+
 
     def add_material_to_selected_core(self):
 
