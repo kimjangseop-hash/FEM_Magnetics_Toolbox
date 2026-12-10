@@ -1514,7 +1514,7 @@ class MainWindow(QMainWindow):
         self.core_detail_manufacturer_combo = QComboBox()
         self.core_detail_geometry_combo = QComboBox()
         self.core_detail_geometry_combo.addItems([
-            "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
+            "EE", "ER", "EQ", "EFD", "PQ",
         ])
 
         self.core_detail_part_number_combo = QComboBox()
@@ -1556,7 +1556,7 @@ class MainWindow(QMainWindow):
 
         self.core_form_geometry = QComboBox()
         self.core_form_geometry.addItems([
-            "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
+            "EE", "ER", "EQ", "EFD", "PQ"
         ])
 
         self.core_form_size = QLineEdit()
@@ -1837,6 +1837,9 @@ class MainWindow(QMainWindow):
             ("Saturation Flux Density (Bsat)", "25℃", "-", "-", "T"),
             ("", "100℃", "-", "-", "T"),
 
+            ("Saturation Field Strength (Hsat)", "25℃", "-", "-", "A/m"),
+            ("", "100℃", "-", "-", "A/m"),
+
             ("Effective Area (Ae)", "-", "-", "-", "mm²"),
             ("Effective Length (le)", "-", "-", "-", "mm"),
             ("Core Volume (Ve)", "-", "-", "-", "mm³"),
@@ -1876,7 +1879,7 @@ class MainWindow(QMainWindow):
                 )
 
         # 온도별 2행 항목의 Parameter 및 Unit 셀 병합
-        for row in (0, 2, 8):
+        for row in (0, 2, 4, 10):
             self.core_magnetic_table.setSpan(row, 0, 2, 1)
             self.core_magnetic_table.setSpan(row, 4, 2, 1)
 
@@ -2045,7 +2048,7 @@ class MainWindow(QMainWindow):
 
         self.core_form_geometry = QComboBox()
         self.core_form_geometry.addItems([
-            "EE", "ER", "EQ", "EFD", "ETD", "PQ", "RM"
+            "EE", "ER", "EQ", "EFD", "PQ"
         ])
         self.core_form_size = QLineEdit()
         self.core_form_size.setPlaceholderText("Enter nominal size")
@@ -2263,10 +2266,12 @@ class MainWindow(QMainWindow):
                 None
             )
 
-        if mode in ("copy", "edit") and source_core is None:
+        if mode in ("copy", "edit") and source_core["geometry"] not in {
+            "EE", "ER", "EQ", "EFD", "PQ"
+        }:
             QMessageBox.warning(
-                self, "Core Not Found",
-                "The selected core could not be found."
+                self, "Unsupported Geometry",
+                "ETD and RM geometries are no longer supported."
             )
             return
 
@@ -2344,6 +2349,7 @@ class MainWindow(QMainWindow):
         self.update_core_form_drawing(
             self.core_form_geometry.currentText()
         )
+
         # ---------------------------------------------------------
         # Registration / Edit / Copy Mode UI
         # ---------------------------------------------------------
@@ -2761,6 +2767,21 @@ class MainWindow(QMainWindow):
             if bsat_100 else "-"
         )
 
+        # 제조사 제공 Hsat (25℃ / 100℃ 공통)
+        hsat = property_data.get(
+            "saturation_field_strength_Apm", ""
+        )
+
+        self.core_magnetic_table.item(4, 2).setText(
+            f"{float(hsat):.0f}"
+            if hsat else "-"
+        )
+
+        self.core_magnetic_table.item(5, 2).setText(
+            f"{float(hsat):.0f}"
+            if hsat else "-"
+        )
+
 
     def _on_magnetic_temperature_changed(self, index):
 
@@ -2923,11 +2944,11 @@ class MainWindow(QMainWindow):
 
         self.core_detail_dimension_table.resizeRowsToContents()
 
-                # ---------------------------------------------------------
+        # ---------------------------------------------------------
         # Calculated Magnetic Properties
         # ---------------------------------------------------------
         # Calculated Data 초기화
-        self.core_magnetic_table.item(4, 3).setText("-")
+        self.core_magnetic_table.item(6, 3).setText("-")
 
         # EE Core Effective Area 계산
         if geometry == "EE":
@@ -2941,7 +2962,7 @@ class MainWindow(QMainWindow):
 
                 ae = c_value * e_value
 
-                self.core_magnetic_table.item(4, 3).setText(
+                self.core_magnetic_table.item(6, 3).setText(
                     f"{ae:.2f}"
                 )
 
@@ -3058,6 +3079,16 @@ class MainWindow(QMainWindow):
 
         core_type = self.core_form_core_type.currentText()
         geometry = self.core_form_geometry.currentText()
+
+        allowed_geometries = {"EE", "ER", "EQ", "EFD", "PQ"}
+
+        if geometry not in allowed_geometries:
+            QMessageBox.warning(
+                self, "Input Error",
+                "Only EE, ER, EQ, EFD and PQ geometries are supported for new registration."
+            )
+            return
+
         nominal_size = self.core_form_size.text().strip()
         manufacturer_id = self.core_form_manufacturer.currentData()
         part_number = self.core_form_part_number.text().strip()
