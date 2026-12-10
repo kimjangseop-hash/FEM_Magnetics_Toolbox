@@ -1739,6 +1739,9 @@ class MainWindow(QMainWindow):
         self.core_detail_dimension_table.setHorizontalHeaderLabels([
             "Dimension", "Value", "Unit"
         ])
+        self.core_detail_dimension_table.horizontalHeader().setDefaultAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
         self.core_detail_dimension_table.verticalHeader().setVisible(False)
         self.core_detail_dimension_table.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
@@ -2231,8 +2234,6 @@ class MainWindow(QMainWindow):
 
         for definition in definitions:
             code = definition["dimension_code"]
-            symbol = definition.get("manufacturer_symbol", code)
-            name = definition.get("display_name", code)
 
             field = QLineEdit()
             field.setPlaceholderText("Enter value in mm")
@@ -2240,7 +2241,7 @@ class MainWindow(QMainWindow):
             field.setText(previous_values.get(code, ""))
 
             self._core_form_dimension_layout.addRow(
-                f"{symbol} : {name}", field
+                code, field
             )
             self._core_form_dimension_inputs[code] = field
 
@@ -2613,14 +2614,10 @@ class MainWindow(QMainWindow):
             for row, definition in enumerate(definitions):
                 code = definition["dimension_code"]
                 symbol = definition.get("manufacturer_symbol", code)
-                display_name = (
-                    f"{symbol} : "
-                    f"{definition.get('display_name', code)}"
-                )
                 unit = definition.get("unit", "mm")
 
                 self.core_detail_dimension_table.setItem(
-                    row, 0, QTableWidgetItem(display_name)
+                    row, 0, QTableWidgetItem(symbol)
                 )
                 self.core_detail_dimension_table.setItem(
                     row, 1, QTableWidgetItem("")
@@ -2629,6 +2626,14 @@ class MainWindow(QMainWindow):
                     row, 2, QTableWidgetItem(unit)
                 )
 
+            # 데이터 열 가운데 정렬
+            for row in range(self.core_detail_dimension_table.rowCount()):
+                for column in (0, 1, 2):
+                    item = self.core_detail_dimension_table.item(row, column)
+                    if item:
+                        item.setTextAlignment(
+                            Qt.AlignmentFlag.AlignCenter
+                        )
             self.core_detail_dimension_table.resizeRowsToContents()
 
             table_height = (
@@ -2928,19 +2933,16 @@ class MainWindow(QMainWindow):
         for row, definition in enumerate(definitions):
             code = definition["dimension_code"]
             symbol = definition.get("manufacturer_symbol", code)
-            display_name = f"{symbol} : {definition.get('display_name', code)}"
             value = source_dimensions.get(code, "")
             unit = definition.get("unit", "mm")
 
-            self.core_detail_dimension_table.setItem(
-                row, 0, QTableWidgetItem(display_name)
-            )
-            self.core_detail_dimension_table.setItem(
-                row, 1, QTableWidgetItem(str(value))
-            )
-            self.core_detail_dimension_table.setItem(
-                row, 2, QTableWidgetItem(unit)
-            )
+            for column, content in enumerate([symbol, str(value), unit]):
+                item = QTableWidgetItem(content)
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+                self.core_detail_dimension_table.setItem(
+                    row, column, item
+                )
 
         self.core_detail_dimension_table.resizeRowsToContents()
 
@@ -3108,13 +3110,14 @@ class MainWindow(QMainWindow):
 
         for definition in definitions:
             code = definition["dimension_code"]
+            symbol = definition.get("manufacturer_symbol", code)
             value = dimensions.get(code, "")
             required = str(definition.get("required", "")).strip().lower()
+
             if required in ("true", "1", "yes") and not value:
                 QMessageBox.warning(
                     self, "Input Error",
-                    f'{definition.get("display_name", code)} '
-                    f'({definition.get("manufacturer_symbol", code)}) is required.'
+                    f"{symbol} is required."
                 )
                 return
 
