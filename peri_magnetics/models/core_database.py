@@ -44,6 +44,16 @@ class CoreDatabase:
         self.core_dimension_definitions = []
         self.load_core_dimension_definitions()
 
+        self.core_magnetic_properties_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "cores"
+            / "core_magnetic_properties.csv"
+        )
+
+        self.core_magnetic_properties = []
+        self.load_core_magnetic_properties()
+
     def load_cores(self):
 
         self.cores = []
@@ -130,10 +140,28 @@ class CoreDatabase:
 
             reader = csv.DictReader(file)
 
-            for row in reader:
-                self.core_dimension_definitions.append(row)
-
         return self.core_dimension_definitions
+
+    def load_core_magnetic_properties(self):
+
+        self.core_magnetic_properties = []
+        
+        if not self.core_magnetic_properties_file.exists():
+            return self.core_magnetic_properties
+
+        with open(
+            self.core_magnetic_properties_file,
+            "r",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                self.core_magnetic_properties.append(row)
+
+        return self.core_magnetic_properties
 
     def get_dimension_definitions(self, geometry):
 
@@ -168,6 +196,138 @@ class CoreDatabase:
 
             writer.writeheader()
             writer.writerows(self.core_dimensions)
+
+    def save_core_magnetic_properties(self):
+
+        fieldnames = [
+            "core_id",
+            "property_code",
+            "manufacturer_value",
+            "calculated_value",
+            "unit",
+            "source",
+            "temperature_C",
+            "frequency_kHz",
+            "flux_density_mT",
+            "notes",
+        ]
+
+        with open(
+            self.core_magnetic_properties_file,
+            "w",
+            newline="",
+            encoding="utf-8-sig"
+        ) as file:
+
+            writer = csv.DictWriter(
+                file,
+                fieldnames=fieldnames
+            )
+
+            writer.writeheader()
+            writer.writerows(self.core_magnetic_properties)
+
+    def add_core_magnetic_properties(self, core_id, properties):
+
+        if not any(
+            core["core_id"] == core_id
+            for core in self.cores
+        ):
+            raise ValueError("Core ID does not exist.")
+
+        valid_codes = {
+            "Ae", "le", "Ve", "AL", "Core Loss"
+        }
+
+        updated_properties = []
+
+        for property_code, values in properties.items():
+
+            if property_code not in valid_codes:
+                raise ValueError(
+                    f"Invalid property code: {property_code}"
+                )
+
+            # 기존 데이터 검색
+            existing = next(
+                (
+                    item for item in self.core_magnetic_properties
+                    if item["core_id"] == core_id
+                    and item["property_code"] == property_code
+                ),
+                None
+            )
+
+            if existing:
+                # 기존 데이터 유지
+                updated = existing.copy()
+
+                # Manufacturer Data만 갱신
+                updated["manufacturer_value"] = str(
+                    values.get(
+                        "manufacturer_value",
+                        existing.get("manufacturer_value", "")
+                    )
+                ).strip()
+
+                # 나머지 값은 전달된 경우에만 갱신
+                for key in [
+                    "calculated_value",
+                    "unit",
+                    "source",
+                    "temperature_C",
+                    "frequency_kHz",
+                    "flux_density_mT",
+                    "notes",
+                ]:
+                    if key in values:
+                        updated[key] = values[key]
+
+            else:
+                # 신규 데이터 생성
+                updated = {
+                    "core_id": core_id,
+                    "property_code": property_code,
+                    "manufacturer_value": str(
+                        values.get("manufacturer_value", "")
+                    ).strip(),
+                    "calculated_value": str(
+                        values.get("calculated_value", "")
+                    ).strip(),
+                    "unit": values.get("unit", ""),
+                    "source": values.get("source", ""),
+                    "temperature_C": values.get("temperature_C", ""),
+                    "frequency_kHz": values.get("frequency_kHz", ""),
+                    "flux_density_mT": values.get("flux_density_mT", ""),
+                    "notes": values.get("notes", ""),
+                }
+
+            updated_properties.append(updated)
+
+        # 해당 코어의 기존 데이터 중 수정 대상만 교체
+        for updated in updated_properties:
+
+            self.core_magnetic_properties = [
+                item for item in self.core_magnetic_properties
+                if not (
+                    item["core_id"] == core_id
+                    and item["property_code"] == updated["property_code"]
+                )
+            ]
+
+            self.core_magnetic_properties.append(updated)
+
+        self.save_core_magnetic_properties()
+
+        return updated_properties      
+
+    def get_core_magnetic_properties(self, core_id):
+
+        return [
+            item
+            for item in self.core_magnetic_properties
+            if item["core_id"] == core_id
+        ]
 
     def add_core_dimensions(self, core_id, dimensions):
 

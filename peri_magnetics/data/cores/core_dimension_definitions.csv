@@ -1,49 +1,48 @@
-geometry,dimension_code,manufacturer_symbol,display_name,view,required,unit,sort_order
-EE,A,A,Overall Height,Front,True,mm,1
-EE,B,B,Front-view Width,Front,True,mm,2
-EE,C,C,Core Depth,Side,True,mm,3
-EE,D,D,Center Leg Width,Front,True,mm,4
-EE,E,E,Window Height,Front,True,mm,5
-EE,F,F,Center Leg Height,Front,True,mm,6
-ER,A,A,Overall Height,Front,True,mm,1
-ER,B,B,Front-view Width,Front,True,mm,2
-ER,C,C,Core Depth,Side,True,mm,3
-ER,D,D,Center Leg Width,Front,True,mm,4
-ER,E,E,Window Height,Front,True,mm,5
-ER,F,F,Center Leg Height,Front,True,mm,6
-EQ,A,A,Side-profile Height,Side,True,mm,1
-EQ,B,B,Side-profile Depth,Side,True,mm,2
-EQ,C,C,Front-view Width,Front,True,mm,3
-EQ,D,D,Side-profile Opening Height,Side,True,mm,4
-EQ,E,E,Front-view Height,Front,True,mm,5
-EQ,F,F,Side-profile Flange Dimension,Side,True,mm,6
-EQ,G,G,Front-view Vertical Dimension,Front,True,mm,7
-EFD,A,A,Overall Height,Front,True,mm,1
-EFD,B,B,Front-view Width,Front,True,mm,2
-EFD,C,C,Core Depth,Side,True,mm,3
-EFD,D,D,Center Leg Width,Front,True,mm,4
-EFD,E,E,Window Height,Front,True,mm,5
-EFD,F,F,Center Leg Height,Front,True,mm,6
-EFD,K,K,Side-view Center Feature Width,Side,True,mm,7
-ETD,A,A,Overall Height,Front,True,mm,1
-ETD,B,B,Front-view Width,Front,True,mm,2
-ETD,C,C,Core Depth,Side,True,mm,3
-ETD,D,D,Center Leg Width,Front,True,mm,4
-ETD,E,E,Window Height,Front,True,mm,5
-ETD,F,F,Center Leg Height,Front,True,mm,6
-RM,A,A,Diagonal Dimension,Front,True,mm,1
-RM,G,G,Diagonal Dimension,Front,True,mm,2
-RM,E,E,Upper Width,Front,True,mm,3
-RM,B,B,Width,Side,True,mm,4
-RM,F,F,Opening Height,Side,True,mm,5
-RM,J_FRONT,J,Vertical Dimension,Front,True,mm,6
-RM,D,D,Horizontal Dimension,Side,True,mm,7
-RM,C,C,Diagonal Dimension,Front,True,mm,8
-PQ,A,A,Overall Height,Front,True,mm,1
-PQ,B,B,Width,Side,True,mm,2
-PQ,C,C,Width,Front,True,mm,3
-PQ,D,D,Core Dimension,Side,True,mm,4
-PQ,F,F,Vertical Dimension,Front,True,mm,5
-PQ,G,G,Vertical Dimension,Front,True,mm,6
-PQ,E,E,Vertical Dimension,Front,True,mm,7
-PQ,J,J,Center Width,Front,True,mm,8
+﻿geometry,dimension_code,required,unit,sort_order
+EE,A,True,mm,1
+EE,B,True,mm,2
+EE,C,True,mm,3
+EE,D,True,mm,4
+EE,E,True,mm,5
+EE,F,True,mm,6
+ER,A,True,mm,1
+ER,B,True,mm,2
+ER,C,True,mm,3
+ER,D,True,mm,4
+ER,E,True,mm,5
+ER,F,True,mm,6
+EQ,A,True,mm,1
+EQ,B,True,mm,2
+EQ,C,True,mm,3
+EQ,D1,True,mm,4
+EQ,D2,True,mm,5
+EQ,E,True,mm,6
+EQ,F,True,mm,7
+EFD,A,True,mm,1
+EFD,B,True,mm,2
+EFD,C1,True,mm,3
+EFD,C2,True,mm,4
+EFD,D,True,mm,5
+EFD,E,True,mm,6
+EFD,F,True,mm,7
+PQ,A,True,mm,1
+PQ,B,True,mm,2
+PQ,C,True,mm,3
+PQ,D1,True,mm,4
+PQ,D2,True,mm,5
+PQ,E,True,mm,6
+PQ,F,True,mm,7
+ETD,A,True,mm,1
+ETD,B,True,mm,2
+ETD,C,True,mm,3
+ETD,D,True,mm,4
+ETD,E,True,mm,5
+ETD,F,True,mm,6
+RM,A,True,mm,1
+RM,G,True,mm,2
+RM,E,True,mm,3
+RM,B,True,mm,4
+RM,F,True,mm,5
+RM,J_FRONT,True,mm,6
+RM,D,True,mm,7
+RM,C,True,mm,8
