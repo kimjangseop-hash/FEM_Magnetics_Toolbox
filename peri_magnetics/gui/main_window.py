@@ -2699,8 +2699,14 @@ class MainWindow(QMainWindow):
                 code = definition["dimension_code"]
                 value = source_dimensions.get(code, "")
 
+                item = QTableWidgetItem(str(value))
+
+                item.setTextAlignment(
+                    Qt.AlignmentFlag.AlignCenter
+                )
+
                 self.core_detail_dimension_table.setItem(
-                    row, 1, QTableWidgetItem(str(value))
+                    row, 1, item
                 )
 
 
@@ -2743,15 +2749,20 @@ class MainWindow(QMainWindow):
         if not property_data:
             return
 
-        # 제조사 제공 초기 투자율 μi (25℃)
+        
+        # 제조사 제공 초기 투자율 μi (25℃ / 100℃ 공통)
         manufacturer_mu = property_data.get(
             "initial_permeability", ""
         )
 
-        self.core_magnetic_table.item(0, 2).setText(
+        mu_text = (
             f"{float(manufacturer_mu):.2f}"
             if manufacturer_mu else "-"
         )
+
+        self.core_magnetic_table.item(0, 2).setText(mu_text)
+        self.core_magnetic_table.item(1, 2).setText(mu_text)
+
 
         # 제조사 제공 Bsat (25℃ / 100℃)
         bsat_25 = property_data.get(
@@ -2946,19 +2957,110 @@ class MainWindow(QMainWindow):
 
         self.core_detail_dimension_table.resizeRowsToContents()
 
+
+        # ---------------------------------------------------------
+        # Manufacturer Magnetic Properties
+        # ---------------------------------------------------------
+
+        # Manufacturer Data 초기화
+        for row in range(6):
+            self.core_magnetic_table.item(row, 2).setText("-")
+
+        # 현재 Core에 연결된 기본 재질 검색
+        core_materials = self.core_db.get_core_materials(core_id)
+
+        default_mapping = next(
+            (
+                item for item in core_materials
+                if item["is_default"].strip().lower() == "true"
+            ),
+            None
+        )
+
+        if default_mapping:
+
+            material_id = default_mapping["material_id"]
+
+            material_info = self.material_db.get_material(
+                material_id
+            )
+
+            if material_info:
+
+                manufacturer = material_info["manufacturer"]
+                material_name = material_info["material_name"]
+
+                property_data = self.material_db.get_material_property(
+                    manufacturer,
+                    material_name
+                )
+
+                if property_data:
+
+                    # Initial Permeability (μi)
+                    mu_i = property_data.get(
+                        "initial_permeability", ""
+                    )
+
+                    if mu_i:
+                        mu_text = f"{float(mu_i):g}"
+
+                        self.core_magnetic_table.item(0, 2).setText(
+                            mu_text
+                        )
+                        self.core_magnetic_table.item(1, 2).setText(
+                            mu_text
+                        )
+
+
+                    # Saturation Flux Density (Bsat)
+                    # CSV unit: mT → Table unit: T
+                    b25 = property_data.get(
+                        "saturation_flux_density_25C_mT", ""
+                    )
+
+                    b100 = property_data.get(
+                        "saturation_flux_density_100C_mT", ""
+                    )
+
+                    if b25:
+                        self.core_magnetic_table.item(2, 2).setText(
+                            f"{float(b25) / 1000:.3f}"
+                        )
+
+                    if b100:
+                        self.core_magnetic_table.item(3, 2).setText(
+                            f"{float(b100) / 1000:.3f}"
+                        )
+
+                    # Saturation Field Strength (Hsat)
+                    # Manufacturer provides one common value
+                    hsat = property_data.get(
+                        "saturation_field_strength_Apm", ""
+                    )
+
+                    if hsat:
+                        hsat_text = f"{float(hsat):g}"
+
+                        self.core_magnetic_table.item(4, 2).setText(
+                            hsat_text
+                        )
+                        self.core_magnetic_table.item(5, 2).setText(
+                            hsat_text
+                        )
+
         # ---------------------------------------------------------
         # Calculated Magnetic Properties
         # ---------------------------------------------------------
         # Calculated Data 초기화
         self.core_magnetic_table.item(6, 3).setText("-")
 
-        # EE Core Effective Area 계산
-        if geometry == "EE":
+        # Effective Area (Ae) 계산
+        try:
+            if geometry == "EE":
+                dimension_c = source_dimensions.get("C", "")
+                dimension_e = source_dimensions.get("E", "")
 
-            dimension_c = source_dimensions.get("C", "")
-            dimension_e = source_dimensions.get("E", "")
-
-            try:
                 c_value = float(dimension_c)
                 e_value = float(dimension_e)
 
@@ -2968,8 +3070,21 @@ class MainWindow(QMainWindow):
                     f"{ae:.2f}"
                 )
 
-            except (ValueError, TypeError):
-                pass
+            elif geometry == "EFD":
+                dimension_c2 = source_dimensions.get("C2", "")
+                dimension_e = source_dimensions.get("E", "")
+
+                c2_value = float(dimension_c2)
+                e_value = float(dimension_e)
+
+                ae = c2_value * e_value
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{ae:.2f}"
+                )
+
+        except (ValueError, TypeError):
+            pass
 
         self.core_right_stack.setCurrentWidget(self.core_detail_page)
 
@@ -3486,7 +3601,7 @@ class MainWindow(QMainWindow):
     def set_selected_core_default_material(self):
 
         core_id = self._selected_core_id
-        material_id = self._selected_material_id()
+        material_id = self._selected_material_id
 
         if not core_id or not material_id:
             QMessageBox.information(
