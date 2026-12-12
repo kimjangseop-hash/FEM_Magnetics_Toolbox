@@ -2248,24 +2248,86 @@ class MainWindow(QMainWindow):
     def start_core_form(self, mode):
 
         selected_id = self._selected_core_id
-
-        if mode in ("copy", "edit") and not selected_id:
-            QMessageBox.warning(
-                self, "Selection Required",
-                "Select a core first."
-            )
-            return
-
         source_core = None
 
-        if selected_id:
-            source_core = next(
-                (
-                    core for core in self.core_db.get_cores()
-                    if core["core_id"] == selected_id
-                ),
-                None
+        if mode in ("edit", "copy"):
+
+            part_number = (
+                self.core_detail_part_number_combo.currentText().strip()
             )
+
+            geometry = (
+                self.core_detail_geometry_combo.currentText().upper()
+            )
+
+            if part_number:
+
+                matching_cores = [
+                    core for core in self.core_db.get_cores()
+                    if core["manufacturer_part_number"].strip().lower()
+                    == part_number.lower()
+                    and core["geometry"].upper() == geometry
+                ]
+
+                # 제조사 선택은 필수가 아님.
+                # 동일 파트넘버가 여러 제조사에 존재하면
+                # 현재 제조사 선택값으로 구분을 시도한다.
+                if len(matching_cores) > 1:
+
+                    manufacturer_id = (
+                        self.core_detail_manufacturer_combo.currentData()
+                    )
+
+                    if manufacturer_id:
+                        filtered_cores = [
+                            core for core in matching_cores
+                            if core["manufacturer_id"] == manufacturer_id
+                        ]
+
+                        if filtered_cores:
+                            matching_cores = filtered_cores
+
+                if len(matching_cores) == 1:
+                    source_core = matching_cores[0]
+                    selected_id = source_core["core_id"]
+
+                elif len(matching_cores) > 1:
+                    QMessageBox.warning(
+                        self,
+                        "Duplicate Part Number",
+                        "동일한 파트넘버가 여러 제조사에 등록되어 있습니다.\n"
+                        "정확한 코어를 선택하려면 제조사를 선택해 주세요."
+                    )
+                    return
+
+                else:
+                    QMessageBox.warning(
+                        self,
+                        "Core Not Found",
+                        "입력한 파트넘버에 해당하는 코어를 찾을 수 없습니다."
+                    )
+                    return
+
+            elif selected_id:
+
+                source_core = next(
+                    (
+                        core for core in self.core_db.get_cores()
+                        if core["core_id"] == selected_id
+                    ),
+                    None
+                )
+
+            if not source_core:
+                QMessageBox.warning(
+                    self,
+                    "Selection Required",
+                    "파트넘버를 입력하거나 코어를 선택해 주세요."
+                )
+                return
+
+        else:
+            selected_id = None
 
         if mode in ("copy", "edit") and source_core["geometry"] not in {
             "EE", "ER", "EQ", "EFD", "PQ"
