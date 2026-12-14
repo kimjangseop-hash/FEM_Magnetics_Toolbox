@@ -133,28 +133,59 @@ def calculate_ee(d: Mapping[str, float]) -> EffectiveParameters:
 
 
 
+
 def _round_post_lateral_leg_area(d: Mapping[str, float]) -> float:
-    """MKF Utils.cpp round_post_lateral_leg_aperture + CorePieceEtd area."""
-    _require(d, "A", "C", "E")
-    a, c, e = float(d["A"]), float(d["C"]), float(d["E"])
+    """Calculate ER round-post lateral leg area using PERI dimensions."""
+
+    _require(d, "A", "C", "D")
+
+    a = float(d["A"])
+    c = float(d["C"])
+    e = float(d["D"])
+
     _positive("C", c)
-    _positive("E", e)
+    _positive("D (ER centre leg diameter)", e)
 
     g = float(d.get("G", 0) or 0)
-    aperture = g / 2 if g > 0 else e / 2 * cos(asin(c / e))
+    aperture = (
+        g / 2
+        if g > 0
+        else e / 2 * cos(asin(c / e))
+    )
+
     if g > 0:
         theta = acos(aperture / (e / 2))
     else:
         theta = asin(c / e)
 
-    segment_area = (e / 2) ** 2 / 2 * (2 * theta - sin(2 * theta))
+    segment_area = (e / 2) ** 2 / 2 * (
+        2 * theta - sin(2 * theta)
+    )
+
     return c * (a / 2 - aperture) - segment_area
 
 
+
+
 def calculate_er(d: Mapping[str, float]) -> EffectiveParameters:
-    """MKF CorePieceEr inherits CorePieceEtd; round centre-post calculation."""
+    """Calculate ER effective parameters using PERI dimension symbols."""
+
     _require(d, "A", "B", "C", "D", "E", "F")
-    a, b, c, dd, e, f = (float(d[k]) for k in ("A", "B", "C", "D", "E", "F"))
+
+    A, B, C, D, E, F = (
+        float(d[k]) for k in ("A", "B", "C", "D", "E", "F")
+    )
+
+    # PERI dimensions mapped to OpenMagnetics CorePieceEr:
+    # OpenMagnetics A, B, C, E, F, D
+    # PERI         A, B, C, D, E, F
+
+    a = A
+    b = B
+    c = C
+    dd = F
+    e = D
+    f = E
 
     h = b - dd
     q = c
@@ -162,14 +193,29 @@ def calculate_er(d: Mapping[str, float]) -> EffectiveParameters:
     s1 = 0.5959 * s
     p = _round_post_lateral_leg_area(d) / c
 
-    lengths = [dd, (e - f) / 2, dd,
-               pi / 8 * (p + h), pi / 8 * (2 * s1 + h)]
-    areas = [2 * q * p, 2 * q * h, pi * s ** 2]
-    areas += [(areas[0] + areas[1]) / 2, (areas[1] + areas[2]) / 2]
+    lengths = [
+        dd,
+        (e - f) / 2,
+        dd,
+        pi / 8 * (p + h),
+        pi / 8 * (2 * s1 + h),
+    ]
+
+    areas = [
+        2 * q * p,
+        2 * q * h,
+        pi * s ** 2,
+    ]
+    areas += [
+        (areas[0] + areas[1]) / 2,
+        (areas[1] + areas[2]) / 2,
+    ]
 
     c1 = sum(lengths[i] / areas[i] for i in range(5))
     c2 = sum(lengths[i] / (areas[i] ** 2) for i in range(5))
+
     return _finish(c1, c2, min(areas))
+
 
 
 
@@ -328,7 +374,7 @@ def calculate(geometry: str, dimensions: Mapping[str, float]) -> EffectiveParame
     result = CALCULATORS[key](dimensions)
 
     # OpenMagnetics TWO_PIECE_SET assembly correction.
-    if key in ("EE", "EFD"):
+    if key in ("EE", "ER", "EFD"):
         return EffectiveParameters(
             c1_per_mm=result.c1_per_mm,
             c2_per_mm3=result.c2_per_mm3,

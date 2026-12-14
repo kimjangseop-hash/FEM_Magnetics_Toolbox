@@ -2951,11 +2951,12 @@ class MainWindow(QMainWindow):
     def _update_calculated_magnetic_properties(
         self, geometry, source_dimensions, core_id=None
     ):
+
         # Calculated Data 초기화
         for row in (6, 7, 8):
             self.core_magnetic_table.item(row, 3).setText("-")
 
-        try:          
+        try:
             if geometry == "EE":
                 result = calculate("EE", source_dimensions)
 
@@ -2969,6 +2970,18 @@ class MainWindow(QMainWindow):
                     f"{result.ve_mm3:.2f}"
                 )
 
+            elif geometry == "ER":
+                result = calculate("ER", source_dimensions)
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{result.ae_mm2:.2f}"
+                )
+                self.core_magnetic_table.item(7, 3).setText(
+                    f"{result.le_mm:.2f}"
+                )
+                self.core_magnetic_table.item(8, 3).setText(
+                    f"{result.ve_mm3:.2f}"
+                )
 
             elif geometry == "EFD":
                 result = calculate("EFD", source_dimensions)
@@ -2976,11 +2989,9 @@ class MainWindow(QMainWindow):
                 self.core_magnetic_table.item(6, 3).setText(
                     f"{result.ae_mm2:.2f}"
                 )
-
                 self.core_magnetic_table.item(7, 3).setText(
                     f"{result.le_mm:.2f}"
                 )
-
                 self.core_magnetic_table.item(8, 3).setText(
                     f"{result.ve_mm3:.2f}"
                 )
@@ -2989,6 +3000,7 @@ class MainWindow(QMainWindow):
             print(
                 f"[Core Calculation Error] {core_id or geometry}: {exc}"
             )
+
 
     def show_core_details(self, core_id):
 
