@@ -2983,6 +2983,19 @@ class MainWindow(QMainWindow):
                     f"{result.ve_mm3:.2f}"
                 )
 
+            elif geometry == "EQ":
+                result = calculate("EQ", source_dimensions)
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{result.ae_mm2:.2f}"
+                )
+                self.core_magnetic_table.item(7, 3).setText(
+                    f"{result.le_mm:.2f}"
+                )
+                self.core_magnetic_table.item(8, 3).setText(
+                    f"{result.ve_mm3:.2f}"
+                )    
+
             elif geometry == "EFD":
                 result = calculate("EFD", source_dimensions)
 

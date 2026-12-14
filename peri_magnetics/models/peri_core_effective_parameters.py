@@ -217,6 +217,61 @@ def calculate_er(d: Mapping[str, float]) -> EffectiveParameters:
     return _finish(c1, c2, min(areas))
 
 
+def calculate_eq(d):
+    _require(d, "A", "B", "C", "D1", "D2", "E", "F")
+
+    A, B, C, D1, D2, E, F = (
+        float(d[k]) for k in ("A", "B", "C", "D1", "D2", "E", "F")
+    )
+
+    # OpenMagnetics CorePieceEtd dimension mapping
+    etd_dimensions = {
+        "A": A,
+        "B": B,
+        "C": C,
+        "D": F,
+        "E": D1,
+        "F": E,
+        "G": D2,
+    }
+
+    h = B - F
+    q = C
+    s = E / 2
+    s1 = 0.5959 * s
+
+    lateral_area = _round_post_lateral_leg_area({
+        "A": A,
+        "C": C,
+        "D": D1,
+        "G": D2,
+    })
+
+    p = lateral_area / C
+
+    lengths = [
+        F,
+        (D1 - E) / 2,
+        F,
+        pi / 8 * (p + h),
+        pi / 8 * (2 * s1 + h),
+    ]
+
+    areas = [
+        2 * q * p,
+        2 * q * h,
+        pi * s ** 2,
+    ]
+    areas += [
+        (areas[0] + areas[1]) / 2,
+        (areas[1] + areas[2]) / 2,
+    ]
+
+    c1 = sum(lengths[i] / areas[i] for i in range(5))
+    c2 = sum(lengths[i] / (areas[i] ** 2) for i in range(5))
+
+    return _finish(c1, c2, min(areas))
+
 
 
 
@@ -354,10 +409,10 @@ def calculate_pq(d: Mapping[str, float]) -> EffectiveParameters:
 CALCULATORS = {
     "EE": calculate_ee,
     "ER": calculate_er,
+    "EQ": calculate_eq,
     "EFD": calculate_efd,
     "PQ": calculate_pq,
 }
-
 
 
 def calculate(geometry: str, dimensions: Mapping[str, float]) -> EffectiveParameters:
@@ -374,7 +429,7 @@ def calculate(geometry: str, dimensions: Mapping[str, float]) -> EffectiveParame
     result = CALCULATORS[key](dimensions)
 
     # OpenMagnetics TWO_PIECE_SET assembly correction.
-    if key in ("EE", "ER", "EFD"):
+    if key in ("EE", "ER", "EQ", "EFD"):
         return EffectiveParameters(
             c1_per_mm=result.c1_per_mm,
             c2_per_mm3=result.c2_per_mm3,
