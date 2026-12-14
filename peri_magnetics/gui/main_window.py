@@ -3892,20 +3892,6 @@ class MainWindow(QMainWindow):
         try:
             self.core_db.delete_core(core_id)
 
-            # Remove related dimension records
-            self.core_db.core_dimensions = [
-                item for item in self.core_db.core_dimensions
-                if item["core_id"] != core_id
-            ]
-            self.core_db.save_core_dimensions()
-
-            # Remove related material mappings
-            self.core_db.core_materials = [
-                item for item in self.core_db.core_materials
-                if item["core_id"] != core_id
-            ]
-            self.core_db.save_core_materials()
-
             self._selected_core_id = None
 
             remaining = self.core_db.get_cores()

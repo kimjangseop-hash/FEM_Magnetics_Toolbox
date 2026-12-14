@@ -729,24 +729,50 @@ class CoreDatabase:
 
         return target_core
 
+
     def delete_core(self, core_id):
 
-        target_core = None
-
-        for core in self.cores:
-
-            if core["core_id"] == core_id:
-                target_core = core
-                break
+        target_core = next(
+            (
+                core for core in self.cores
+                if core["core_id"] == core_id
+            ),
+            None
+        )
 
         if target_core is None:
             raise ValueError("Core not found.")
 
-        self.cores.remove(target_core)
-
+        # 1. 코어 기본 정보 삭제
+        self.cores = [
+            core for core in self.cores
+            if core["core_id"] != core_id
+        ]
         self.save_cores()
 
+        # 2. 코어 치수 삭제
+        self.core_dimensions = [
+            item for item in self.core_dimensions
+            if item["core_id"] != core_id
+        ]
+        self.save_core_dimensions()
+
+        # 3. 코어 재료 연결 삭제
+        self.core_materials = [
+            item for item in self.core_materials
+            if item["core_id"] != core_id
+        ]
+        self.save_core_materials()
+
+        # 4. 코어 자기 특성 삭제
+        self.core_magnetic_properties = [
+            item for item in self.core_magnetic_properties
+            if item["core_id"] != core_id
+        ]
+        self.save_core_magnetic_properties()
+
         return target_core
+
 
     def save_cores(self):
 
