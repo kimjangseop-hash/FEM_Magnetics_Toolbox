@@ -9,8 +9,13 @@ class MaterialDatabase:
 
     def __init__(self):
         self.data_dir = Path(__file__).resolve().parents[1] / "data"
+
         self.database_file = (
             self.data_dir / "materials" / "material_database.csv"
+        )
+
+        self.properties_file = (
+            self.data_dir / "materials" / "material_properties.csv"
         )
 
     def load_materials(self):
@@ -34,6 +39,47 @@ class MaterialDatabase:
             materials = list(reader)
 
         return materials
+
+    def load_material_properties(self):
+        """
+        제조사별 재료 물성 데이터 파일을 읽어 반환한다.
+        """
+
+        if not self.properties_file.exists():
+            raise FileNotFoundError(
+                f"재료 물성 파일을 찾을 수 없습니다: {self.properties_file}"
+            )
+
+        with open(
+            self.properties_file,
+            mode="r",
+            encoding="utf-8-sig",
+            newline=""
+        ) as file:
+
+            reader = csv.DictReader(file)
+            properties = list(reader)
+
+        return properties
+
+    def get_material_property(self, manufacturer, material_name):
+        """
+        제조사와 재질명으로 물성 정보를 검색한다.
+        """
+
+        properties = self.load_material_properties()
+
+        for item in properties:
+            if (
+                item["manufacturer"].strip().casefold()
+                == manufacturer.strip().casefold()
+                and
+                item["material_name"].strip().casefold()
+                == material_name.strip().casefold()
+            ):
+                return item
+
+        return None
 
     def get_material(self, material_id):
         """
@@ -151,12 +197,6 @@ class MaterialDatabase:
 
         bh_model = self.create_bh_interpolator(material_id)
 
-        print(
-            f"선택된 재료: "
-            f"{material['manufacturer']} "
-            f"{material['material_name']}"
-        )
-
         return bh_model
 
     def create_bh_interpolator(self, material_id):
@@ -179,7 +219,42 @@ class MaterialDatabase:
         bh_model = self.create_bh_interpolator(material_id)
 
         return bh_model.temperatures.copy()
-    
+
+    def get_initial_permeability(self, material_id, temperature):
+        """
+        B-H 데이터의 첫 번째 구간 기울기를 이용해
+        초기 상대 투자율을 계산한다.
+
+        단위: 무차원
+        """
+
+        import numpy as np
+
+        bh_model = self.create_bh_interpolator(material_id)
+
+        temperature = float(temperature)
+
+        if temperature not in bh_model.temperatures:
+            raise ValueError(
+                f"지원하지 않는 온도입니다: {temperature}℃"
+            )
+
+        curve = bh_model.curves[temperature]
+
+        H = curve["H"]
+        B = curve["B"]
+
+        if len(H) < 2 or H[1] <= H[0]:
+            raise ValueError("초기 투자율을 계산할 데이터가 부족합니다.")
+
+        mu0 = 4 * np.pi * 1e-7
+
+        initial_slope = (
+            (B[1] - B[0]) / (H[1] - H[0])
+        )
+
+        return float(initial_slope / mu0)
+        
     def validate_material(self, material_id):
         """
         등록된 재료의 B-H 데이터 파일을 검증한다.

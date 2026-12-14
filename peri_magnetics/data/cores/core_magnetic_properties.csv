@@ -1,0 +1,3 @@
+﻿core_id,property_code,manufacturer_value,calculated_value,unit,source,temperature_C,frequency_kHz,flux_density_mT,notes
+CORE018,le,68,,mm,manufacturer,,,,
+CORE018,Ve,4690,,mm³,manufacturer,,,,

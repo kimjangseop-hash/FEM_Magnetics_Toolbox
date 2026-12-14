@@ -1,0 +1,1156 @@
+manufacturer,material_name,commercial_name,material_type,material_family,composition,initial_permeability,saturation_flux_density_25C_mT,saturation_flux_density_100C_mT,saturation_field_strength_Apm,curie_temperature_C,resistivity_ohm_m,application
+ACME,A043,ACME A043,ferrite,A,MnZn,4439.901922,460,300,1200,160,2.00E-01,signalProcessing
+ACME,A044,ACME A044,ferrite,A,MnZn,3781.066807,450,315,1200,170,1.00E+00,signalProcessing
+ACME,A05,ACME A05,ferrite,A,MnZn,5006.657458,440,300,1200,140,2.00E-01,signalProcessing
+ACME,A06,ACME A06,ferrite,A,MnZn,6199.285194,420,280,1200,140,2.00E-01,signalProcessing
+ACME,A061,,ferrite,A,MnZn,3826.24,460,300,1200,160,2.00E-01,signalProcessing
+ACME,A062,ACME A062,ferrite,A,MnZn,6177.033731,460,320,1200,160,2.00E-01,signalProcessing
+ACME,A064,ACME A064,ferrite,A,MnZn,5518.21915,470,330,1200,170,1.00E+00,signalProcessing
+ACME,A07,,ferrite,A,MnZn,3658.9,400,200,1200,130,3.50E-01,signalProcessing
+ACME,A071,ACME A071,ferrite,A,MnZn,7111.390106,440,280,1200,145,3.50E-01,signalProcessing
+ACME,A072,,ferrite,A,MnZn,6845.910815,485,340,1200,180,2.00E-01,signalProcessing
+ACME,A10,ACME A10,ferrite,A,MnZn,9334.459037,410,210,1200,130,1.50E-01,signalProcessing
+ACME,A102,ACME A102,ferrite,A,MnZn,9557.239679,380,180,1200,120,1.50E-01,signalProcessing
+ACME,A103,ACME A103,ferrite,A,MnZn,10678.9762,420,220,1200,130,1.50E-01,signalProcessing
+ACME,A104,ACME A104,ferrite,A,MnZn,10081.40874,460,295,1200,155,1.50E-01,signalProcessing
+ACME,A121,ACME A121,ferrite,A,MnZn,12000.05823,380,180,1200,110,1.20E-01,signalProcessing
+ACME,A13,ACME A13,ferrite,A,MnZn,11433.8547,400,200,1200,125,1.50E-01,signalProcessing
+ACME,A151,ACME A151,ferrite,A,MnZn,16420.52638,400,170,1200,110,1.00E-01,signalProcessing
+ACME,A30,,ferrite,A,NiZn,300,435,,4000,250,1.00E+06,signalProcessing
+ACME,A31,,ferrite,A,NiZn,300,435,,4000,250,1.00E+06,signalProcessing
+ACME,A40,,ferrite,A,NiZn,400,430,,4000,250,1.00E+06,signalProcessing
+ACME,A50,,ferrite,A,NiZn,500,330,,4000,150,1.00E+06,signalProcessing
+ACME,ACME D27,ACME D27,ferrite,D,NiZn,736.5122602,365,,4000,150,1.00E+06,power
+ACME,ACME K10,ACME K10,ferrite,K,NiZn,949.9744117,355,,4000,160,1.00E+06,signalProcessing
+ACME,B30,,ferrite,B,NiZn,300,470,,4000,300,1.00E+06,signalProcessing
+ACME,B40,,ferrite,B,NiZn,400,430,,4000,240,1.00E+06,signalProcessing
+ACME,B45,,ferrite,B,NiZn,450,450,,4000,240,1.00E+06,
+ACME,B60,,ferrite,B,NiZn,600,430,,4000,210,1.00E+06,signalProcessing
+ACME,D1C,ACME D1C,ferrite,D,NiZn,395.5213519,360,,4000,160,1.00E+06,power
+ACME,D25,ACME D25,ferrite,D,NiZn,525.2182887,390,,4000,180,1.00E+06,power
+ACME,D28,ACME D28,ferrite,D,NiZn,800.6718818,365,,4000,150,1.00E+06,power
+ACME,D30,ACME D30,ferrite,D,NiZn,899.1779529,340,,4000,140,1.00E+06,power
+ACME,D35,ACME D35,ferrite,D,NiZn,1170.804728,305,,1200,120,1.00E+06,power
+ACME,D37,ACME D37,ferrite,D,NiZn,1469.27002,290,,1200,110,1.00E+06,power
+ACME,D40,ACME D40,ferrite,D,NiZn,2249.192439,275,,1200,90,1.00E+06,power
+ACME,F10,,ferrite,F,NiZn,100,330,,4000,170,1.00E+06,signalProcessing
+ACME,F100,,ferrite,F,NiZn,1000,335,,4000,130,1.00E+06,signalProcessing
+ACME,F52,,ferrite,F,NiZn,410,325,,4000,140,1.00E+06,signalProcessing
+ACME,F80,,ferrite,F,NiZn,800,360,,4000,150,1.00E+06,signalProcessing
+ACME,H2,,ferrite,H,NiZn,50,400,,4000,300,1.00E+06,signalProcessing
+ACME,H3,,ferrite,H,NiZn,100,330,,4000,250,1.00E+06,signalProcessing
+ACME,H3A,,ferrite,H,NiZn,125,320,,4000,230,1.00E+06,signalProcessing
+ACME,H3B,,ferrite,H,NiZn,150,330,,4000,220,1.00E+06,signalProcessing
+ACME,H4,,ferrite,H,NiZn,300,330,,4000,160,1.00E+06,signalProcessing
+ACME,H5,,ferrite,H,NiZn,250,410,,4000,250,1.00E+06,signalProcessing
+ACME,H5M,,ferrite,H,NiZn,230,430,,4000,280,1.00E+06,signalProcessing
+ACME,H5N,,ferrite,H,NiZn,300,390,,4000,200,1.00E+06,signalProcessing
+ACME,H5R,,ferrite,H,NiZn,200,400,,4000,240,1.00E+06,signalProcessing
+ACME,K07,,ferrite,K ferrite NiZn,MnZn,700,350,250,4000,180,1.00E+06,signalProcessing
+ACME,K081,ACME K081,ferrite,K,NiZn,763.7668171,410,,4000,190,1.00E+06,signalProcessing
+ACME,K12,ACME K12,ferrite,K,NiZn,1184.741824,355,,1200,160,1.00E+06,signalProcessing
+ACME,K13,ACME K13,ferrite,K,NiZn,1256.057229,340,,1200,150,1.00E+06,signalProcessing
+ACME,K15,ACME K15,ferrite,K,NiZn,1483.075421,330,,1200,130,1.00E+06,signalProcessing
+ACME,K151,ACME K151,ferrite,K,NiZn,1469.27002,290,,1200,110,1.00E+06,signalProcessing
+ACME,K20,ACME K20,ferrite,K,NiZn,1896.589185,300,,1200,100,1.00E+06,signalProcessing
+ACME,K25,ACME K25,ferrite,K,NiZn,2052.16,275,,1200,90,1.00E+06,signalProcessing
+ACME,L1,,ferrite,L,NiZn,150,410,,4000,250,1.00E+06,signalProcessing
+ACME,L2,,ferrite,L,NiZn,75,420,,4000,250,1.00E+06,signalProcessing
+ACME,L4,,ferrite,L,NiZn,50,395,,4000,300,1.00E+06,signalProcessing
+ACME,L5,,ferrite,L,NiZn,120,390,,4000,250,1.00E+06,signalProcessing
+ACME,L6,,ferrite,L,NiZn,14,265,,8000,300,1.00E+06,signalProcessing
+ACME,M80,,ferrite,M,NiZn,800,315,,4000,140,1.00E+06,signalProcessing
+ACME,N07,ACME N07,ferrite,N,MnZn,6827.684638,400,220,1200,130,1.50E-01,power
+ACME,N10,ACME N10,ferrite,N,MnZn,9918.397143,380,130,1200,100,1.20E-01,power
+ACME,N4,ACME N4,ferrite,N,MnZn,2500.746627,450,320,1200,170,7.50E+00,power
+ACME,N42,,ferrite,N,MnZn,3750.7455,530,425,1200,250,5.00E+00,power
+ACME,N43,ACME N43,ferrite,N,MnZn,750.6656809,490,400,1200,250,2.00E+00,power
+ACME,N5,ACME N5,ferrite,N,MnZn,2036.96,370,285,1200,130,1.40E+02,power
+ACME,P4,,ferrite,P,MnZn,2552.58486,480,380,1200,220,5.50E+00,power
+ACME,P41,,ferrite,P,MnZn,2321.03664,495,395,1200,230,4.00E+00,power
+ACME,P42,ACME P42,ferrite,P,MnZn,1753.1,520,420,1200,240,8.00E+00,power
+ACME,P45,,ferrite,P,MnZn,3178.037721,530,405,1200,215,5.00E+00,power
+ACME,P451,,ferrite,P,MnZn,3801.14505,540,420,1200,215,5.00E+00,power
+ACME,P452,,ferrite,P,MnZn,3333.79287,520,415,1200,215,5.00E+00,power
+ACME,P47,,ferrite,P,MnZn,2953.53351,520,420,1200,220,5.00E+00,power
+ACME,P48,ACME P48,ferrite,P,MnZn,2437.081682,515,410,1200,220,5.00E+00,power
+ACME,P49,,ferrite,P,MnZn,1603.759313,540,460,1200,280,3.00E+00,power
+ACME,P491,,ferrite,P,MnZn,1544.742281,600,500,1200,300,5.00E+00,power
+ACME,P492,,ferrite,P,MnZn,2753.65359,530,425,1200,245,5.00E+00,power
+ACME,P5,ACME P5,ferrite,P,MnZn,2015.410569,470,350,1200,220,6.40E+00,power
+ACME,P51,ACME P51,ferrite,P,MnZn,1497.645665,490,400,1200,250,1.20E+01,power
+ACME,P52,ACME P52,ferrite,P,MnZn,1954.3437,500,400,1200,250,6.50E+00,power
+ACME,P53,ACME P53,ferrite,P,MnZn,1201.157648,515,420,1200,280,1.00E+01,power
+ACME,P61,ACME P61,ferrite,P,MnZn,787.9167897,515,430,1200,280,1.00E+01,power
+ACME,P63,ACME P63,ferrite,P,MnZn,909.9167897,540,450,1200,280,1.00E+01,power
+AT&M,1K107,,nanocrystalline,1K107,proprietary,80000,1240,,20,570,1.15E-06,interferenceSuppression
+Chang Sung,CSC High Flux 125,Chang Sung High Flux 125?,powder,High Flux,FeNi,125,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC High Flux 147,Chang Sung High Flux 147?,powder,High Flux,FeNi,147,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC High Flux 160,Chang Sung High Flux 160?,powder,High Flux,FeNi,160,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC High Flux 26,Chang Sung High Flux 26?,powder,High Flux,FeNi,26,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC High Flux 60,Chang Sung High Flux 60?,powder,High Flux,FeNi,60,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 125,Chang Sung MPP 125?,powder,MPP,FeNiMo,125,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 147,Chang Sung MPP 147?,powder,MPP,FeNiMo,147,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 160,Chang Sung MPP 160?,powder,MPP,FeNiMo,160,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 173,Chang Sung MPP 173?,powder,MPP,FeNiMo,173,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 200,Chang Sung MPP 200?,powder,MPP,FeNiMo,200,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 26,Chang Sung MPP 26?,powder,MPP,FeNiMo,26,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC MPP 60,Chang Sung MPP 60?,powder,MPP,FeNiMo,60,,700,7957,450,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Mega Flux 26,Chang Sung Mega Flux 26?,powder,Mega Flux,FeSi,26,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Mega Flux 50,Chang Sung Mega Flux 50?,powder,Mega Flux,FeSi,50,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Mega Flux 60,Chang Sung Mega Flux 60?,powder,Mega Flux,FeSi,60,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Mega Flux 75,Chang Sung Mega Flux 75?,powder,Mega Flux,FeSi,75,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Mega Flux 90,Chang Sung Mega Flux 90?,powder,Mega Flux,FeSi,90,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Sendust 125,Chang Sung Sendust 125?,powder,Sendust,FeSiAl,125,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Sendust 26,Chang Sung Sendust 26?,powder,Sendust,FeSiAl,26,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Sendust 60,Chang Sung Sendust 60?,powder,Sendust,FeSiAl,60,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Sendust 75,Chang Sung Sendust 75?,powder,Sendust,FeSiAl,75,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Chang Sung,CSC Sendust 90,Chang Sung Sendust 90?,powder,Sendust,FeSiAl,90,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Cosmo Ferrites,CF124,,ferrite,CF,MnZn,2500,490,390,1200,220,5.00E-01,power
+Cosmo Ferrites,CF130,,ferrite,CF,MnZn,3000,520,410,1200,220,4.00E+00,power
+Cosmo Ferrites,CF138,,ferrite,CF,MnZn,2000,480,380,1200,210,6.00E+00,power
+Cosmo Ferrites,CF139,,ferrite,CF,MnZn,2100,490,390,1200,210,8.00E+00,power
+Cosmo Ferrites,CF140,,ferrite,CF,MnZn,2500,390,310,1200,150,1.00E+00,signalProcessing
+Cosmo Ferrites,CF190,,ferrite,CF,MnZn,6000,400,280,1200,120,3.00E-01,signalProcessing
+Cosmo Ferrites,CF191,,ferrite,CF,MnZn,4300,450,300,1200,150,2.00E-01,signalProcessing
+Cosmo Ferrites,CF195,,ferrite,CF,MnZn,5000,400,260,1200,120,2.00E-01,signalProcessing
+Cosmo Ferrites,CF197,,ferrite,CF,MnZn,7000,400,260,1200,115,2.00E-01,signalProcessing
+Cosmo Ferrites,CF199,,ferrite,CF,MnZn,9000,400,260,1200,115,1.00E-01,signalProcessing
+Cosmo Ferrites,CF249,,ferrite,CF,MnZn,1500,500,415,1200,240,1.40E+01,power
+Cosmo Ferrites,CF265,,ferrite,CF,MnZn,5000,460,320,1200,160,2.00E-01,signalProcessing
+Cosmo Ferrites,CF292,,ferrite,CF,MnZn,1800,500,440,1200,250,8.00E+00,power
+Cosmo Ferrites,CF295,,ferrite,CF,MnZn,3000,525,410,1200,215,5.00E+00,power
+Cosmo Ferrites,CF296,,ferrite,CF,MnZn,3200,540,430,1200,215,5.00E+00,power
+Cosmo Ferrites,CF296A,,ferrite,CF,MnZn,3300,540,430,1200,215,6.00E+00,power
+Cosmo Ferrites,CF297,,ferrite,CF,MnZn,2300,520,410,1200,210,4.00E+00,power
+Cosmo Ferrites,CF297A,,ferrite,CF,MnZn,2300,520,410,1200,220,4.00E+00,power
+Crown Ferrite Enterprise,D4,,ferrite,D,NiZn,200,350,,1200,250,1.00E+05,
+Crown Ferrite Enterprise,EM11,,ferrite,EM,NiZn,300,300,,1200,140,1.00E+05,
+Crown Ferrite Enterprise,FS2,,ferrite,FS,NiZn,350,450,,1200,250,1.00E+05,
+Crown Ferrite Enterprise,L18K,,ferrite,L,NiZn,1800,380,,1200,140,1.00E+05,
+Crown Ferrite Enterprise,L3,,ferrite,L,NiZn,850,220,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,L52,,ferrite,L,NiZn,650,270,,1200,200,1.00E+05,
+Crown Ferrite Enterprise,L62,,ferrite,L,NiZn,800,250,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,L92,,ferrite,L,NiZn,1500,270,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,LI1,,ferrite,LI,NiZn,750,350,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,LI6,,ferrite,LI,NiZn,600,370,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,LIY,,ferrite,LIY,NiZn,280,310,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,M1,,ferrite,M,NiZn,100,300,,1200,300,1.00E+04,
+Crown Ferrite Enterprise,M3,,ferrite,M,NiZn,12,230,,1200,300,1.00E+04,
+Crown Ferrite Enterprise,M4,,ferrite,M,NiZn,50,300,,1200,300,1.00E+04,
+Crown Ferrite Enterprise,M4A,,ferrite,M,NiZn,100,280,,1200,250,1.00E+04,
+Crown Ferrite Enterprise,M8,,ferrite,M,NiZn,50,340,,1200,300,1.00E+04,
+Crown Ferrite Enterprise,Q1,,ferrite,Q,NiZn,250,300,,1200,120,1.00E+05,
+Crown Ferrite Enterprise,Q4,,ferrite,Q,NiZn,350,250,,1200,150,1.00E+05,
+Crown Ferrite Enterprise,QL8,,ferrite,QL,NiZn,300,330,,1200,250,1.00E+05,
+Crown Ferrite Enterprise,V2,,ferrite,V,NiZn,30,320,,1200,300,1.00E+04,
+Crown Ferrite Enterprise,V2M,,ferrite,V,NiZn,40,330,,1200,300,1.00E+04,
+Curie Industrial,Curie 23,Curie Industrial Curie 23,powder,IP,iron,23,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 33,Curie Industrial Curie 33,powder,IP,iron,33,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 35,Curie Industrial Curie 35,powder,IP,iron,35,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 55,Curie Industrial Curie 55,powder,IP,iron,55,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 60,Curie Industrial Curie 60,powder,IP,iron,60,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 75,Curie Industrial Curie 75,powder,IP,iron,75,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 75H,Curie Industrial Curie 75H,powder,IP,iron,75,1000,,0,,1.00E+02,power
+Curie Industrial,Curie 90,Curie Industrial Curie 90,powder,IP,iron,90,1000,,0,,1.00E+02,power
+Curie Industrial,Curie FC48,Curie Industrial Curie FC48,powder,FC,FeSi,52,1300,,0,,1.00E+02,power
+Curie Industrial,Curie FC56,Curie Industrial Curie FC56,powder,FC,FeSi,54,1300,,0,320,1.00E+02,power
+Curie Industrial,Curie SF53,Curie Industrial Curie SF53,powder,SF,FeSi,55,1300,,0,180,1.00E+02,power
+Curie Industrial,Curie SF53-200,Curie Industrial Curie SF53-200,powder,SF,FeSi,55,1300,,0,200,1.00E+02,power
+Curie Industrial,Curie SF56Q,Curie Industrial Curie SF56Q,powder,SF,FeSi,56,1300,,0,200,1.00E+02,power
+Curie Industrial,Curie SF57,Curie Industrial Curie SF57,powder,SF,FeSi,57,1300,,0,320,1.00E+02,power
+DMEGC,DMR24,,ferrite,DMR,MnZn,2000,545,457,1181,280,8.00E+00,power
+DMEGC,DMR25,,ferrite,DMR,MnZn,1684,534,441,1180,240,8.00E+00,power
+DMEGC,DMR28,DMEGC DMR28,ferrite,DMR,MnZn,1938,613,506,1035,300,6.00E+00,power
+DMEGC,DMR40,,ferrite,DMR,MnZn,2237,510,390,1194,215,6.50E+00,power
+DMEGC,DMR40B,,ferrite,DMR,MnZn,2980,539,420,1042,225,6.50E+00,power
+DMEGC,DMR44,,ferrite,DMR,MnZn,2453,510,400,1194,215,2.00E+00,power
+DMEGC,DMR47,,ferrite,DMR,MnZn,2651,520,410,1194,230,3.50E+00,power
+DMEGC,DMR50,,ferrite,DMR,MnZn,1370.86,470,380,1194,240,5.00E+00,power
+DMEGC,DMR50B,DMEGC DMR50B,ferrite,DMR,MnZn,1491,513,428,1196,240,6.00E+00,power
+DMEGC,DMR51,,ferrite,DMR,MnZn,1043,523,440,1193,290,6.00E+00,power
+DMEGC,DMR51W,,ferrite,DMR,MnZn,852.6963,500,430,1194,290,6.00E+00,power
+DMEGC,DMR52,DMEGC DMR52,ferrite,DMR,MnZn,600,500,430,1194,220,1.00E+01,power
+DMEGC,DMR52W,,ferrite,DMR,MnZn,604.08497,540,450,1194,290,6.00E+00,power
+DMEGC,DMR53,,ferrite,DMR,MnZn,901.7,560,460,1194,280,5.00E+00,power
+DMEGC,DMR55,,ferrite,DMR,MnZn,2050,527,427,1059,250,6.00E+00,power
+DMEGC,DMR70,,ferrite,DMR,MnZn,2303,455,312,1182,170,6.00E+00,power
+DMEGC,DMR71,,ferrite,DMR,MnZn,3702,551,437,1179,255,6.00E+00,power
+DMEGC,DMR73,,ferrite,DMR,MnZn,4170,481,334,986,160,6.00E+00,power
+DMEGC,DMR90,DMEGC DMR90,ferrite,DMR,MnZn,1873,530,434,1063,308,6.00E+00,power
+DMEGC,DMR91,,ferrite,DMR,MnZn,1135.5031,550,460,1194,280,6.00E+00,power
+DMEGC,DMR95,,ferrite,DMR,MnZn,3480,530,410,1194,215,5.00E+00,power
+DMEGC,DMR95B,DMEGC DMR95B,ferrite,DMR,MnZn,791.3208088,540,450,1194,230,8.00E+00,power
+DMEGC,DMR96,,ferrite,DMR,MnZn,4515,562,441,985,230,6.00E+00,power
+DMEGC,DMR96A,,ferrite,DMR,MnZn,3522.34,540,430,1194,230,5.00E+00,power
+DMEGC,DN100H,,ferrite,DN,NiZn,1021.4,328,149,1540,130,1.00E+05,interferenceSuppression
+DMEGC,DN150H,,ferrite,DN,NiZn,1369,314,144,1542,100,1.00E+05,interferenceSuppression
+DMEGC,DN15P,DMEGC DN15P,ferrite,DN,NiZn,158.4725,440,360,4000,245,1.00E+05,interferenceSuppression
+DMEGC,DN200L,,ferrite,DN,NiZn,2350,306,105,1587,110,1.00E+06,interferenceSuppression
+DMEGC,DN20F,,ferrite,DN,NiZn,135.55716,460,340,4000,260,1.00E+05,interferenceSuppression
+DMEGC,DN2S,,ferrite,DN,NiZn,21.8146,240,,4000,220,1.00E+05,interferenceSuppression
+DMEGC,DN30B,,ferrite,DN,NiZn,275,431,346,4039,260,1.00E+05,interferenceSuppression
+DMEGC,DN33L,,ferrite,DN,NiZn,355.11895,480,,4000,240,1.00E+05,interferenceSuppression
+DMEGC,DN40B,,ferrite,DN,NiZn,347,422,330,3460,240,1.00E+05,interferenceSuppression
+DMEGC,DN50B,,ferrite,DN,NiZn,429,411,309,3994,220,1.00E+05,interferenceSuppression
+DMEGC,DN85H,,ferrite,DN,NiZn,854,354,225,1507,180,1.00E+05,interferenceSuppression
+DMEGC,R10K,,ferrite,R,MnZn,9824.49,450,260,1194,130,5.00E+00,interferenceSuppression
+DMEGC,R10KC,,ferrite,R,MnZn,3537.32917,450,310,1194,155,1.50E-01,interferenceSuppression
+DMEGC,R10KZ,,ferrite,R,MnZn,10542,450,260,1194,120,1.50E-01,interferenceSuppression
+DMEGC,R12K,,ferrite,R,MnZn,12203.45,430,310,1194,130,5.00E+00,interferenceSuppression
+DMEGC,R12KZ,,ferrite,R,MnZn,5781.07758,430,250,1194,130,1.50E-01,interferenceSuppression
+DMEGC,R15K,,ferrite,R,MnZn,16084.24,430,300,1194,130,5.00E+00,interferenceSuppression
+DMEGC,R15KZ,,ferrite,R,MnZn,6031.00404,430,260,1194,130,5.00E-02,interferenceSuppression
+DMEGC,R5K,,ferrite,R,MnZn,4886.01,450,270,1194,135,5.00E+00,interferenceSuppression
+DMEGC,R5KC,,ferrite,R,MnZn,4399.27055,480,350,1194,170,5.00E-01,interferenceSuppression
+DMEGC,R5KZ,,ferrite,R,MnZn,3507.2392,450,270,1194,135,5.00E-01,interferenceSuppression
+DMEGC,R7K,,ferrite,R,MnZn,7564,490,340,1194,127,5.00E+00,interferenceSuppression
+DMEGC,R7KC,,ferrite,R,MnZn,3841.96288,490,350,1194,170,2.00E-01,interferenceSuppression
+Encore Electronics Technology,Encore N07,,ferrite,N,MnZn,7000,430,,795.8,120,1.50E-01,
+Encore Electronics Technology,Encore N1,N1,ferrite,N,NiZn,850,280,,795.7747155,140,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N10,,ferrite,N,MnZn,10000,410,,795.8,120,1.80E-01,
+Encore Electronics Technology,Encore N1B,N1B,ferrite,N,NiZn,1000,310,,795.7747155,145,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N1C,N1C,ferrite,N,NiZn,1200,320,,795.7747155,135,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N2,N2,ferrite,N,NiZn,100,370,,795.7747155,300,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N2A,N2A,ferrite,N,NiZn,120,380,,795.7747155,300,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N3,N3,ferrite,N,NiZn,1800,290,,795.7747155,115,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N3H,N3H,ferrite,N,NiZn,2100,300,,795.7747155,105,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N4C,N4C,ferrite,N,NiZn,5,180,,795.7747155,300,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N4D,N4D,ferrite,N,NiZn,20,180,,795.7747155,290,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N4E,N4E,ferrite,N,NiZn,40,200,,795.7747155,300,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N4Y,N4Y,ferrite,N,NiZn,15,190,,795.7747155,250,1.00E+08,signalProcessing
+Encore Electronics Technology,Encore N5A,N5A,ferrite,N,NiZn,650,410,,795.7747155,175,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N5C,N5C,ferrite,N,NiZn,240,390,,795.7747155,180,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N5D,N5D,ferrite,N,NiZn,480,430,,795.7747155,170,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore N7A,N7A,ferrite,N,NiZn,400,440,,795.7747155,170,1.00E+07,signalProcessing
+Encore Electronics Technology,Encore NAF,NAF,ferrite,N,NiZn,80,260,,795.7747155,250,1.00E+07,signalProcessing
+Encore Electronics Technology,N05,,ferrite,N,MnZn,5000,430,,795.8,140,1.00E+00,
+Encore Electronics Technology,N38,,ferrite,N,MnZn,3800,540,,1200,255,1.00E+01,
+Encore Electronics Technology,N5X,,ferrite,N,MnZn,4200,410,,795.8,135,1.10E+00,
+Encore Electronics Technology,NP2,,ferrite,NP,MnZn,2500,510,,1200,215,5.50E+00,
+Encore Electronics Technology,NP5,,ferrite,NP,MnZn,2400,520,,1200,240,6.00E+00,
+Encore Electronics Technology,NP7,,ferrite,NP,MnZn,3200,520,430,1200,240,5.00E+00,
+Encore Electronics Technology,NP9,,ferrite,NP,MnZn,1400,500,,1200,250,1.50E+01,
+Fair-Rite,15,,ferrite,Broadband,NiZn,1500,300,150,320,105,1.00E+06,signalProcessing
+Fair-Rite,20,,ferrite,Broadband,MnZn,2000,330,,320,110,1.00E+09,signalProcessing
+Fair-Rite,31,,ferrite,Broadband,MnZn,1500,350,210,400,130,3.00E+05,interferenceSuppression
+Fair-Rite,43,,ferrite,EMI Suppression,NiZn,800,350,250,800,130,1.00E+03,interferenceSuppression
+Fair-Rite,44,,ferrite,EMI Suppression,NiZn,500,300,215,800,160,1.00E+07,interferenceSuppression
+Fair-Rite,46,,ferrite,EMI Suppression,MgZn,500,260,150,800,140,1.00E+10,interferenceSuppression
+Fair-Rite,51,,ferrite,EMI Suppression,NiZn,350,380,280,800,170,1.00E+07,signalProcessing
+Fair-Rite,52,,ferrite,EMI Suppression,NiZn,250,400,350,800,250,1.00E+07,signalProcessing
+Fair-Rite,61,Fair-Rite 61,ferrite,EMI Suppression,NiZn,123.97,247,216,1122,300,1.00E+06,signalProcessing
+Fair-Rite,67,,ferrite,EMI Suppression,NiZn,41.11,250,231,1519,450,1.00E+05,power
+Fair-Rite,68,,ferrite,EMI Suppression,NiZn,16,275,260,800,500,1.00E+05,signalProcessing
+Fair-Rite,73,,ferrite,EMI Suppression,NiZn,2500,420,300,800,160,1.00E+04,interferenceSuppression
+Fair-Rite,75,,ferrite,power,MnZn,5000,480,350,800,140,3.00E+04,interferenceSuppression
+Fair-Rite,76,,ferrite,power,MnZn,10000,400,190,800,120,5.00E-01,interferenceSuppression
+Fair-Rite,77,,ferrite,power,MnZn,1936.3,517,407,389,200,1.00E+00,power
+Fair-Rite,78,,ferrite,power,MnZn,2252.6,455,347,397,200,2.00E+00,power
+Fair-Rite,79,,ferrite,power,MnZn,1478.71,467,380,393,225,2.00E+00,power
+Fair-Rite,80,,ferrite,power,MnZn,605,473,400,393,300,2.00E+00,power
+Fair-Rite,95,,ferrite,Broadband,MnZn,2980,500,390,395,220,2.00E+00,power
+Fair-Rite,96,,ferrite,EMI Suppression,NiZn,3300,540,415,800,215,2.00E+04,power
+Fair-Rite,97,,ferrite,Broadband,MnZn,1159.04,506,420,397,220,5.00E+00,power
+Fair-Rite,98,,ferrite,Broadband,MnZn,1252.36,501,405,397,215,2.00E+00,power
+Fengheryin,C4A,,ferrite,C,NiZn,500,340,,2387.3,200,1.00E+06,
+Fengheryin,C5,,ferrite,C,NiZn,750,275,,2387.3,130,1.00E+06,
+Fengheryin,C5A,,ferrite,C,NiZn,650,315,,2387.3,140,1.00E+06,
+Fengheryin,C5C,,ferrite,C,NiZn,1000,270,,2387.3,130,1.00E+06,
+Fengheryin,C6,,ferrite,C,NiZn,1300,265,,2387.3,100,1.00E+06,
+Fengheryin,E1B,,ferrite,E,NiZn,550,198,,2387.3,125,1.00E+06,
+Fengheryin,E1C,,ferrite,E,NiZn,200,270,,2387.3,200,1.00E+06,
+Fengheryin,E1D,,ferrite,E,NiZn,90,330,,2387.3,300,1.00E+06,
+Fengheryin,E2,,ferrite,E,NiZn,160,340,,2387.3,150,1.00E+06,
+Fengheryin,E23,,ferrite,E,NiZn,120,300,,2387.3,150,1.00E+06,
+Fengheryin,E2D,,ferrite,E,NiZn,300,250,,2387.3,150,1.00E+06,
+Fengheryin,E2F,,ferrite,E,NiZn,400,270,,2387.3,150,1.00E+06,
+Fengheryin,E3,,ferrite,E,NiZn,80,275,,2387.3,300,1.00E+06,
+Fengheryin,F1B,,ferrite,F,NiZn,250,300,,2387.3,180,1.00E+06,
+Fengheryin,F3B,,ferrite,F,NiZn,280,318,,2387.3,150,1.00E+06,
+Fengheryin,F3P,,ferrite,F,NiZn,200,270,,2387.3,180,1.00E+06,
+Fengheryin,F4D,,ferrite,F,NiZn,500,300,,2387.3,250,1.00E+06,
+Fengheryin,F4F,,ferrite,F,NiZn,180,370,,2387.3,270,1.00E+06,
+Fengheryin,F4H,,ferrite,F,NiZn,400,440,,3978.9,220,1.00E+06,
+Fengheryin,F5B,,ferrite,F,NiZn,500,400,,2387.3,200,1.00E+06,
+Fengheryin,F5D,,ferrite,F,NiZn,400,370,,2387.3,250,1.00E+06,
+Fengheryin,F5H,,ferrite,F,NiZn,500,410,,3978.9,220,1.00E+06,
+Fengheryin,F6D,,ferrite,F,NiZn,200,410,,2387.3,300,1.00E+06,
+Fengheryin,F7D,,ferrite,F,NiZn,700,390,,2387.3,180,1.00E+06,
+Fengheryin,F7H,,ferrite,F,NiZn,600,400,,3978.9,200,1.00E+06,
+Fengheryin,F8,,ferrite,F,NiZn,200,370,,2387.3,250,1.00E+06,
+Fengheryin,Y11,,ferrite,Y,NiZn,40,280,,2387.3,350,1.00E+06,
+Fengheryin,Y5E,,ferrite,Y,NiZn,20,195,,2387.3,250,1.00E+06,
+Fengheryin,Y8B,,ferrite,Y,NiZn,60,325,,2387.3,300,1.00E+06,
+Fengheryin,Y8C,,ferrite,Y,NiZn,100,200,,2387.3,300,1.00E+06,
+Fengheryin,Y8L,,ferrite,Y,NiZn,80,265,,2387.3,300,1.00E+06,
+Fengheryin,Y8P,,ferrite,Y,NiZn,60,325,,2387.3,300,1.00E+06,
+Fengheryin,Y9,,ferrite,Y,NiZn,65,340,,2387.3,300,1.00E+06,
+Fengheryin,Y9D,,ferrite,Y,NiZn,50,340,,2387.3,300,1.00E+06,
+Fengheryin,Y9P,,ferrite,Y,NiZn,120,269,,2387.3,200,1.00E+06,
+Ferri-Tech,Ferri-Tech F10K,F10K,ferrite,F,MnZn,10000,410,,1200,120,5.00E-01,signalProcessing
+Ferri-Tech,Ferri-Tech F12K,F12K,ferrite,F,MnZn,12000,380,,1200,120,5.00E-01,signalProcessing
+Ferri-Tech,Ferri-Tech F6K,F6K,ferrite,F,MnZn,6000,460,,1200,150,1.00E+00,signalProcessing
+Ferroxcube,3C90,,ferrite,3C,MnZn,1416.09,470,380,1200,220,5.00E+00,power
+Ferroxcube,3C91,,ferrite,3C,MnZn,1773.46,470,370,1200,223,5.00E+00,power
+Ferroxcube,3C92,,ferrite,3C,MnZn,1053.46,540,460,1200,285,5.00E+00,power
+Ferroxcube,3C92A,,ferrite,3C,MnZn,1095.18,570,480,1200,285,5.00E+00,power
+Ferroxcube,3C94,,ferrite,3C,MnZn,1437.56,470,380,1200,220,1.00E+01,power
+Ferroxcube,3C95,,ferrite,3C,MnZn,2737.07,530,410,1200,244,5.00E+00,power
+Ferroxcube,3C95A,,ferrite,3C,MnZn,1038.46,550,430,1200,235,1.00E+01,power
+Ferroxcube,3C95F,,ferrite,3C,MnZn,1006.11,550,430,1200,233,1.00E+01,power
+Ferroxcube,3C96,,ferrite,3C,MnZn,1296.5,550,440,1200,244,5.00E+00,power
+Ferroxcube,3C97,,ferrite,3C,MnZn,1140.4,530,410,1200,221,5.00E+00,power
+Ferroxcube,3C98,,ferrite,3C,MnZn,1482.15,530,440,1200,240,8.00E+00,power
+Ferroxcube,3C99,,ferrite,3C,MnZn,491.18,500,450,1200,300,6.00E+00,power
+Ferroxcube,3E10,,ferrite,3E,MnZn,10000,460,,1200,130,5.00E-01,signalProcessing
+Ferroxcube,3E25,,ferrite,3E,MnZn,6000,390,,1200,125,5.00E-01,signalProcessing
+Ferroxcube,3E26,,ferrite,3E,MnZn,7000,430,,1200,155,5.00E-01,signalProcessing
+Ferroxcube,3E27,,ferrite,3E,MnZn,6000,460,,1200,150,5.00E-01,signalProcessing
+Ferroxcube,3E6,,ferrite,3E,MnZn,10000,460,270,1200,130,1.00E-01,signalProcessing
+Ferroxcube,3F3,,ferrite,3F,MnZn,2000,440,370,1200,200,2.00E+00,power
+Ferroxcube,3F36,,ferrite,3F,MnZn,1577.28,520,420,1200,237,1.20E+01,power
+Ferroxcube,3F37,Ferroxcube 3F37,ferrite,3F,MnZn,1692,520,420,1200,270,1.20E+01,power
+Ferroxcube,3F4,,ferrite,3F,MnZn,786.84,410,350,1200,220,1.00E+01,power
+Ferroxcube,3F46,,ferrite,3F,MnZn,719.75,520,430,1200,284,5.00E+00,power
+Ferroxcube,4A11,,ferrite,4A,NiZn,850,340,,1200,150,1.00E+05,signalProcessing
+Ferroxcube,4B1,,ferrite,4B,NiZn,250,360,,1200,250,1.00E+05,signalProcessing
+Ferroxcube,4C65,,ferrite,4C,NiZn,125,380,,1200,350,1.00E+05,signalProcessing
+Ferroxcube,4F1,,ferrite,4F,NiZn,80,320,260,3000,260,1.00E+05,power
+Gaotune,AF,,amorphous,AF,,200000,1560,,180,410,1.30E-06,power
+Gaotune,AN,Gaotune AN,nanocrystalline,AN,,80000,1250,,180,560,1.30E-06,interferenceSuppression
+Guangdong Ferrum New Materials,FB301,,ferrite,FB,NiZn,300,,370,4000,240,1.00E+06,
+Guangdong Ferrum New Materials,FB451,,ferrite,FB,NiZn,450,,360,4000,240,1.00E+06,
+Guangdong Ferrum New Materials,FD801,,ferrite,FD,NiZn,800,,,4000,150,1.00E+06,
+Guangdong Ferrum New Materials,FH391,,ferrite,FH,NiZn,390,,,4000,200,1.00E+06,
+Guangdong Ferrum New Materials,FP202,,ferrite,FP,NiZn,2000,,,4000,100,1.00E+06,
+Guangdong Ferrum New Materials,M600,,powder,M,FeSiCr,60,,1050,20000,,,
+Guangdong Ferrum New Materials,M800,,powder,M,FeSiCr,80,,1050,20000,,,
+Guangdong Ferrum New Materials,M850,,powder,M,FeSiCr,85,,1370,20000,,,
+Guangdong Ferrum New Materials,MP242,,ferrite,MP,MnZn,2400,,400,1194,220,5.00E+00,
+Guangdong Ferrum New Materials,MP332,,ferrite,MP,MnZn,3300,,420,1194,220,5.00E+00,
+Guangdong Ferrum New Materials,MP332A,,ferrite,MP,MnZn,3300,,430,1194,220,5.00E+00,
+Guangdong Ferrum New Materials,MP921,,ferrite,MP,MnZn,900,,450,1194,270,4.50E+00,
+Guangdong Ferrum New Materials,MT103,,ferrite,MT,MnZn,10000,,240,1194,120,1.00E-01,
+Guangdong Ferrum New Materials,MT402,,ferrite,MT,MnZn,4000,,360,1194,170,1.00E+00,
+Guangdong Ferrum New Materials,MT502,,ferrite,MT,MnZn,5000,,260,1194,150,2.00E-01,
+Guangdong Ferrum New Materials,MZ302,,ferrite,MZ,MnZn,3000,,230,1194,150,5.00E+00,
+Huoh Yow,D3C,,ferrite,D,NiZn,300,,,4000,180,1.00E+06,
+Huoh Yow,H11Y,,ferrite,H,NiZn,25,,,4000,300,1.00E+06,
+Huoh Yow,H7S,,ferrite,H,NiZn,750,,,4000,190,1.00E+06,
+Huoh Yow,H8B-F,,ferrite,H,NiZn,70,,,4000,300,1.00E+06,
+Huoh Yow,H9-F,,ferrite,H,NiZn,45,,,4000,300,1.00E+06,
+Huoh Yow,H9L,,ferrite,H,NiZn,180,,,4000,160,1.00E+06,
+Huoh Yow,HD9,,ferrite,HD,NiZn,60,,,4000,300,1.00E+06,
+Huoh Yow,HQ1-F,,ferrite,HQ,NiZn,250,,,4000,200,1.00E+06,
+Huoh Yow,KL11F,,ferrite,KL,MnZn,1100,,430,1000,270,2.00E+01,
+Huoh Yow,KL15,,ferrite,KL,MnZn,1500,,400,1000,230,2.00E+01,
+Huoh Yow,KL16B,,ferrite,KL,MnZn,1600,,420,1000,250,6.00E+00,
+Huoh Yow,KL20,,ferrite,KL,MnZn,2000,,400,1000,250,6.00E+00,
+Huoh Yow,KL33W,,ferrite,KL,MnZn,3300,,410,1000,240,6.00E+00,
+Huoh Yow,KL40,,ferrite,KL,MnZn,2400,,390,1000,200,6.00E+00,
+Huoh Yow,KL45,,ferrite,KL,MnZn,2400,,400,1000,210,6.00E+00,
+Huoh Yow,KL7F,,ferrite,KL,MnZn,700,530,430,1200,290,2.00E+01,
+Huoh Yow,KL95W,,ferrite,KL,MnZn,3500,,405,1000,220,5.00E+00,
+Huoh Yow,KL96W,,ferrite,KL,MnZn,3000,520,410,1000,230,5.00E+00,
+Huoh Yow,KL97W,,ferrite,KL,MnZn,3300,530,420,1200,230,5.00E+00,
+Huoh Yow,KL97W-A,,ferrite,KL,MnZn,2700,530,430,1200,240,5.00E+00,
+Huoh Yow,KL9F,,ferrite,KL,MnZn,900,,440,1000,260,2.00E+01,
+Huoh Yow,KM100,,ferrite,KM,MnZn,10000,420,,1200,140,1.00E-01,
+Huoh Yow,KM30T,,ferrite,KM,MnZn,3000,,,1200,240,3.00E+00,
+Huoh Yow,KM40Q,,ferrite,KM,MnZn,4000,,,1200,180,3.00E+00,
+Huoh Yow,KM40T,,ferrite,KM,MnZn,4000,,,1200,210,3.00E+00,
+Huoh Yow,KM42B,,ferrite,KM,MnZn,4200,,,1200,250,5.00E+00,
+Huoh Yow,KM50,,ferrite,KM,MnZn,5000,,,1200,180,3.00E+00,
+Huoh Yow,KM70,,ferrite,KM,MnZn,7000,,,1200,120,1.00E-01,
+Huoh Yow,LGB-F,,ferrite,LGB,NiZn,300,,,4000,160,1.00E+06,
+Huoh Yow,MFN120,,powder,MFN,FeNi,120,1500,,20000,500,1.00E+02,
+Huoh Yow,MFS125,,powder,MFS,FeSi,125,1600,,20000,700,1.00E+02,
+Huoh Yow,MPT21,,powder,MPT,,21,1000,,20000,300,1.00E+02,
+Huoh Yow,MSB40,,powder,MSB,,40,1000,,20000,700,1.00E+02,
+Huoh Yow,MSL125,,powder,MSL,FeSiAl,125,1000,,20000,500,1.00E+02,
+Huoh Yow,MSL40,,powder,MSL,FeSiAl,55,1000,,20000,700,1.00E+02,
+Huoh Yow,MSL45,,powder,MSL,FeSiAl,45,1000,,20000,700,1.00E+02,
+Huoh Yow,MSS100,,powder,MSS,,100,1000,,20000,700,1.00E+02,
+Huoh Yow,MSS70,,powder,MSS,,70,1000,,20000,700,1.00E+02,
+Huoh Yow,MST70,,powder,MST,,70,1000,,20000,700,1.00E+02,
+Huoh Yow,Q5E,,ferrite,Q,NiZn,22,,,4000,300,1.00E+06,
+Huoh Yow,T10N,,ferrite,T,NiZn,40,,,4000,300,1.00E+06,
+Huoh Yow,T12S,,ferrite,T,NiZn,440,,,4000,260,1.00E+06,
+Huoh Yow,T12SH,,ferrite,T,NiZn,360,,,4000,230,1.00E+06,
+Huoh Yow,T13S,,ferrite,T,NiZn,260,,,4000,260,1.00E+06,
+Huoh Yow,T13SH,,ferrite,T,NiZn,250,,,4000,260,1.00E+06,
+Huoh Yow,T18F,,ferrite,T,NiZn,18,320,,16000,250,1.00E+05,
+Huoh Yow,T25C,,ferrite,T,NiZn,1800,,,4000,140,1.00E+06,
+Huoh Yow,T25S,,ferrite,T,NiZn,2100,,,4000,100,1.00E+06,
+Huoh Yow,T4N,,ferrite,T,NiZn,280,,,4000,110,1.00E+06,
+Huoh Yow,T4NY,,ferrite,T,NiZn,33,,,4000,300,1.00E+06,
+Huoh Yow,T5F,,ferrite,T,NiZn,7,,,4000,300,1.00E+06,
+Huoh Yow,T5N,,ferrite,T,NiZn,15,,,4000,300,1.00E+06,
+Huoh Yow,T5S,,ferrite,T,NiZn,65,365,,4000,200,1.00E+06,
+Huoh Yow,T8S,,ferrite,T,NiZn,480,,,4000,220,1.00E+06,
+Huoh Yow,T8SH,,ferrite,T,NiZn,380,,,4000,180,1.00E+06,
+Huoh Yow,TB40,,ferrite,TB,NiZn,800,,,4000,190,1.00E+06,
+Huoh Yow,TB40H,,ferrite,TB,NiZn,700,,,4000,180,1.00E+06,
+Huoh Yow,TB46,,ferrite,TB,NiZn,440,,,4000,260,1.00E+06,
+Huoh Yow,TB46H,,ferrite,TB,NiZn,360,,,4000,250,1.00E+06,
+Huoh Yow,TB48,,ferrite,TB,NiZn,300,,,4000,300,1.00E+06,
+Huoh Yow,TB48H,,ferrite,TB,NiZn,260,,,4000,260,1.00E+06,
+Huoh Yow,TB50,,ferrite,TB,NiZn,250,,,4000,300,1.00E+06,
+Huoh Yow,TL10D,,ferrite,TL,NiZn,1000,,,4000,160,1.00E+06,
+Huoh Yow,TL12D,,ferrite,TL,NiZn,1200,,,4000,150,1.00E+06,
+Huoh Yow,TL16D,,ferrite,TL,NiZn,1600,,,4000,120,1.00E+06,
+Huoh Yow,TL40,,ferrite,TL,NiZn,340,,,4000,260,1.00E+06,
+Huoh Yow,TL70,,ferrite,TL,NiZn,650,,,4000,210,1.00E+06,
+Huoh Yow,TL70H,,ferrite,TL,NiZn,500,,,4000,170,1.00E+06,
+Huoh Yow,TL80,,ferrite,TL,NiZn,750,,,4000,180,1.00E+06,
+Huoh Yow,TQ10,,ferrite,TQ,NiZn,120,,,4000,300,1.00E+06,
+Huoh Yow,TQ4,,ferrite,TQ,NiZn,50,,,4000,300,1.00E+06,
+Huoh Yow,TS40,,ferrite,TS,NiZn,400,425,,16000,180,1.00E+06,
+Huoh Yow,TS50,,ferrite,TS,NiZn,500,,,4000,150,1.00E+06,
+Huoh Yow,TS60Z,,ferrite,TS,NiZn,60,,,4000,300,1.00E+06,
+Huoh Yow,TS80,,ferrite,TS,NiZn,800,,,4000,150,1.00E+06,
+Huoh Yow,V3F,,ferrite,V,NiZn,25,,,4000,240,1.00E+06,
+Huoh Yow,Y2F,,ferrite,Y,NiZn,25,,,4000,300,1.00E+06,
+H?gan?s,X-Indmix A,,powder,Indmix,proprietary,59.52,,1800,225,500,3.00E-04,"power, interferenceSuppression"
+JFE,MA055,,ferrite,MA,MnZn,5500,434,,1200,140,8.00E-01,interferenceSuppression
+JFE,MA070,,ferrite,MA,MnZn,7000,440,,1200,130,3.00E-01,interferenceSuppression
+JFE,MA085,,ferrite,MA,MnZn,8500,422,,1200,130,2.00E-01,interferenceSuppression
+JFE,MA100,,ferrite,MA,MnZn,10000,415,,1200,115,1.00E-01,interferenceSuppression
+JFE,MA120,,ferrite,MA,MnZn,12000,410,,1200,115,2.00E-02,interferenceSuppression
+JFE,MA120A,,ferrite,MA,MnZn,12000,410,,1200,110,1.50E-01,interferenceSuppression
+JFE,MA150,,ferrite,MA,MnZn,15000,400,,1200,115,2.00E-02,interferenceSuppression
+JFE,MAS05,,ferrite,MA,MnZn,5000,480,,1200,180,2.50E+00,interferenceSuppression
+JFE,MAS07,,ferrite,MA,MnZn,7000,480,,1200,180,1.50E-01,interferenceSuppression
+JFE,MB1,,ferrite,MB,MnZn,2000,,420,1200,255,6.00E+00,power
+JFE,MB1H,,ferrite,MB,MnZn,1600,,460,1200,300,6.00E+00,power
+JFE,MB3,,ferrite,MB,MnZn,2500,,390,1200,215,6.00E+00,power
+JFE,MB4,,ferrite,MB,MnZn,2500,,400,1200,215,4.50E+00,power
+JFE,MBF4,,ferrite,MB,MnZn,2100,,400,1200,215,1.00E+01,power
+JFE,MBT1,,ferrite,MB,MnZn,3400,,390,1200,220,4.00E+00,power
+JFE,MBT2,,ferrite,MB,MnZn,3300,,400,1200,215,4.00E+00,power
+JFE,MC2,,ferrite,MC,MnZn,1250,,410,1200,260,1.50E+01,power
+KDM,KDM KH 125,KDM KH 125?,powder,KH,FeNi,125,1500,,18497,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KH 26,KDM KH 26?,powder,KH,FeNi,26,1500,,92525,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KH 60,KDM KH 60?,powder,KH,FeNi,60,1500,,32467,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH 26,KDM KPH 26?,powder,KPH,FeSiAl,26,1200,,67809,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH 40,KDM KPH 40?,powder,KPH,FeSiAl,40,1200,,46356,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH 60,KDM KPH 60?,powder,KPH,FeSiAl,60,1200,,29688,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH-HT 26,KDM KPH-HT 26?,powder,KPH-HT,FeSiAl,26,1200,,63271,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH-HT 40,KDM KPH-HT 40?,powder,KPH-HT,FeSiAl,40,1200,,45754,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KPH-HT 60,KDM KPH-HT 60?,powder,KPH-HT,FeSiAl,60,1200,,28519,500,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 125,KDM KS 125?,powder,KS,FeSiAl,125,1050,,11243,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 26,KDM KS 26?,powder,KS,FeSiAl,26,1050,,56735,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 40,KDM KS 40?,powder,KS,FeSiAl,40,1050,,39389,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 60,KDM KS 60?,powder,KS,FeSiAl,60,1050,,26233,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 75,KDM KS 75?,powder,KS,FeSiAl,75,1050,,21128,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KS 90,KDM KS 90?,powder,KS,FeSiAl,90,1050,,16961,600,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KSF 26,KDM KSF 26?,powder,KSF,FeSi,26,1600,,117255,700,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KSF 40,KDM KSF 40?,powder,KSF,FeSi,40,1600,,57342,700,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KSF 60,KDM KSF 60?,powder,KSF,FeSi,60,1600,,43249,700,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KSF 75,KDM KSF 75?,powder,KSF,FeSi,75,1600,,31301,700,1.00E+02,"power, interferenceSuppression"
+KDM,KDM KSF 90,KDM KSF 90?,powder,KSF,FeSi,90,1600,,26816,700,1.00E+02,"power, interferenceSuppression"
+King Magnetics,KM Nanocrystalline 20000,,nanocrystalline,KM Nanocrystalline,,20000,1250,1160,50,560,9.00E-07,power
+Magnetec,Nanoperm 1000,,nanocrystalline,Nanoperm,proprietary,991,1200,,200,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 100000,,nanocrystalline,Nanoperm,proprietary,100000,1200,,15,600,1.15E-06,signalProcessing
+Magnetec,Nanoperm 2000,,nanocrystalline,Nanoperm,proprietary,1996,1200,,200,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 30000,,nanocrystalline,Nanoperm,proprietary,29766,1200,,50,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 4000,,nanocrystalline,Nanoperm,proprietary,3993,1200,,200,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 60000,,nanocrystalline,Nanoperm,proprietary,60000,1200,,29,600,1.15E-06,signalProcessing
+Magnetec,Nanoperm 8000,,nanocrystalline,Nanoperm,proprietary,7968,1200,,200,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 80000,,nanocrystalline,Nanoperm,proprietary,80036,1200,,20,600,1.15E-06,interferenceSuppression
+Magnetec,Nanoperm 85000,,nanocrystalline,Nanoperm,proprietary,85000,1200,,17,600,1.15E-06,signalProcessing
+Magnetec,Nanoperm 90000,,nanocrystalline,Nanoperm,proprietary,87338.9,1200,,15,600,1.15E-06,interferenceSuppression
+Magnetics,75-Series 26,,powder,75-Series,FeSiAl,26,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,75-Series 40,,powder,75-Series,FeSiAl,40,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,75-Series 60,,powder,75-Series,FeSiAl,60,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Amorphous,,amorphous,Amorphous,FeSi,4000,1560,,2000,410,1.30E-06,power
+Magnetics,C,,ferrite,C,MnZn,900,380,,1194,200,2.00E+00,signalProcessing
+Magnetics,E,,ferrite,E,MnZn,2000,360,,1194,160,2.00E+00,signalProcessing
+Magnetics,Edge 125,,powder,Edge,FeNi,125,,1500,15888,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 14,,powder,Edge,FeNi,14,,1500,121150,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 19,,powder,Edge,FeNi,19,,1500,100459,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 26,,powder,Edge,FeNi,26,,1500,69707,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 40,,powder,Edge,FeNi,40,,1500,51440,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 60,,powder,Edge,FeNi,60,,1500,33554,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 75,,powder,Edge,FeNi,75,,1500,26885,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Edge 90,,powder,Edge,FeNi,90,,1500,22427,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,F,,ferrite,F,MnZn,3000,470,,1194,210,5.00E+00,power
+Magnetics,High DC Bias Edge 26,,powder,High DC Bias Edge,FeNi,26,,1500,70021,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High DC Bias Edge 60,,powder,High DC Bias Edge,FeNi,60,,1500,32533,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High DC Bias XFlux 26,,powder,High DC Bias XFlux,FeSi,26,,1600,99635,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High DC Bias XFlux 40,,powder,High DC Bias XFlux,FeSi,40,,1600,56118,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High DC Bias XFlux 60,,powder,High DC Bias XFlux,FeSi,60,,1600,35759,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 125,,powder,High Flux,FeNi,125,,1500,18057,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 14,,powder,High Flux,FeNi,14,,1500,117366,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 147,,powder,High Flux,FeNi,147,,1500,13407,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 160,,powder,High Flux,FeNi,160,,1500,13462,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 26,,powder,High Flux,FeNi,26,,1500,83641,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 40,,powder,High Flux,FeNi,40,,1500,54626,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 60,,powder,High Flux,FeNi,60,,1500,38369,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,High Flux 75,,powder,High Flux,FeNi,75,,1500,29346,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,J,,ferrite,J,MnZn,5000,430,,1194,145,5.00E-01,interferenceSuppression
+Magnetics,Kool M? 125,,powder,Kool M?,FeSiAl,125,,1000,12806,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 14,,powder,Kool M?,FeSiAl,14,,1000,99710,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 26,,powder,Kool M?,FeSiAl,26,,1000,59912,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 40,,powder,Kool M?,FeSiAl,40,,1000,40732,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 60,,powder,Kool M?,FeSiAl,60,,1000,24729,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 75,,powder,Kool M?,FeSiAl,75,,1000,19970,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? 90,,powder,Kool M?,FeSiAl,90,,1000,15976,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? H? 125,,powder,Kool M? H?,FeSiAl,125,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? H? 26,,powder,Kool M? H?,FeSiAl,26,,1000,62269,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? H? 40,,powder,Kool M? H?,FeSiAl,40,,1000,39464,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? H? 60,,powder,Kool M? H?,FeSiAl,60,,1000,25653,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? H? 75,,powder,Kool M? H?,FeSiAl,75,,1000,7957,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 14,,powder,Kool M? MAX,FeSiAl,14,,1000,110535,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 19,,powder,Kool M? MAX,FeSiAl,19,,1000,91189,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 26,,powder,Kool M? MAX,FeSiAl,26,,1000,64726,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 40,,powder,Kool M? MAX,FeSiAl,40,,1000,47746,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 60,,powder,Kool M? MAX,FeSiAl,60,,1000,31036,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 75,,powder,Kool M? MAX,FeSiAl,75,,1000,23873,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? MAX 90,,powder,Kool M? MAX,FeSiAl,90,,1000,19970,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? Ultra 26,,powder,Kool M? Ultra,FeSiAl,26,,1000,60796,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? Ultra 40,,powder,Kool M? Ultra,FeSiAl,40,,1000,43716,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,Kool M? Ultra 60,,powder,Kool M? Ultra,FeSiAl,60,,1000,28657,500,1.00E+02,"power, interferenceSuppression"
+Magnetics,L,,ferrite,L,MnZn,750,520,,1194,280,1.00E+01,power
+Magnetics,M,,ferrite,M,MnZn,15000,470,,1194,130,5.00E-01,interferenceSuppression
+Magnetics,MPP 125,,powder,MPP,FeNiMo,125,,800,10562,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 14,,powder,MPP,FeNiMo,14,,800,92875,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 147,,powder,MPP,FeNiMo,147,,800,9038,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 160,,powder,MPP,FeNiMo,160,,800,8117,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 173,,powder,MPP,FeNiMo,173,,800,7412,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 19,,powder,MPP,FeNiMo,19,,800,69438,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 200,,powder,MPP,FeNiMo,200,,800,6765,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 26,,powder,MPP,FeNiMo,26,,800,45919,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 300,,powder,MPP,FeNiMo,300,,800,4519,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 40,,powder,MPP,FeNiMo,40,,800,31505,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 550,,powder,MPP,FeNiMo,550,,800,1552,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 60,,powder,MPP,FeNiMo,60,,800,20789,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 75,,powder,MPP,FeNiMo,75,,800,18523,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,MPP 90,,powder,MPP,FeNiMo,90,,800,13811,460,1.00E+02,"power, interferenceSuppression"
+Magnetics,P,,ferrite,P,MnZn,2500,470,,1194,210,5.00E+00,power
+Magnetics,R,,ferrite,R,MnZn,2300,470,,1194,210,5.00E+00,power
+Magnetics,Round Permalloy 80 1mil,,electricalSteel,Round Permalloy 80,FeNiMo,35000,740,,10,460,5.70E-07,power
+Magnetics,Round Permalloy 80 2mil,,electricalSteel,Round Permalloy 80,FeNiMo,35000,740,,10,460,5.70E-07,power
+Magnetics,Round Permalloy 80 4mil,,electricalSteel,Round Permalloy 80,FeNiMo,35000,740,,10,460,5.70E-07,power
+Magnetics,Supermalloy 0.5mil,,electricalSteel,Supermalloy,FeNiMo,70000,735,,8,460,5.70E-07,power
+Magnetics,Supermalloy 1mil,,electricalSteel,Supermalloy,FeNiMo,70000,735,,8,460,5.70E-07,power
+Magnetics,Supermalloy 2mil,,electricalSteel,Supermalloy,FeNiMo,70000,735,,8,460,5.70E-07,power
+Magnetics,Supermalloy 4mil,,electricalSteel,Supermalloy,FeNiMo,70000,735,,8,460,5.70E-07,power
+Magnetics,T,,ferrite,T,MnZn,3000,530,,1194,220,5.00E+00,power
+Magnetics,V,,ferrite,V,MnZn,2300,440,,1194,170,1.00E+00,signalProcessing
+Magnetics,W,,ferrite,W,MnZn,10000,390,,1194,135,1.00E-01,interferenceSuppression
+Magnetics,XFlux 125,,powder,XFlux,FeSi,125,,1600,13530,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 19,,powder,XFlux,FeSi,19,,1600,140113,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 26,,powder,XFlux,FeSi,26,,1600,80435,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 40,,powder,XFlux,FeSi,40,,1600,54626,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 60,,powder,XFlux,FeSi,60,,1600,31335,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 75,,powder,XFlux,FeSi,75,,1600,24643,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux 90,,powder,XFlux,FeSi,90,,1600,20296,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux Ultra 26,,powder,XFlux Ultra,FeSi,26,,1600,92558,700,1.00E+02,"power, interferenceSuppression"
+Magnetics,XFlux Ultra 60,,powder,XFlux Ultra,FeSi,60,,1600,31260,700,1.00E+02,"power, interferenceSuppression"
+Metglas,Metglas 2605HB1M,Metglas 2605HB1M,amorphous,Metglas,proprietary,10000,1630,,800,393,1.30E-06,power
+Metglas,Metglas 2605S3A,Metglas 2605S3A,amorphous,Metglas,proprietary,30000,1410,,800,358,1.38E-06,power
+Metglas,Metglas 2714A,Metglas 2714A,amorphous,Metglas,proprietary,100000,570,,80,225,1.42E-06,interferenceSuppression
+Micrometals,FS 14,,powder,FS,FeSi,14,,1531.5,287373,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,FS 26,,powder,FS,FeSi,26,,1676.6,108050,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,FS 40,,powder,FS,FeSi,40,,1729.4,57777,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,FS 60,,powder,FS,FeSi,60,,1764.2,39758,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,FS 75,,powder,FS,FeSi,75,,1780,33405,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,FS 90,,powder,FS,FeSi,90,,1781.5,24565,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,GX 125,,powder,GX,proprietary,125,,1524.1,17547,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,GX 60,,powder,GX,proprietary,60,,1509.5,34162,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 125,,powder,HF,FeNi,125,,1524.1,16610,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 14,,powder,HF,FeNi,14,,1320,242300,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 147,,powder,HF,FeNi,147,,1530.7,13821,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 160,,powder,HF,FeNi,160,,1538.6,12964,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 26,,powder,HF,FeNi,26,,1345.2,119398,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 40,,powder,HF,FeNi,40,,1345.2,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 60,,powder,HF,FeNi,60,,1510,41269,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,HF 75,,powder,HF,FeNi,75,,1420,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 125,,powder,MP,FeNiMo,125,,885.6,9690,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 14,,powder,MP,FeNiMo,14,,786,91397,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 147,,powder,MP,FeNiMo,147,,905,8013,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 160,,powder,MP,FeNiMo,160,,897.7,7475,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 173,,powder,MP,FeNiMo,173,,897.7,7642,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 205,,powder,MP,FeNiMo,205,,897.7,5781,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 26,,powder,MP,FeNiMo,26,,804,44300,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MP 60,,powder,MP,FeNiMo,60,,863.3,19930,450,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 125,,powder,MS,FeSiAl,125,,892.3,11366,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 14,,powder,MS,FeSiAl,14,,788.4,140850,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 147,,powder,MS,FeSiAl,147,,892.3,10753,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 160,,powder,MS,FeSiAl,160,,892.3,8577,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 26,,powder,MS,FeSiAl,26,,808.6,53449,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 40,,powder,MS,FeSiAl,40,,846.3,36384,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 60,,powder,MS,FeSiAl,60,,880.1,25773,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 75,,powder,MS,FeSiAl,75,,887.2,20054,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,MS 90,,powder,MS,FeSiAl,90,,892.3,16309,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 1,,powder,Mix,carbonylIron,20,,1730,211593,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 10,,powder,Mix,carbonylIron,6,,1380,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 12,,powder,Mix,carbonylIron,4,,1440.8,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 125,,powder,Mix,FeNiMo,125,,882.5,9879,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 14,,powder,Mix,carbonylIron,14,,1519.8,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 15,,powder,Mix,carbonylIron,25,,1745.4,154945,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 17,,powder,Mix,carbonylIron,4,,1280,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 18,,powder,Mix,carbonylIron,55,,1781.6,31254,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 19,,powder,Mix,carbonylIron,55,,1817.4,31851,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 2,,powder,Mix,carbonylIron,10,,1480.6,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 26,,powder,Mix,carbonylIron,75,,1852.9,16123,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 3,,powder,Mix,carbonylIron,35,,1763.6,96760,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 30,,powder,Mix,carbonylIron,22,,1671.9,138256,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 34,,powder,Mix,carbonylIron,33,,1708.9,64271,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 35,,powder,Mix,carbonylIron,33,,1727.2,82340,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 38,,powder,Mix,carbonylIron,85,,1870.5,14224,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 40,,powder,Mix,carbonylIron,60,,1835.2,24399,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 45,,powder,Mix,carbonylIron,100,,1888,13069,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 5,,powder,Mix,carbonylIron,5,1480.6,,724234.5685,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 52,,powder,Mix,carbonylIron,75,,1852.9,16985,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 6,,powder,Mix,carbonylIron,8.5,,1440,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 60,,powder,Mix,FeSi,55,,1437.7,39510,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 61,,powder,Mix,FeSi,38,,1437.7,67813,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 63,,powder,Mix,FeSi,35,,1406.1,100118,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 65,,powder,Mix,FeSi,42,,1597.8,1250,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 66,,powder,Mix,FeSi,66,,1615.2,32496,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 7,,powder,Mix,carbonylIron,9,,1460,7957,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 70,,powder,Mix,FeNi,100,,859.4,14093,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,Mix 8,,powder,Mix,carbonylIron,35,,1763.6,96760,770,1.00E+02,"power, interferenceSuppression"
+Micrometals,OC 125,,powder,OC,proprietary,125,,1212.4,14199,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OC 26,,powder,OC,proprietary,26,,1123.8,90969,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OC 40,,powder,OC,proprietary,40,,1230,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OC 60,,powder,OC,proprietary,60,,1194.8,30860,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OC 90,,powder,OC,proprietary,90,,1206.5,21654,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OD 26,,powder,OD,proprietary,26,,1535,101943,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OD 40,,powder,OD,proprietary,40,,1594.9,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OD 60,,powder,OD,proprietary,60,,1636.9,35615,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OD 90,,powder,OD,proprietary,90,,1692.2,25341,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OE 26,,powder,OE,proprietary,26,,1243.3,103954,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OE 40,,powder,OE,proprietary,40,,1400,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OE 60,,powder,OE,proprietary,60,,1322.2,29298,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OE 75,,powder,OE,proprietary,75,,1198.3,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OE 90,,powder,OE,proprietary,90,,1321.6,19888,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 125,,powder,OP,proprietary,125,,1422.1,18410,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 14,,powder,OP,proprietary,14,,1198.4,188106,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 26,,powder,OP,proprietary,26,,1263.5,90698,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 40,,powder,OP,proprietary,40,,1300.9,56899,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 60,,powder,OP,proprietary,60,,1347.3,39574,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 75,,powder,OP,proprietary,75,,1416.8,34252,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,OP 90,,powder,OP,proprietary,90,,1419.4,25981,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SH 10,,powder,SH,FeSiAl,10,,808.6,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SH 125,,powder,SH,FeSiAl,125,,902.3,11712,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SH 26,,powder,SH,FeSiAl,26,,808.6,63509,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SH 60,,powder,SH,FeSiAl,60,,880.1,26508,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SM 26,,powder,SM,FeSiAl,26,,887.4,85217,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SM 40,,powder,SM,FeSiAl,40,,920,7957,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SM 60,,powder,SM,FeSiAl,60,,962.5,33632,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SP 26,,powder,SP,FeSiAl,26,865,,143319.0263,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SP 60,,powder,SP,FeSiAl,60,897.3,,111488.0376,500,1.00E+02,"power, interferenceSuppression"
+Micrometals,SP 90,,powder,SP,FeSiAl,90,901.2,,103530.2905,500,1.00E+02,"power, interferenceSuppression"
+Nicera,2HM4,,ferrite,Nicera,MnZn,2500,500,385,1200,250,8.00E+00,power
+Nicera,2HM5,,ferrite,Nicera,MnZn,2300,510,410,1200,290,8.00E+00,power
+Nicera,2M,,ferrite,Nicera,MnZn,2000,490,380,1200,230,1.10E+01,power
+Nicera,5M,,ferrite,Nicera,MnZn,1400,440,340,1200,230,2.00E+01,power
+Nicera,NC-1L,,ferrite,Nicera,MnZn,3000,490,350,1200,130,8.00E+00,signalProcessing
+Nicera,NC-2H,,ferrite,Nicera,MnZn,2300,500,370,1200,230,8.00E+00,power
+Nicera,NC-4Y,,ferrite,Nicera,MnZn,4000,510,360,1200,130,1.00E+00,signalProcessing
+Phonon Meiwa,Meiwa G,G,ferrite,G,NiZn,1000,330,,2400,160,1.00E+06,signalProcessing
+Phonon Meiwa,Meiwa H,H,ferrite,H,NiZn,100,320,,6400,200,1.00E+06,signalProcessing
+Phonon Meiwa,Meiwa J,J,ferrite,J,NiZn,800,400,,2400,180,1.00E+06,signalProcessing
+Phonon Meiwa,Meiwa K,K,ferrite,K,NiZn,400,410,,2400,180,1.00E+06,signalProcessing
+Phonon Meiwa,Meiwa S,S,ferrite,S,NiZn,2000,270,,800,100,1.00E+06,signalProcessing
+Phonon Meiwa,Meiwa Y,Y,ferrite,Y,NiZn,10,200,,6400,200,1.00E+06,signalProcessing
+Poco,GPC 26,,powder,GPC,proprietary,26,1250,,73267,600,1.00E+02,power
+Poco,GPC 40,,powder,GPC,proprietary,40,1250,,55407,600,1.00E+02,power
+Poco,GPC 60,,powder,GPC,proprietary,60,1250,,31999,600,1.00E+02,power
+Poco,GPV 26,,powder,GPV,proprietary,26,1500,,122090,700,1.00E+02,power
+Poco,GPV 40,,powder,GPV,proprietary,40,1500,,74576,700,1.00E+02,power
+Poco,GPV 60,,powder,GPV,proprietary,60,1500,,47122,700,1.00E+02,power
+Poco,NPA 19,,powder,NPA,proprietary,19,950,,85594,550,1.00E+02,power
+Poco,NPA 26,,powder,NPA,proprietary,26,950,,63918,550,1.00E+02,power
+Poco,NPA 40,,powder,NPA,proprietary,40,950,,46952,550,1.00E+02,power
+Poco,NPA 60,,powder,NPA,proprietary,60,950,,25323,550,1.00E+02,power
+Poco,NPC 26,,powder,NPC,FeSi,26,1250,,79648,600,1.00E+02,power
+Poco,NPC 40,,powder,NPC,FeSi,40,1250,,57339,600,1.00E+02,power
+Poco,NPC 60,,powder,NPC,FeSi,60,1250,,27494,600,1.00E+02,power
+Poco,NPC 75,,powder,NPC,FeSi,75,1250,,25218,600,1.00E+02,power
+Poco,NPF 26,,powder,NPF,FeSi,26,1500,,116921,700,1.00E+02,"power, interferenceSuppression"
+Poco,NPF 40,,powder,NPF,FeSi,40,1500,,66695,700,1.00E+02,"power, interferenceSuppression"
+Poco,NPF 60,,powder,NPF,FeSi,60,1500,,44355,700,1.00E+02,"power, interferenceSuppression"
+Poco,NPF 75,,powder,NPF,FeSi,75,1500,,32737,700,1.00E+02,"power, interferenceSuppression"
+Poco,NPF 90,,powder,NPF,FeSi,90,1500,,25940,700,1.00E+02,"power, interferenceSuppression"
+Poco,NPH 125,,powder,NPH,proprietary,125,1200,,14590,600,1.00E+02,power
+Poco,NPH 26,,powder,NPH,proprietary,26,1200,,84305,600,1.00E+02,power
+Poco,NPH 40,,powder,NPH,proprietary,40,1200,,48314,600,1.00E+02,power
+Poco,NPH 60,,powder,NPH,proprietary,60,1200,,32243,600,1.00E+02,power
+Poco,NPH 75,,powder,NPH,proprietary,75,1200,,23385,600,1.00E+02,power
+Poco,NPH 90,,powder,NPH,proprietary,90,1200,,20862,600,1.00E+02,power
+Poco,NPH-L 26,,powder,NPH-L,proprietary,26,1000,,77675,550,1.00E+02,power
+Poco,NPH-L 40,,powder,NPH-L,proprietary,40,1000,,50631,550,1.00E+02,power
+Poco,NPH-L 60,,powder,NPH-L,proprietary,60,1000,,30028,550,1.00E+02,power
+Poco,NPH-L 75,,powder,NPH-L,proprietary,75,1000,,22646,550,1.00E+02,power
+Poco,NPH-L 90,,powder,NPH-L,proprietary,90,1000,,17435,550,1.00E+02,power
+Poco,NPN 125,,powder,NPN,FeNi,125,1500,,16115,500,1.00E+02,power
+Poco,NPN 40,,powder,NPN,FeNi,40,1500,,58451,500,1.00E+02,power
+Poco,NPN 60,,powder,NPN,FeNi,60,1500,,32291,500,1.00E+02,power
+Poco,NPN 75,,powder,NPN,FeNi,75,1500,,31415,500,1.00E+02,power
+Poco,NPN 90,,powder,NPN,FeNi,90,1500,,23670,500,1.00E+02,power
+Poco,NPN-LH 26,,powder,NPN-LH,FeNi,26,1500,,101743,500,1.00E+02,power
+Poco,NPN-LH 40,,powder,NPN-LH,FeNi,40,1500,,66699,500,1.00E+02,power
+Poco,NPN-LH 60,,powder,NPN-LH,FeNi,60,1500,,33017,500,1.00E+02,power
+Poco,NPN-LH 75,,powder,NPN-LH,FeNi,75,1500,,31263,500,1.00E+02,power
+Poco,NPU 75,,powder,NPU,FeSi,75,1000,,25891,700,1.00E+02,power
+Poco,NPV 26,,powder,NPV,FeSi,26,1500,,134133,700,1.00E+02,power
+Poco,NPV 40,,powder,NPV,FeSi,40,1500,,71869,700,1.00E+02,power
+Poco,NPV 60,,powder,NPV,FeSi,60,1500,,39064,700,1.00E+02,power
+Poco,NPV 75,,powder,NPV,FeSi,75,1500,,32162,700,1.00E+02,power
+Poco,NPX 19,,powder,NPX,proprietary,19,950,,84275,550,1.00E+02,power
+Poco,NPX 26,,powder,NPX,proprietary,26,950,,79507,550,1.00E+02,power
+Poco,NPX 60,,powder,NPX,proprietary,60,950,,25859,550,1.00E+02,power
+Poco,PPI 40,,powder,PPI,iron,40,1300,,62066,700,1.00E+02,power
+Pourleroi,1K101,,amorphous,1K101,FeSi,2365,1561,,1652,410,1.30E-06,power
+Pourleroi,DNF 26,,powder,DNF,FeSi,26,1600,,107499.292,700,,power
+Pourleroi,DNF 40,,powder,DNF,FeSi,40,1600,,61101.68463,700,,power
+Pourleroi,DNF 60,,powder,DNF,FeSi,60,1600,,48336.37975,700,,power
+Pourleroi,DNF 75,,powder,DNF,FeSi,75,1600,,31039.72207,700,,power
+Pourleroi,DNF 90,,powder,DNF,FeSi,90,1600,,23884.54809,700,,power
+Pourleroi,DNH 26,,powder,DNH,FeNi,26,1500,,95446.51199,500,,
+Pourleroi,DNH 60,,powder,DNH,FeNi,60,1500,,32141.05031,500,,
+Pourleroi,DNS 125,,powder,DNS,FeSiAl,125,1000,,11964.55977,500,,
+Pourleroi,DNS 26,,powder,DNS,FeSiAl,26,1000,,52822.76139,500,,
+Pourleroi,DNS 40,,powder,DNS,FeSiAl,40,1000,,43053.11555,500,,
+Pourleroi,DNS 60,,powder,DNS,FeSiAl,60,1000,,25435.8888,500,,
+Pourleroi,DNS 75,,powder,DNS,FeSiAl,75,1000,,21437.10657,500,,
+Pourleroi,DNS 90,,powder,DNS,FeSiAl,90,1000,,18322.86725,500,,
+Pourleroi,DPH 26,,powder,DPH,FeSiAl,26,1200,,92866.50795,500,,
+Pourleroi,DPH 40,,powder,DPH,FeSiAl,40,1200,,53566.08626,500,,
+Pourleroi,DPH 60,,powder,DPH,FeSiAl,60,1200,,30948.68615,500,,
+Pourleroi,DPH 75,,powder,DPH,FeSiAl,75,1200,,23814.1594,500,,
+Pourleroi,PFI 26,,powder,PFI,FeSi,26,1600,,106241.0202,700,,power
+Pourleroi,PFI 40,,powder,PFI,FeSi,40,1600,,78133.21704,700,,power
+Pourleroi,PFI 60,,powder,PFI,FeSi,60,1600,,55637.32469,700,,power
+Pourleroi,PFI 75,,powder,PFI,FeSi,75,1600,,34373.13871,700,,power
+Pourleroi,PFI 90,,powder,PFI,FeSi,90,1600,,24240.20316,700,,power
+Pourleroi,PLC 26,,powder,PLC,FeSiAl,26,1200,,76642.84256,500,,
+Pourleroi,PLC 60,,powder,PLC,FeSiAl,60,1200,,27755.84656,500,,
+Pourleroi,PLC 75,,powder,PLC,FeSiAl,75,1200,,21782.95552,500,,
+Pourleroi,PLC-L 26,,powder,PLC-L,FeSiAl,26,1200,,72810.25823,500,,
+Pourleroi,PLC-L 60,,powder,PLC-L,FeSiAl,60,1200,,26417.40756,500,,
+Pourleroi,PLC-L 75,,powder,PLC-L,FeSiAl,75,1200,,21635.32269,500,,
+Pourleroi,PLC-L 90,,powder,PLC-L,FeSiAl,90,1200,,18120.86097,500,,
+Pourleroi,PLF 26,,powder,PLF,FeSi,26,1600,,92253.61139,700,,power
+Pourleroi,PLF 40,,powder,PLF,FeSi,40,1600,,74534.93448,700,,power
+Pourleroi,PLF 60,,powder,PLF,FeSi,60,1600,,44897.83046,700,,power
+Pourleroi,PLF 75,,powder,PLF,FeSi,75,1600,,30691.82089,700,,power
+Pourleroi,PLF 90,,powder,PLF,FeSi,90,1600,,25926.99742,700,,power
+Pourleroi,PLF-L 26,,powder,PLF-L,FeSi,26,1600,,118843.8213,700,,power
+Pourleroi,PLF-L 60,,powder,PLF-L,FeSi,60,1600,,45628.72839,700,,power
+Pourleroi,PLF-L 75,,powder,PLF-L,FeSi,75,1600,,29668.02027,700,,power
+Pourleroi,PLG 75,,powder,PLG,FeSi,75,1600,,35649.95051,700,,power
+Pourleroi,PLG 90,,powder,PLG,FeSi,90,1600,,29924.5583,700,,power
+Pourleroi,Pourleroi Nanocrystalline 120000,,nanocrystalline,Pourleroi Nanocrystalline,,120000,1200,,150,560,,interferenceSuppression
+Pourleroi,Pourleroi Nanocrystalline 40000,,nanocrystalline,Pourleroi Nanocrystalline,,40000,1200,,150,560,,interferenceSuppression
+Pourleroi,Pourleroi Nanocrystalline 80000,,nanocrystalline,Pourleroi Nanocrystalline,,80000,1200,,150,560,,interferenceSuppression
+Pourleroi,Pourleroi Nanocrystalline 85000,,nanocrystalline,Pourleroi Nanocrystalline,,85000,1200,,110,570,8.00E-07,"power, interferenceSuppression"
+Proterial,FT-3M,Finemet FT-3M,nanocrystalline,Finemet,FeSi,42685,,,800,570,1.20E-06,interferenceSuppression
+Proterial,MB19D,,ferrite,MB,MnZn,1900,,440,1000,240,8.00E+00,power
+Proterial,MB20D,,ferrite,MB,MnZn,2000,,450,1200,280,5.00E+00,power
+Proterial,MB28D,,ferrite,MB,MnZn,2800,,440,1000,240,8.00E+00,power
+Proterial,ML24D,,ferrite,ML,MnZn,2400,,360,800,210,5.00E+00,power
+Proterial,ML25D,,ferrite,ML,MnZn,2500,,420,1200,240,8.00E+00,power
+Proterial,ML27D,,ferrite,ML,MnZn,2600,,410,1000,240,1.00E+01,power
+Proterial,ML33D,,ferrite,ML,MnZn,3300,,400,1000,230,8.00E+00,power
+Proterial,ML91S,,ferrite,ML,MnZn,900,,430,1000,280,8.00E+00,power
+Proterial,ML95S,,ferrite,ML,MnZn,1100,,430,1000,280,8.00E+00,power
+Proterial,MP10T,,ferrite,MP,MnZn,10000,,,1000,120,5.00E-02,signalProcessing
+Proterial,MP70D,,ferrite,MP,MnZn,7000,,,1000,130,1.00E-01,signalProcessing
+Proterial,MQ40D,,ferrite,MQ,MnZn,4000,,,1000,160,1.00E+00,signalProcessing
+Proterial,MQ53D,,ferrite,MQ,MnZn,5300,,,1000,150,1.00E+00,signalProcessing
+Proterial,MT30D,,ferrite,MT,MnZn,3000,,,1000,240,5.00E+00,signalProcessing
+Proterial,MT80D,,ferrite,MT,MnZn,8000,,,1000,110,5.00E-02,signalProcessing
+Proterial,Metglas 2605SA1,Proterial Metglas 2605SA1,amorphous,Metglas,FeSi,10842,1350,,80,395,1.30E-06,power
+Proterial,NB25S,,ferrite,NB,NiZn,250,,,4000,360,1.00E+06,signalProcessing
+Proterial,NB50S,,ferrite,NB,NiZn,500,,,4000,240,1.00E+06,signalProcessing
+Proterial,NB65S,,ferrite,NB,NiZn,650,,,4000,200,1.00E+06,signalProcessing
+Proterial,NB80S,,ferrite,NB,NiZn,800,,,4000,210,1.00E+06,signalProcessing
+Proterial,NB90S,,ferrite,NB,NiZn,900,,,4000,150,1.00E+06,signalProcessing
+Proterial,ND11S,,ferrite,ND,NiZn,100,,,4000,330,1.00E+06,signalProcessing
+Proterial,ND50S,,ferrite,ND,NiZn,500,,,4000,150,1.00E+06,signalProcessing
+Proterial,NH45S,,ferrite,NH,NiZn,450,,,4000,240,1.00E+06,signalProcessing
+Proterial,NH65S,,ferrite,NH,NiZn,650,,,4000,190,1.00E+06,signalProcessing
+Proterial,NH90S,,ferrite,NH,NiZn,900,,,4000,160,1.00E+06,signalProcessing
+Proterial,NL12D,,ferrite,NL,NiZn,1200,,230,4000,160,1.00E+06,signalProcessing
+Proterial,NL12S,,ferrite,NL,NiZn,120,,365,4000,260,1.00E+06,signalProcessing
+Proterial,NL16D,,ferrite,NL,NiZn,1600,,180,4000,140,1.00E+06,signalProcessing
+Proterial,NL25S,,ferrite,NL,NiZn,240,,390,4000,230,1.00E+06,signalProcessing
+Proterial,NL30S,,ferrite,NL,NiZn,300,,390,4000,240,1.00E+06,signalProcessing
+Proterial,NL45S,,ferrite,NL,NiZn,400,,375,4000,230,1.00E+06,signalProcessing
+Proterial,NL80S,,ferrite,NL,NiZn,800,,290,4000,190,1.00E+06,signalProcessing
+Proterial,NM50S,,ferrite,NM,NiZn,480,,,4000,230,1.00E+06,signalProcessing
+Proterial,NP20D,,ferrite,NP,NiZn,2000,,,4000,110,1.00E+06,signalProcessing
+Qingdao Yunlu,Yunlu YNB,,nanocrystalline,YNB,proprietary,80000,1250,,20,570,1.30E-06,interferenceSuppression
+Samwha,PL-11,,ferrite,PL,MnZn,2500,510,410,1194,220,5.00E+00,power
+Samwha,PL-13,,ferrite,PL,MnZn,3200,520,410,1194,220,7.00E+00,power
+Samwha,PL-5,,ferrite,PL,MnZn,2400,500,390,1194,220,6.00E+00,power
+Samwha,PL-7,,ferrite,PL,MnZn,2400,490,390,1194,220,5.00E+00,power
+Shandong Jianuo,JNP44,,ferrite,JNP,MnZn,2400,510,400,1194,215,6.50E+00,power
+Shandong Jianuo,JNP95,,ferrite,JNP,MnZn,3300,520,410,1194,215,6.00E+00,power
+Shandong Jianuo,JNP96,Shandong Jianuo JNP96,ferrite,JNP,MnZn,3300,540,430,1194,220,7.00E+00,power
+Shandong Jianuo,JNP96A,,ferrite,JNP,MnZn,2100,540,430,1194,220,7.00E+00,power
+Shincore,SC-1K107,,nanocrystalline,1K107,,87998,1250,,800,560,1.30E-06,interferenceSuppression
+Shincore,SC-1K107-LP,,nanocrystalline,1K107,,29342,1250,,800,560,1.30E-06,interferenceSuppression
+Shinn Der Electronic,N2J,,ferrite,N,MnZn,2300,530,390,1200,200,6.50E+00,
+Shinn Der Electronic,N5D,,ferrite,N,NiZn,450,400,,4000,180,1.00E+07,
+Shinn Der Electronic,N6D,,ferrite,N,NiZn,250,420,,12000,300,1.00E+07,
+Shinn Der Electronic,Shinn Der N4S,,ferrite,N,NiZn,800,390,,4000,180,1.00E+07,
+Sincores,A5B,Sincores A5B,ferrite,,NiZn,50,325,,1194,300,1.00E+06,
+Sincores,A5N,Sincores A5N,ferrite,,NiZn,17,195,,1194,250,1.00E+06,
+Sincores,A8C,Sincores A8C,ferrite,,NiZn,70,200,,1194,300,1.00E+06,
+Sincores,A9N,Sincores A9N,ferrite,,NiZn,50,340,,1194,300,1.00E+06,
+Sincores,AN1,Sincores AN1,ferrite,,NiZn,25,284,,1194,350,1.00E+06,
+Sincores,D2H,Sincores D2H,ferrite,,NiZn,180,410,,1194,290,1.00E+06,
+Sincores,DS6,Sincores DS6,ferrite,,NiZn,250,500,,1194,210,1.00E+06,
+Sincores,L3D,Sincores L3D,ferrite,,NiZn,300,250,,1194,150,1.00E+06,
+Sincores,L4A,Sincores L4A,ferrite,,NiZn,400,420,,1194,240,1.00E+06,
+Sincores,L5D,Sincores L5D,ferrite,,NiZn,100,320,,1194,200,1.00E+06,
+Sincores,M9N,Sincores M9N,ferrite,,NiZn,50,336,,1194,300,1.00E+06,
+Sincores,N3H,Sincores N3H,ferrite,,NiZn,300,410,,1194,210,1.00E+06,
+Sincores,N4F,Sincores N4F,ferrite,,NiZn,400,420,,1194,230,1.00E+06,
+Sincores,N4S,Sincores N4S,ferrite,,NiZn,400,450,,1194,230,1.00E+06,
+Sincores,N5H,Sincores N5H,ferrite,,NiZn,500,410,,1194,230,1.00E+06,
+Sincores,N6F,Sincores N6F,ferrite,,NiZn,650,390,,1194,190,1.00E+06,
+Sincores,N6H,Sincores N6H,ferrite,,NiZn,600,400,,1194,200,1.00E+06,
+Sincores,N8S,Sincores N8S,ferrite,,NiZn,600,360,,1194,180,1.00E+06,
+Sincores,R1N,Sincores R1N,ferrite,,NiZn,200,300,,1194,180,1.00E+06,
+Sincores,R5A,Sincores R5A,ferrite,,NiZn,600,300,,1194,200,1.00E+06,
+Sincores,R5C,Sincores R5C,ferrite,,NiZn,600,350,,1194,180,1.00E+06,
+Sincores,R6B,Sincores R6B,ferrite,,NiZn,300,318,,1194,150,1.00E+06,
+Sincores,R7H,Sincores R7H,ferrite,,NiZn,600,390,,1194,210,1.00E+06,
+Sincores,R8A,Sincores R8A,ferrite,,NiZn,200,380,,1194,250,1.00E+06,
+Sincores,R8H,Sincores R8H,ferrite,,NiZn,450,400,,1194,210,1.00E+06,
+Sincores,R9H,Sincores R9H,ferrite,,NiZn,200,410,,1194,220,1.00E+06,
+Sincores,S1A,Sincores S1A,ferrite,,NiZn,500,270,,1194,120,1.00E+06,
+Sincores,S2K,Sincores S2K,ferrite,,NiZn,2100,220,,1194,110,1.00E+06,
+Sincores,S4A,Sincores S4A,ferrite,,NiZn,500,340,,1194,200,1.00E+06,
+Sincores,S4H,Sincores S4H,ferrite,,NiZn,400,380,,1194,210,1.00E+06,
+Sincores,S5A,Sincores S5A,ferrite,,NiZn,650,320,,1194,140,1.00E+06,
+Sincores,S5C,Sincores S5C,ferrite,,NiZn,1000,270,,1194,130,1.00E+06,
+Sincores,S7H,Sincores S7H,ferrite,,NiZn,700,400,,1194,190,1.00E+06,
+Sincores,S8H,Sincores S8H,ferrite,,NiZn,800,400,,1194,190,1.00E+06,
+Sincores,SFK,Sincores SFK,ferrite,,NiZn,400,460,,1194,230,1.00E+06,
+Sincores,SL5,Sincores SL5,ferrite,,NiZn,750,280,,1194,130,1.00E+06,
+Sincores,SL6,Sincores SL6,ferrite,,NiZn,1500,268,,1194,100,1.00E+06,
+Sincores,STF,Sincores STF,ferrite,,NiZn,350,410,,1194,210,1.00E+06,
+Sincores,T1B,Sincores T1B,ferrite,,NiZn,550,198,,1194,125,1.00E+06,
+Sincores,T1C,Sincores T1C,ferrite,,NiZn,250,272,,1194,200,1.00E+06,
+Sincores,T1D,Sincores T1D,ferrite,,NiZn,90,330,,1194,300,1.00E+06,
+Sincores,T2,Sincores T2,ferrite,,NiZn,200,340,,1194,150,1.00E+06,
+Sincores,T2D,Sincores T2D,ferrite,,NiZn,300,250,,1194,150,1.00E+06,
+Sincores,T3B,Sincores T3B,ferrite,,NiZn,100,318,,1194,300,1.00E+06,
+Sincores,TBH,Sincores TBH,ferrite,,NiZn,200,410,,1194,300,1.00E+06,
+Sincores,TFH,Sincores TFH,ferrite,,NiZn,400,450,,1194,250,1.00E+06,
+Sinomag,SMP40,,ferrite,SMP,MnZn,2300,510,390,1194,215,6.50E+00,power
+Sinomag,SMP44,,ferrite,SMP,MnZn,2400,531.9,413.9,1194,215,4.00E+00,interferenceSuppression
+Sinomag,SMP47,,ferrite,SMP,MnZn,2500,551.7,431.6,1194,230,4.00E+00,interferenceSuppression
+Sinomag,SMP50,,ferrite,SMP,MnZn,1519.9,479.1,384.4,1194,215,6.50E+00,signalProcessing
+Sinomag,SMP51,,ferrite,SMP,MnZn,1630.5,524,428.1,1194,215,6.50E+00,signalProcessing
+Sinomag,SMP53,,ferrite,SMP,MnZn,1230.2,542.7,450.5,1194,215,6.50E+00,signalProcessing
+Sinomag,SMP90,,ferrite,SMP,MnZn,2200,540,450,1194,250,4.00E+00,power
+Sinomag,SMP95,,ferrite,SMP,MnZn,3300,551.9,424.6,1194,230,4.00E+00,power
+Sinomag,SMP96,,ferrite,SMP,MnZn,3300,556,428.4,1194,230,4.00E+00,power
+Sinomag,SMP97,,ferrite,SMP,MnZn,3812.7,558.3,432.7,1194,230,4.00E+00,power
+TAK,DL3,,ferrite,DL,NiZn,350,350,280,3000,200,1.00E+07,
+TAK,DL4,,ferrite,DL,NiZn,600,350,265,3000,200,1.00E+07,
+TAK,DL5,,ferrite,DL,NiZn,400,420,350,3000,240,1.00E+07,
+TAK,DL5H,,ferrite,DL,NiZn,530,400,305,3000,200,1.00E+07,
+TAK,DL6,,ferrite,DL,NiZn,300,440,370,3000,260,1.00E+07,
+TAK,E02,,ferrite,E,MnZn,2000,370,210,1200,130,3.00E+00,
+TAK,G5A,,ferrite,G,NiZn,800,400,310,3000,190,1.00E+07,
+TAK,G5B,,ferrite,G,NiZn,1000,390,300,3000,180,1.00E+07,
+TAK,L22A,,ferrite,L,NiZn,2200,270,,3000,90,1.00E+07,
+TAK,L28A,,ferrite,L,NiZn,2800,250,,3000,80,1.00E+07,
+TAK,L43,,ferrite,L,NiZn,800,350,245,3000,160,1.00E+07,
+TAK,L6A,,ferrite,L,NiZn,1200,320,205,3000,150,1.00E+07,
+TAK,L8A,,ferrite,L,NiZn,1600,300,110,3000,120,1.00E+07,
+TAK,M5E1,,ferrite,M,NiZn,15,170,165,3000,320,1.00E+07,
+TAK,M61,,ferrite,M,NiZn,100,340,280,3000,300,1.00E+07,
+TAK,M61H,,ferrite,M,NiZn,100,420,370,3000,280,1.00E+07,
+TAK,M63,,ferrite,M,NiZn,180,365,290,3000,300,1.00E+07,
+TAK,M9A,,ferrite,M,NiZn,50,340,300,3000,300,1.00E+07,
+TAK,MF1,,ferrite,MF,MgZn,180,350,185,3000,210,1.00E+07,
+TAK,MF2,,ferrite,MF,MgZn,800,270,95,3000,130,1.00E+07,
+TAK,MF3,,ferrite,MF,MgZn,350,330,230,3000,180,1.00E+07,
+TAK,MG2,,ferrite,MG,MgZn,300,300,190,3000,150,1.00E+07,
+TAK,MGB1,,ferrite,MGB,MgZn,350,380,320,3000,220,1.00E+07,
+TAK,Q1C1,,ferrite,Q,NiZn,250,335,240,3000,140,1.00E+07,
+TAK,SL50,,ferrite,SL,NiZn,500,350,230,3000,180,1.00E+07,
+TAK,SL80,,ferrite,SL,NiZn,800,350,260,3000,170,1.00E+07,
+TAK,T05,,ferrite,T,MnZn,5000,450,310,1200,150,1.00E+00,
+TAK,T06,,ferrite,T,MnZn,6000,380,200,1200,140,6.00E-01,
+TAK,T07,,ferrite,T,MnZn,7000,420,240,1200,140,5.00E-01,
+TAK,T10,,ferrite,T,MnZn,10000,420,240,1200,140,2.00E-01,
+TAK,T12,,ferrite,T,MnZn,12000,400,210,1200,110,1.00E-01,
+TAK,T2M,,ferrite,T,MnZn,2000,510,410,1200,220,6.00E+00,
+TAK,TAK T2,,ferrite,T,MnZn,2800,510,390,1200,180,5.00E+00,
+TAK,TB2,,ferrite,TB,MnZn,1500,580,460,1200,220,4.00E+00,
+TAK,TM50A,,ferrite,TM,MnZn,2500,550,450,1200,240,1.00E+01,
+TAK,TM61,,ferrite,TM,MnZn,1000,540,440,1200,260,1.00E+01,
+TAK,TM63,,ferrite,TM,MnZn,700,540,450,1200,290,1.00E+01,
+TAK,TM71,,ferrite,TM,MnZn,3800,550,425,1200,255,5.00E+00,
+TAK,TM80,,ferrite,TM,MnZn,3000,520,420,1200,230,5.50E+00,
+TAK,TM81,,ferrite,TM,MnZn,3000,520,420,1200,220,5.00E+00,
+TAK,TM82,,ferrite,TM,MnZn,1200,600,500,1200,300,4.00E+00,
+TAK,TM83,,ferrite,TM,MnZn,3000,545,425,1200,240,5.00E+00,
+TAK,TP40,,ferrite,TP,MnZn,2000,480,390,1200,220,9.00E+00,
+TAK,TP44,,ferrite,TP,MnZn,2000,500,400,1200,220,6.50E+00,
+TAK,TP45,,ferrite,TP,MnZn,2500,500,400,1200,210,6.00E+00,
+TAK,V2F1,,ferrite,V,NiZn,30,310,270,3000,300,1.00E+07,
+TAK,V4F1,,ferrite,V,NiZn,10,150,140,3000,320,1.00E+07,
+TDG,TD3,,ferrite,TD,MnZn,3200,490,390,1194,200,1.00E+00,power
+TDG,TD5B,,ferrite,TDB,MnZn,4000,550,435,1194,260,1.00E+00,signalProcessing
+TDG,TH10,,ferrite,TH,MnZn,10000,420,220,1194,120,2.00E-01,signalProcessing
+TDG,TH2,,ferrite,TH,MnZn,2300,430,320,1194,180,3.00E+00,signalProcessing
+TDG,TH4,,ferrite,TH,MnZn,4000,430,270,1194,140,8.00E-01,signalProcessing
+TDG,TH7,,ferrite,TH,MnZn,7500,390,160,1194,105,5.00E-01,signalProcessing
+TDG,TL13,,ferrite,TL,MnZn,13000,360,210,1194,115,1.50E-01,signalProcessing
+TDG,TL15,,ferrite,TL,MnZn,15000,360,,1194,110,1.50E-01,signalProcessing
+TDG,TLD10,,ferrite,TLD,MnZn,10000,380,,1194,110,1.00E-01,signalProcessing
+TDG,TLD5,,ferrite,TLD,MnZn,5000,380,,1194,120,1.00E+00,signalProcessing
+TDG,TMF 26,,powder,TMF,FeSi,26,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMF 40,,powder,TMF,FeSi,40,,1600,57773,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMF 60,,powder,TMF,FeSi,60,,1600,39789,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMF 75,,powder,TMF,FeSi,75,,1600,27852,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMF 90,,powder,TMF,FeSi,90,,1600,21565,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMFA 60,,powder,TMFA,FeSi,60,,1500,52362,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMFA 90,,powder,TMFA,FeSi,90,,1500,25067,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMFB 26,,powder,TMFB,FeSi,26,,1200,67084,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMFB 60,,powder,TMFB,FeSi,60,,1200,26022,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMFC 26,,powder,TMFC,FeSi,26,,1100,59365,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMFC 60,,powder,TMFC,FeSi,60,,1100,26499,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMFD 60,,powder,TMFD,FeSi,60,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMFD 90,,powder,TMFD,FeSi,90,,1600,7957,700,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 125,,powder,TMH,FeNi,125,,1500,18303,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 147,,powder,TMH,FeNi,147,,1500,16234,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 160,,powder,TMH,FeNi,160,,1500,14881,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 26,,powder,TMH,FeNi,26,,1500,7957,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 40,,powder,TMH,FeNi,40,,1500,51725,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 60,,powder,TMH,FeNi,60,,1500,36924,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 75,,powder,TMH,FeNi,75,,1500,28966,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMH 90,,powder,TMH,FeNi,90,,1500,25146,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHA 60,,powder,TMHA,FeNi,60,,1200,55386,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHA 75,,powder,TMHA,FeNi,75,,1200,37163,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHA 90,,powder,TMHA,FeNi,90,,1200,27215,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHB 26,,powder,TMHB,FeNi,26,,1300,7957,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHB 40,,powder,TMHB,FeNi,40,,1300,59285,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHB 60,,powder,TMHB,FeNi,60,,1300,54829,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHB 75,,powder,TMHB,FeNi,75,,1300,37163,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHB 90,,powder,TMHB,FeNi,90,,1300,26420,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMHG 60,,powder,TMHG,FeNi,60,,1500,33184,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMM 26,,powder,TMM,FeNiMo,26,,800,60240,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMM 60,,powder,TMM,FeNiMo,60,,800,20372,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMS 125,,powder,TMS,FeSiAl,125,,1050,12414,500,1.00E+02,power
+TDG,TMS 26,,powder,TMS,FeSiAl,26,,1050,61115,500,1.00E+02,power
+TDG,TMS 40,,powder,TMS,FeSiAl,40,,1050,37799,500,1.00E+02,power
+TDG,TMS 60,,powder,TMS,FeSiAl,60,,1050,28409,500,1.00E+02,power
+TDG,TMS 75,,powder,TMS,FeSiAl,75,,1050,22520,500,1.00E+02,power
+TDG,TMS 90,,powder,TMS,FeSiAl,90,,1050,19735,500,1.00E+02,power
+TDG,TMSA 125,,powder,TMSA,FeSiAl,125,,950,11777,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 19,,powder,TMSA,FeSiAl,19,,950,7957,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 26,,powder,TMSA,FeSiAl,26,,950,58410,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 40,,powder,TMSA,FeSiAl,40,,950,36526,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 60,,powder,TMSA,FeSiAl,60,,950,31115,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 75,,powder,TMSA,FeSiAl,75,,950,21645,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSA 90,,powder,TMSA,FeSiAl,90,,950,18939,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSC 26,,powder,TMSC,FeSiAl,26,,1200,7957,500,1.00E+02,"power, interferenceSuppression"
+TDG,TMSC 60,,powder,TMSC,FeSiAl,60,,1200,7957,500,1.00E+02,"power, interferenceSuppression"
+TDG,TN100B,,ferrite,TN,NiZn,1000,320,,4000,130,1.00E+06,
+TDG,TN120L,,ferrite,TN,NiZn,1200,360,,1600,160,1.00E+06,
+TDG,TN12B,,ferrite,TN,NiZn,120,430,,4000,300,1.00E+06,
+TDG,TN130G,,ferrite,TN,MgZn,1300,240,,4000,85,1.00E+06,
+TDG,TN150P,,ferrite,TN,NiZn,1500,300,,1600,110,1.00E+06,
+TDG,TN200B,,ferrite,TN,NiZn,2000,290,,4000,100,1.00E+06,
+TDG,TN20B,,ferrite,TN,NiZn,200,500,,8000,300,1.00E+06,
+TDG,TN20H,,ferrite,TN,NiZn,200,430,,4000,300,1.00E+06,
+TDG,TN250P,,ferrite,TN,NiZn,2500,260,,4000,90,1.00E+06,
+TDG,TN25B,,ferrite,TN,NiZn,250,475,,4000,300,1.00E+06,
+TDG,TN25H,,ferrite,TN,NiZn,250,420,,4000,300,1.00E+06,
+TDG,TN25Y,,ferrite,TN,NiZn,250,400,,4000,250,1.00E+06,
+TDG,TN2D,,ferrite,TN,NiZn,18,320,,16000,300,1.00E+06,
+TDG,TN30H,,ferrite,TN,NiZn,300,415,,4000,260,1.00E+06,
+TDG,TN35B,,ferrite,TN,NiZn,350,460,,4000,260,1.00E+06,
+TDG,TN35H,,ferrite,TN,NiZn,350,450,,4000,260,1.00E+06,
+TDG,TN39H,,ferrite,TN,NiZn,500,410,,4000,190,1.00E+06,
+TDG,TN40H,,ferrite,TN,NiZn,400,410,,4000,250,1.00E+06,
+TDG,TN40L,,ferrite,TN,NiZn,400,440,,4000,230,1.00E+06,
+TDG,TN40S,,ferrite,TN,NiZn,400,460,,4000,250,1.00E+06,
+TDG,TN41H,,ferrite,TN,NiZn,400,430,,4000,230,1.00E+06,
+TDG,TN45B,,ferrite,TN,NiZn,450,440,,4000,260,1.00E+06,
+TDG,TN50D,,ferrite,TN,NiZn,500,350,,4000,160,1.00E+06,
+TDG,TN65B,,ferrite,TN,NiZn,650,400,,4000,190,1.00E+06,
+TDG,TN65H,,ferrite,TN,NiZn,650,400,,4000,185,1.00E+06,
+TDG,TN6D,,ferrite,TN,NiZn,55,350,,4000,300,1.00E+06,
+TDG,TN80G,,ferrite,TN,MgZn,800,270,,4000,130,1.00E+06,
+TDG,TN80L,,ferrite,TN,NiZn,800,410,,4000,190,1.00E+06,
+TDG,TN90H,,ferrite,TN,NiZn,900,340,,4000,140,1.00E+06,
+TDG,TP4,,ferrite,TP,MnZn,2308,510,390,1194,220,6.50E+00,power
+TDG,TP4A,,ferrite,TP,MnZn,2400,510,390,1194,215,6.50E+00,power
+TDG,TP4B,,ferrite,TPB,MnZn,2500,530,420,1194,220,3.00E+00,power
+TDG,TP4C,,ferrite,TPC,MnZn,3200,530,420,1194,220,3.00E+00,power
+TDG,TP4D,,ferrite,TPD,MnZn,2500,520,410,1194,220,4.00E+00,power
+TDG,TP4E,,ferrite,TPE,MnZn,1500,510,440,1194,285,3.00E+00,power
+TDG,TP4F,,ferrite,TPF,MnZn,1800,520,430,1194,240,4.00E+00,power
+TDG,TP4S,,ferrite,TPS,MnZn,2000,520,410,1194,220,6.50E+00,power
+TDG,TP5,,ferrite,TP,MnZn,964.291,470,380,1194,240,8.00E+00,power
+TDG,TP5-B,,ferrite,TP,MnZn,942.4419366,470,380,1194,240,8.00E+00,power
+TDG,TP5E,,ferrite,TPE,MnZn,1200,520,420,1194,270,9.00E+00,power
+TDG,TP5H,TDG TP5H,ferrite,TP,MnZn,776,520,420,1194,270,9.00E+00,power
+TDG,TP5R,,ferrite,TP,MnZn,981.789053,470,380,1194,240,8.00E+00,power
+TDG,TP5i,,ferrite,TPi,MnZn,1500,470,380,1194,240,8.00E+00,power
+TDG,TP6,,ferrite,TP,MnZn,497.8400292,520,420,1194,270,9.00E+00,power
+TDG,TPB12,,ferrite,TPB,MnZn,1200,560,475,1194,280,6.00E+00,power
+TDG,TPB16,,ferrite,TPB,MnZn,585,590,480,1194,280,5.00E+00,power
+TDG,TPB22,,ferrite,TPB,MnZn,2052,540,450,1194,255,4.00E+00,power
+TDG,TPF26,,ferrite,TPF,MnZn,1137,510,390,1194,215,6.50E+00,power
+TDG,TPG30,,ferrite,TPG,MnZn,3000,530,425,1194,225,4.00E+00,power
+TDG,TPG33B,,ferrite,TPG,MnZn,1284.803758,540,420,1194,215,4.00E+00,power
+TDG,TPW23,,ferrite,TPW,MnZn,2422.176601,530,425,1194,220,4.00E+00,power
+TDG,TPW30,,ferrite,TPW,MnZn,3000,530,425,1194,220,4.00E+00,power
+TDG,TPW33,,ferrite,TPW,MnZn,2100,530,410,1194,220,4.00E+00,power
+TDG,TS10,,ferrite,TS,MnZn,10000,380,,1194,125,2.00E-01,signalProcessing
+TDG,TS5,,ferrite,TS,MnZn,2173.29,,,1194,150,1.00E+00,signalProcessing
+TDG,TS7,,ferrite,TS,MnZn,4069.32,,,1194,125,3.00E-01,signalProcessing
+TDG,TSR10,,ferrite,TSR,MnZn,10000,410,,1194,130,2.00E-01,signalProcessing
+TDG,TSR13,,ferrite,TSR,MnZn,13000,410,,1194,130,1.50E-01,signalProcessing
+TDG,TSR5,,ferrite,TSR,MnZn,5500,430,,1194,150,1.00E+00,signalProcessing
+TDG,TSR7,,ferrite,TSR,MnZn,7000,430,,1194,150,3.00E-01,signalProcessing
+TDG,Ti1,,ferrite,Ti,MnZn,1500,400,230,400,130,1.00E+01,signalProcessing
+TDK,C350,,ferrite,C,NiZn,9,255.9,,24600,120,5.00E+02,interferenceSuppression
+TDK,C351,,ferrite,C,NiZn,9,255.9,,24600,200,5.00E+02,interferenceSuppression
+TDK,K1,,ferrite,K,NiZn,79.1,308.7,296.7,4883,400,1.00E+05,signalProcessing
+TDK,K10,,ferrite,K,NiZn,412,284.8,208.4,2027,150,1.00E+05,signalProcessing
+TDK,M33,,ferrite,M,MnZn,650,396.2,314.7,1830,200,5.00E+00,signalProcessing
+TDK,M34,,ferrite,M,MnZn,1345.8,487.7,363.8,2003.544,200,4.00E+00,signalProcessing
+TDK,N22,,ferrite,N,MnZn,1778,344.2,240.7,1131,145,1.00E+00,signalProcessing
+TDK,N27,,ferrite,N,MnZn,756,502.8,410.9,1204,220,3.00E+00,power
+TDK,N30,,ferrite,N,MnZn,2396.7,380,240,1250,130,5.00E-01,interferenceSuppression
+TDK,N41,,ferrite,N,MnZn,1003,490.9,403.4,1191,220,2.00E+00,power
+TDK,N45,,ferrite,N,MnZn,2008,550.5,436.2,1207,255,1.10E+01,signalProcessing
+TDK,N48,,ferrite,N,MnZn,1852,420,310,1200,170,3.00E+00,signalProcessing
+TDK,N49,,ferrite,N,MnZn,899,491.4,401.9,1196,240,1.70E+01,power
+TDK,N51,,ferrite,N,MnZn,1364.9,484.1,379.4,1233.17,220,6.00E+00,power
+TDK,N72,,ferrite,N,MnZn,1204,471.3,375.5,1216,210,1.20E+01,signalProcessing
+TDK,N87,,ferrite,N,MnZn,1139,495.2,389.8,1220,210,1.00E+01,power
+TDK,N88,,ferrite,N,MnZn,1080,514.2,405.3,1205.19,220,1.70E+01,power
+TDK,N92,,ferrite,N,MnZn,782,506,436.2,1200,280,8.00E+00,power
+TDK,N95,,ferrite,N,MnZn,2537,519,406.5,1224.34,220,6.00E+00,power
+TDK,N96,,ferrite,N,MnZn,1450,504.5,418.1,1212.235,240,1.70E+01,power
+TDK,N97,,ferrite,N,MnZn,1197,512.7,414.3,1213,230,8.00E+00,power
+TDK,PC200,,ferrite,PC,MnZn,480,496.4,418.6,1212.195,280,2.20E+01,power
+TDK,PC40,,ferrite,PC,MnZn,2300,500,380,1194,200,6.50E+00,power
+TDK,PC44,,ferrite,PC,MnZn,2400,510,400,1194,215,6.50E+00,power
+TDK,PC47,,ferrite,PC,MnZn,1154,530,420,1194,230,4.00E+00,power
+TDK,PC90,,ferrite,PC,MnZn,2104,540,450,1194,250,4.00E+00,power
+TDK,PC91,,ferrite,PC,MnZn,2000,530,440,1194,240,4.00E+00,power
+TDK,PC95,,ferrite,PC,MnZn,3300,530,410,1194,215,6.00E+00,power
+TDK,PCL47,,ferrite,PC,MnZn,2600,530,420,1194,230,4.00E+00,power
+TDK,PE22,,ferrite,PE,MnZn,1800,510,410,1194,200,3.00E+00,power
+TDK,PEH95,,ferrite,PE,MnZn,2400,520,410,1194,210,9.00E+00,power
+TDK,PEL95,,ferrite,PE,MnZn,4100,500,370,1194,180,9.00E+00,power
+TDK,PEM95,,ferrite,PE,MnZn,2900,520,410,1194,210,9.00E+00,power
+TDK,T35,,ferrite,T,MnZn,1942,385.9,270,1208,130,2.00E-01,power
+TDK,T36,,ferrite,T,MnZn,2710,403,243.8,1228.68,130,2.00E-01,signalProcessing
+TDK,T37,,ferrite,T,MnZn,1998,385.5,241.6,1208,130,2.00E-01,signalProcessing
+TDK,T38,,ferrite,T,MnZn,2604.3,424.8,261.4,403.5,130,1.00E-01,interferenceSuppression
+TDK,T46,,ferrite,T,MnZn,2800,401.2,248.5,387.305,130,1.00E-02,power
+TDK,T57,,ferrite,T,MnZn,2073,433.6,262.8,1232,140,3.00E+00,signalProcessing
+TDK,T65,,ferrite,T,MnZn,2413,465.1,327.7,1182,160,3.00E-01,signalProcessing
+TDK,T66,,ferrite,T,MnZn,4116,361.6,,1159,100,8.00E-01,signalProcessing
+TDK,TDK GT1,TDK GT1,ferrite,,NiZn,500,300,,1600,120,1.00E+05,
+TDK,TDK GT10,TDK GT10,ferrite,,NiZn,45,320,,4000,300,1.00E+05,
+TDK,TDK GT2,TDK GT2,ferrite,,NiZn,250,310,,1600,140,1.00E+05,
+TDK,TDK GT3,TDK GT3,ferrite,,NiZn,120,400,,4000,250,1.00E+05,
+TDK,TDK GT4,TDK GT4,ferrite,,NiZn,70,360,,4000,300,1.00E+05,
+TDK,TDK GT5,TDK GT5,ferrite,,NiZn,25,300,,4000,300,1.00E+05,
+TDK,TDK GT6,TDK GT6,ferrite,,NiZn,12,190,,4000,300,1.00E+05,
+TDK,TDK GT7,TDK GT7,ferrite,,NiZn,9,180,,4000,300,1.00E+05,
+TDK,TDK GT8,TDK GT8,ferrite,,NiZn,300,260,,1600,150,1.00E+05,
+TDK,TDK GT9,TDK GT9,ferrite,,NiZn,11,218,,4000,300,1.00E+05,
+TDK,TDK H5A,TDK H5A,ferrite,,MnZn,3300,410,,1194,130,1.00E+00,signalProcessing
+TDK,TDK H5B2,TDK H5B2,ferrite,,MnZn,7500,420,,1194,130,1.00E-01,signalProcessing
+TDK,TDK H5C2,TDK H5C2,ferrite,,MnZn,10000,400,,1194,120,1.50E-01,signalProcessing
+TDK,TDK H5C3,TDK H5C3,ferrite,,MnZn,15000,360,,1194,105,1.50E-01,
+TDK,TDK HP5,TDK HP5,ferrite,,MnZn,5000,400,,1194,140,1.50E-01,signalProcessing
+TDK,TDK HS10,TDK HS10,ferrite,,MnZn,10000,380,,1194,120,2.00E-01,
+TDK,TDK HS72,TDK HS72,ferrite,,MnZn,7500,410,,1194,130,2.00E-01,
+TDK,TDK L11H,TDK L11H,ferrite,,NiZn,300,470,,4000,250,1.00E+05,
+TDK,TDK L17H,TDK L17H,ferrite,,NiZn,1200,375,,4000,160,1.00E+05,
+TDK,TDK L18H,TDK L18H,ferrite,,NiZn,800,420,,4000,180,1.00E+05,
+TDK,TDK L20H,TDK L20H,ferrite,,NiZn,400,480,,4000,300,1.00E+05,
+TDK,TDK L2H,TDK L2H,ferrite,,NiZn,400,430,,4000,250,1.00E+05,
+TDK,TDK L5,TDK L5,ferrite,,NiZn,750,310,,1600,120,1.00E+05,
+TDK,TDK L6,TDK L6,ferrite,,NiZn,1500,280,,1600,100,1.00E+05,
+TDK,TDK L6N,TDK L6N,ferrite,,NiZn,400,350,,4000,180,1.00E+05,
+TDK,TDK L7H,TDK L7H,ferrite,,NiZn,800,390,,4000,180,1.00E+05,
+TDK,TDK L8F,TDK L8F,ferrite,,NiZn,1500,320,,1600,130,1.00E+05,
+TDK,TDK L9H,TDK L9H,ferrite,,NiZn,200,480,,4000,300,1.00E+05,
+TDK,TDK SY20,TDK SY20,ferrite,,NiZn,290,330,,2000,150,1.00E+05,
+TDK,TDK T2F,TDK T2F,ferrite,,NiZn,400,420,,4000,170,1.00E+05,
+TDK,TDK T5F,TDK T5F,ferrite,,NiZn,55,280,,4000,250,1.00E+05,
+TDK,TDK T6F,TDK T6F,ferrite,,NiZn,18,320,,16000,250,1.00E+05,
+TDK,TDK T7F,TDK T7F,ferrite,,NiZn,8,220,,16000,300,1.00E+05,
+TRIDELTA,MFP 20,,powder,MFP,MnZn,20,60,,3000,230,,"signalProcessing, interferenceSuppression"
+TRIDELTA,MFP 200,,powder,MFP,MnZn,200,290,,3000,230,,"signalProcessing, interferenceSuppression"
+TRIDELTA,MFP 60,,powder,MFP,MnZn,60.06,220,,3000,230,,"signalProcessing, interferenceSuppression"
+TRIDELTA,Manifer 102,,ferrite,Manifer,MnZn,2000,500,405,3000,220,5.00E+00,power
+TRIDELTA,Manifer 103,,ferrite,Manifer,MnZn,4038,350,,800,140,,"signalProcessing, interferenceSuppression"
+TRIDELTA,Manifer 104,,ferrite,Manifer,MnZn,1900,510,432,3000,240,3.00E+00,power
+TRIDELTA,Manifer 106,,ferrite,Manifer,MnZn,2000,500,409,3000,220,1.00E+01,power
+TRIDELTA,Manifer 108,,ferrite,Manifer,MnZn,1900,510,444,3000,240,5.00E+00,power
+TRIDELTA,Manifer 114,,ferrite,Manifer,MnZn,1500,520,435,3000,220,1.40E+01,power
+TRIDELTA,Manifer 143,,ferrite,Manifer,MnZn,600,400,,800,190,,signalProcessing
+TRIDELTA,Manifer 183,,ferrite,Manifer,MnZn,2193,350,,800,140,,signalProcessing
+TRIDELTA,Manifer 193,,ferrite,Manifer,MnZn,4283,350,,800,130,,"signalProcessing, interferenceSuppression"
+TRIDELTA,Manifer 196,,ferrite,Manifer,MnZn,2000,500,407,3000,220,2.00E+00,power
+TRIDELTA,Manifer 196B,,ferrite,Manifer,MnZn,2800,490,387,3000,200,2.00E+00,power
+TRIDELTA,Manifer 197,,ferrite,Manifer,MnZn,6000,360,,800,130,,"signalProcessing, interferenceSuppression"
+TRIDELTA,Manifer 198,,ferrite,Manifer,MnZn,2000,500,405,3000,220,3.00E+00,power
+TRIDELTA,Manifer 198A,,ferrite,Manifer,MnZn,2000,500,405,3000,220,5.00E+00,power
+TRIDELTA,Manifer 199,,ferrite,Manifer,MnZn,10117,360,,800,130,,"signalProcessing, interferenceSuppression"
+TRIDELTA,Manifer 95,,ferrite,Manifer,MnZn,2200,500,400,3000,220,1.00E+01,power
+Tecstar Technology,M11F,,ferrite,M,NiZn,800,350,,1194,160,1.00E+03,
+Tecstar Technology,M13D,,ferrite,M,NiZn,400,410,,1194,200,1.00E+03,
+Tecstar Technology,M15D,,ferrite,M,NiZn,400,440,,1194,230,1.00E+03,
+Tecstar Technology,M20T,,ferrite,M,NiZn,1700,270,,1194,110,1.00E+03,
+Tecstar Technology,M4S,,ferrite,M,NiZn,650,390,,1194,180,1.00E+03,
+Tecstar Technology,M6D,,ferrite,M,NiZn,250,390,,1194,220,1.00E+03,
+Vacuumschmelze,VITROPERM 500F,,nanocrystalline,VITROPERM,proprietary,40000,1200,,15,600,1.15E-06,interferenceSuppression
+Vacuumschmelze,VITROPERM 550 HF,,nanocrystalline,VITROPERM,proprietary,40000,1210,,15,600,1.15E-06,interferenceSuppression
+W?rth Elektronik,1E04_1521,4 W 1500,ferrite,,NiZn,1500,350,300,800,120,1.00E+05,
+W?rth Elektronik,1E04_620,1E04,ferrite,1E,NiZn,620,350,300,800,153,1.00E+05,
+W?rth Elektronik,1E04_620 91101004,4 W 620,ferrite,,NiZn,620,350,300,800,150,1.00E+05,
+W?rth Elektronik,3W5000,3W5000,ferrite,,MnZn,5000,350,300,800,,1.00E+05,
+W?rth Elektronik,3W800 91101009,3 W 800,ferrite,,NiZn,800,350,300,800,140,1.00E+05,
+W?rth Elektronik,3W800 91101014,3 W 800,ferrite,,NiZn,800,350,300,800,140,1.00E+05,
+W?rth Elektronik,3W800 91101015,3 W 800,ferrite,,NiZn,800,350,300,800,140,1.00E+05,
+W?rth Elektronik,4W810,4 W 810,ferrite,,,810,350,300,800,150,1.00E+05,
+W?rth Elektronik,7W380,7 W 380,ferrite,,NiZn,380,350,300,800,186,1.00E+05,
+W?rth Elektronik,7W700,7 W 700,ferrite,,NiZn,700,350,300,800,140,1.00E+05,
+W?rth Elektronik,7W800,7 W 800,ferrite,,NiZn,800,350,300,800,150,1.00E+05,
+W?rth Elektronik,7W850,7 W 850,ferrite,,NiZn,850,350,300,800,160,1.00E+05,
+W?rth Elektronik,WE MnZn 12200,,ferrite,,MnZn,12203.45,430,310,1194,130,5.00E+00,interferenceSuppression
+W?rth Elektronik,WE MnZn 13100,,ferrite,,MnZn,5781.07758,430,250,1194,130,1.50E-01,interferenceSuppression
+W?rth Elektronik,WE MnZn 1400,,ferrite,,MnZn,1370.86,470,380,1194,240,5.00E+00,power
+W?rth Elektronik,WE MnZn 14700,,ferrite,,MnZn,6031.00404,430,260,1194,130,5.00E-02,interferenceSuppression
+W?rth Elektronik,WE MnZn 16100,,ferrite,,MnZn,16084.24,430,300,1194,130,5.00E+00,interferenceSuppression
+W?rth Elektronik,WE MnZn 2000,,ferrite,,MnZn,1135.5031,550,460,1194,280,6.00E+00,power
+W?rth Elektronik,WE MnZn 2200,,ferrite,,MnZn,2237,510,390,1194,215,6.50E+00,power
+W?rth Elektronik,WE MnZn 2500,,ferrite,,MnZn,2453,510,400,1194,215,2.00E+00,power
+W?rth Elektronik,WE MnZn 2700,,ferrite,,MnZn,2651,520,410,1194,230,3.50E+00,power
+W?rth Elektronik,WE MnZn 3500 410mT,,ferrite,,MnZn,3480,530,410,1194,215,5.00E+00,power
+W?rth Elektronik,WE MnZn 3500 430mT,,ferrite,,MnZn,3522.34,540,430,1194,230,5.00E+00,power
+W?rth Elektronik,WE MnZn 4900,,ferrite,,MnZn,4886.01,450,270,1194,135,5.00E+00,interferenceSuppression
+W?rth Elektronik,WE MnZn 5300,,ferrite,,MnZn,3507.2392,450,270,1194,135,5.00E-01,interferenceSuppression
+W?rth Elektronik,WE MnZn 5500,,ferrite,,MnZn,4399.27055,480,350,1194,170,5.00E-01,interferenceSuppression
+W?rth Elektronik,WE MnZn 7500,,ferrite,,MnZn,3841.96288,490,350,1194,170,2.00E-01,interferenceSuppression
+W?rth Elektronik,WE MnZn 7600,,ferrite,,MnZn,7564,490,340,1194,127,5.00E+00,interferenceSuppression
+W?rth Elektronik,WE MnZn 9800,,ferrite,,MnZn,9824.49,450,260,1194,130,5.00E+00,interferenceSuppression
+W?rth Elektronik,WE MnZn 9900,,ferrite,,MnZn,3537.32917,450,310,1194,155,1.50E-01,interferenceSuppression
+Yean Shing Technology,Yean Shing N7,N7,ferrite,N,NiZn,730,330,,1200,160,1.00E+05,signalProcessing

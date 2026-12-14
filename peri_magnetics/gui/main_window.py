@@ -1,6 +1,7 @@
 
 import sys
 import peri_magnetics.models.core_database as core_module
+from peri_magnetics.models.peri_core_effective_parameters import calculate
 
 from pathlib import Path
 from peri_magnetics.models.bh_csv_normalizer import BHCSVNormalizer
@@ -1948,8 +1949,24 @@ class MainWindow(QMainWindow):
             Qt.ScrollBarPolicy.ScrollBarAsNeeded
         )
 
-        magnetic_layout.addSpacing(10)
+        
+        # Magnetic Properties 관리 버튼
+        magnetic_button_layout = QHBoxLayout()
+
+        magnetic_button_layout.addStretch()
+
+        self.edit_core_magnetic_properties_button = QPushButton(
+            "Edit Manufacturer Data"
+        )
+
+        magnetic_button_layout.addWidget(
+            self.edit_core_magnetic_properties_button
+        )
+
+        magnetic_layout.addLayout(magnetic_button_layout)
+        magnetic_layout.addSpacing(5)
         magnetic_layout.addWidget(self.core_magnetic_table)
+
 
         dimension_frame.setSizePolicy(
             QSizePolicy.Policy.Expanding,
@@ -1993,7 +2010,9 @@ class MainWindow(QMainWindow):
         self.set_default_core_material_button.clicked.connect(
             self.set_selected_core_default_material
         )
-
+        self.edit_core_magnetic_properties_button.clicked.connect(
+            self.edit_core_magnetic_properties
+        )
         self.core_detail_manufacturer_combo.currentIndexChanged.connect(
             self._on_detail_manufacturer_changed
         )
@@ -2713,6 +2732,7 @@ class MainWindow(QMainWindow):
                 table_height
             )
 
+
     def _on_detail_part_number_changed(self, index):
 
         if index < 0:
@@ -2745,35 +2765,72 @@ class MainWindow(QMainWindow):
             None
         )
 
-        if matching_core:
-            source_dimensions = {
-                item["dimension_code"]: item["dimension_value"]
-                for item in self.core_db.get_core_dimensions(
-                    matching_core["core_id"]
-                )
-            }
+        if not matching_core:
+            return
 
-            definitions = self.core_db.get_dimension_definitions(
-                geometry
+        # 제조사 자기 특성 데이터 표시
+        core_id = matching_core["core_id"]
+
+        property_row_map = {
+            "Ae": 6,
+            "le": 7,
+            "Ve": 8,
+        }
+
+        for row in (6, 7, 8):
+            self.core_magnetic_table.item(row, 2).setText("-")
+
+        core_properties = self.core_db.get_core_magnetic_properties(
+            core_id
+        )
+
+        for property_data in core_properties:
+            property_code = property_data.get(
+                "property_code", ""
+            ).strip()
+
+            row = property_row_map.get(property_code)
+
+            if row is None:
+                continue
+
+            manufacturer_value = property_data.get(
+                "manufacturer_value", ""
             )
 
-            for row, definition in enumerate(definitions):
-                code = definition["dimension_code"]
-                value = source_dimensions.get(code, "")
+            if manufacturer_value not in ("", None):
+                self.core_magnetic_table.item(
+                    row, 2
+                ).setText(str(manufacturer_value))
 
-                item = QTableWidgetItem(str(value))
+        source_dimensions = {
+            item["dimension_code"]: item["dimension_value"]
+            for item in self.core_db.get_core_dimensions(
+                matching_core["core_id"]
+            )
+        }
 
-                item.setTextAlignment(
-                    Qt.AlignmentFlag.AlignCenter
-                )
+        definitions = self.core_db.get_dimension_definitions(
+            geometry
+        )
 
-                self.core_detail_dimension_table.setItem(
-                    row, 1, item
-                )
+        for row, definition in enumerate(definitions):
+            code = definition["dimension_code"]
+            value = source_dimensions.get(code, "")
 
+            item = QTableWidgetItem(str(value))
 
+            item.setTextAlignment(
+                Qt.AlignmentFlag.AlignCenter
+            )
 
+            self.core_detail_dimension_table.setItem(
+                row, 1, item
+            )
 
+        self._update_calculated_magnetic_properties(
+            geometry, source_dimensions, matching_core["core_id"]
+        )
 
     def _on_detail_material_changed(self, index):
 
@@ -2889,6 +2946,47 @@ class MainWindow(QMainWindow):
             self.core_magnetic_table.item(0, 1).setText("-")
             print(
                 f"Initial permeability calculation error: {error}"
+            )
+
+    def _update_calculated_magnetic_properties(
+        self, geometry, source_dimensions, core_id=None
+    ):
+        # Calculated Data 초기화
+        for row in (6, 7, 8):
+            self.core_magnetic_table.item(row, 3).setText("-")
+
+        try:
+            if geometry == "EE":
+                dimension_c = source_dimensions.get("C", "")
+                dimension_e = source_dimensions.get("E", "")
+
+                c_value = float(dimension_c)
+                e_value = float(dimension_e)
+
+                ae = c_value * e_value
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{ae:.2f}"
+                )
+
+            elif geometry == "EFD":
+                result = calculate("EFD", source_dimensions)
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{result.ae_mm2:.2f}"
+                )
+
+                self.core_magnetic_table.item(7, 3).setText(
+                    f"{result.le_mm:.2f}"
+                )
+
+                self.core_magnetic_table.item(8, 3).setText(
+                    f"{result.ve_mm3:.2f}"
+                )
+
+        except (KeyError, ValueError, TypeError) as exc:
+            print(
+                f"[Core Calculation Error] {core_id or geometry}: {exc}"
             )
 
     def show_core_details(self, core_id):
@@ -3025,7 +3123,7 @@ class MainWindow(QMainWindow):
         # ---------------------------------------------------------
 
         # Manufacturer Data 초기화
-        for row in range(6):
+        for row in range(9):
             self.core_magnetic_table.item(row, 2).setText("-")
 
         # 현재 Core에 연결된 기본 재질 검색
@@ -3111,44 +3209,258 @@ class MainWindow(QMainWindow):
                             hsat_text
                         )
 
+
+        # Core Manufacturer Magnetic Properties
+        core_properties = self.core_db.get_core_magnetic_properties(
+            core_id
+        )
+
+        property_row_map = {
+            "Ae": 6,
+            "le": 7,
+            "Ve": 8,
+        }
+
+        for property_data in core_properties:
+            property_code = property_data.get(
+                "property_code", ""
+            ).strip()
+
+            row = property_row_map.get(property_code)
+
+            if row is None:
+                continue
+
+            manufacturer_value = property_data.get(
+                "manufacturer_value", ""
+            )
+
+            if manufacturer_value not in ("", None):
+                self.core_magnetic_table.item(
+                    row, 2
+                ).setText(str(manufacturer_value))
+
+        for row in (6, 7, 8):
+            item = self.core_magnetic_table.item(row, 2)
+            print(
+                f"[DEBUG] Row {row}:",
+                "text =", repr(item.text()) if item else None,
+                "hidden =", self.core_magnetic_table.isRowHidden(row),
+                "height =", self.core_magnetic_table.rowHeight(row),
+                "rect =", self.core_magnetic_table.visualItemRect(item) if item else None
+            )
+
         # ---------------------------------------------------------
         # Calculated Magnetic Properties
         # ---------------------------------------------------------
-        # Calculated Data 초기화
-        self.core_magnetic_table.item(6, 3).setText("-")
-
-        # Effective Area (Ae) 계산
-        try:
-            if geometry == "EE":
-                dimension_c = source_dimensions.get("C", "")
-                dimension_e = source_dimensions.get("E", "")
-
-                c_value = float(dimension_c)
-                e_value = float(dimension_e)
-
-                ae = c_value * e_value
-
-                self.core_magnetic_table.item(6, 3).setText(
-                    f"{ae:.2f}"
-                )
-
-            elif geometry == "EFD":
-                dimension_c2 = source_dimensions.get("C2", "")
-                dimension_e = source_dimensions.get("E", "")
-
-                c2_value = float(dimension_c2)
-                e_value = float(dimension_e)
-
-                ae = c2_value * e_value
-
-                self.core_magnetic_table.item(6, 3).setText(
-                    f"{ae:.2f}"
-                )
-
-        except (ValueError, TypeError):
-            pass
+        self._update_calculated_magnetic_properties(
+            geometry, source_dimensions, core_id
+        )
 
         self.core_right_stack.setCurrentWidget(self.core_detail_page)
+
+
+    def edit_core_magnetic_properties(self):
+
+        core_id = getattr(self, "_selected_core_id", None)
+
+        if not core_id:
+            QMessageBox.warning(
+                self,
+                "Core Selection Required",
+                "Select a core part number first."
+            )
+            return
+
+        core_properties = (
+            self.core_db.get_core_magnetic_properties(core_id)
+        )
+
+        existing_values = {
+            item["property_code"]: item.get("manufacturer_value", "")
+            for item in core_properties
+        }
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Edit Manufacturer Magnetic Data")
+        dialog.setMinimumWidth(350)
+
+        layout = QVBoxLayout(dialog)
+        form_layout = QFormLayout()
+
+        ae_input = QLineEdit(
+            str(existing_values.get("Ae", ""))
+        )
+        le_input = QLineEdit(
+            str(existing_values.get("le", ""))
+        )
+        ve_input = QLineEdit(
+            str(existing_values.get("Ve", ""))
+        )
+
+        ae_input.setPlaceholderText("mm²")
+        le_input.setPlaceholderText("mm")
+        ve_input.setPlaceholderText("mm³")
+
+        form_layout.addRow("Effective Area (Ae):", ae_input)
+        form_layout.addRow("Effective Length (le):", le_input)
+        form_layout.addRow("Core Volume (Ve):", ve_input)
+
+        layout.addLayout(form_layout)
+
+        
+        delete_code_combo = QComboBox()
+        delete_code_combo.addItem("Effective Area (Ae)", "Ae")
+        delete_code_combo.addItem("Effective Length (le)", "le")
+        delete_code_combo.addItem("Core Volume (Ve)", "Ve")
+
+        delete_button = QPushButton("Delete Selected Data")
+
+        def delete_selected_property():
+
+            property_code = delete_code_combo.currentData()
+
+            reply = QMessageBox.question(
+                dialog,
+                "Confirm Delete",
+                f"Delete manufacturer data for {property_code}?",
+                QMessageBox.StandardButton.Yes
+                | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+
+            if reply != QMessageBox.StandardButton.Yes:
+                return
+
+            try:
+                deleted = self.core_db.remove_core_magnetic_properties(
+                    core_id,
+                    property_code
+                )
+
+                if not deleted:
+                    QMessageBox.information(
+                        dialog,
+                        "No Data",
+                        f"No manufacturer data found for {property_code}."
+                    )
+                    return
+
+                input_map = {
+                    "Ae": ae_input,
+                    "le": le_input,
+                    "Ve": ve_input,
+                }
+
+                input_map[property_code].clear()
+
+                row_map = {
+                    "Ae": 6,
+                    "le": 7,
+                    "Ve": 8,
+                }
+
+                self.core_magnetic_table.item(
+                    row_map[property_code], 2
+                ).setText("-")
+
+                QMessageBox.information(
+                    dialog,
+                    "Deleted",
+                    f"Manufacturer data for {property_code} has been deleted."
+                )
+
+            except Exception as exc:
+                QMessageBox.critical(
+                    dialog,
+                    "Delete Error",
+                    str(exc)
+                )
+
+        delete_button.clicked.connect(delete_selected_property)
+
+        delete_layout = QHBoxLayout()
+        delete_layout.addWidget(delete_code_combo)
+        delete_layout.addWidget(delete_button)
+
+        form_layout.addRow("Delete:", delete_layout)
+
+
+        button_box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save
+            | QDialogButtonBox.StandardButton.Cancel
+        )
+
+        button_box.accepted.connect(dialog.accept)
+        button_box.rejected.connect(dialog.reject)
+
+        layout.addWidget(button_box)
+
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        properties = {
+            "Ae": ae_input.text().strip(),
+            "le": le_input.text().strip(),
+            "Ve": ve_input.text().strip(),
+        }
+
+        try:
+            for code, value in properties.items():
+                if value:
+                    float_value = float(value)
+
+                    if float_value <= 0:
+                        raise ValueError(
+                            f"{code} must be greater than zero."
+                        )
+
+            units = {
+                "Ae": "mm²",
+                "le": "mm",
+                "Ve": "mm³",
+            }
+
+            manufacturer_properties = {
+                code: {
+                    "manufacturer_value": value,
+                    "unit": units[code],
+                    "source": "manufacturer",
+                }
+                for code, value in properties.items()
+                if value
+            }
+
+            self.core_db.add_core_magnetic_properties(
+                core_id,
+                manufacturer_properties
+            )
+
+
+        except (ValueError, TypeError) as exc:
+            QMessageBox.warning(
+                self,
+                "Invalid Input",
+                f"Please enter valid positive numbers.\n\n{exc}"
+            )
+            return
+
+        for row, code in {
+            6: "Ae",
+            7: "le",
+            8: "Ve",
+        }.items():
+            value = properties[code]
+            self.core_magnetic_table.item(row, 2).setText(
+                value if value else "-"
+            )
+
+        QMessageBox.information(
+            self,
+            "Saved",
+            "Manufacturer magnetic data has been saved."
+        )
+
 
     def _refresh_core_detail_materials(self, manufacturer_id=None):
 

@@ -25,6 +25,8 @@ EFD,C2,True,mm,4
 EFD,D,True,mm,5
 EFD,E,True,mm,6
 EFD,F,True,mm,7
+EFD,q,True,mm,8
+EFD,K,True,mm,9
 PQ,A,True,mm,1
 PQ,B,True,mm,2
 PQ,C,True,mm,3

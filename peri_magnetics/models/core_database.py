@@ -124,6 +124,7 @@ class CoreDatabase:
 
         return self.core_dimensions
 
+
     def load_core_dimension_definitions(self):
 
         self.core_dimension_definitions = []
@@ -140,7 +141,21 @@ class CoreDatabase:
 
             reader = csv.DictReader(file)
 
+            for row in reader:
+
+                if not row.get("geometry"):
+                    continue
+
+                item = {
+                    key: (value or "").strip()
+                    for key, value in row.items()
+                    if key
+                }
+
+                self.core_dimension_definitions.append(item)
+
         return self.core_dimension_definitions
+
 
     def load_core_magnetic_properties(self):
 
@@ -320,6 +335,36 @@ class CoreDatabase:
         self.save_core_magnetic_properties()
 
         return updated_properties      
+
+
+    def remove_core_magnetic_properties(self, core_id, property_code):
+
+        valid_codes = {
+            "Ae", "le", "Ve", "AL", "Core Loss"
+        }
+
+        if property_code not in valid_codes:
+            raise ValueError(
+                f"Invalid property code: {property_code}"
+            )
+
+        original_count = len(self.core_magnetic_properties)
+
+        self.core_magnetic_properties = [
+            item for item in self.core_magnetic_properties
+            if not (
+                item["core_id"] == core_id
+                and item["property_code"] == property_code
+            )
+        ]
+
+        if len(self.core_magnetic_properties) == original_count:
+            return False
+
+        self.save_core_magnetic_properties()
+
+        return True
+
 
     def get_core_magnetic_properties(self, core_id):
 
