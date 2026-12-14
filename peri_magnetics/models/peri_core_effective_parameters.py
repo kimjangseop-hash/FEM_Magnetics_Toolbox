@@ -429,7 +429,7 @@ def calculate(geometry: str, dimensions: Mapping[str, float]) -> EffectiveParame
     result = CALCULATORS[key](dimensions)
 
     # OpenMagnetics TWO_PIECE_SET assembly correction.
-    if key in ("EE", "ER", "EQ", "EFD"):
+    if key in ("EE", "ER", "EQ", "EFD", "PQ"):
         return EffectiveParameters(
             c1_per_mm=result.c1_per_mm,
             c2_per_mm3=result.c2_per_mm3,

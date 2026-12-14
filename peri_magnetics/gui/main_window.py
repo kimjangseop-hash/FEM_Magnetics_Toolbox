@@ -3009,6 +3009,29 @@ class MainWindow(QMainWindow):
                     f"{result.ve_mm3:.2f}"
                 )
 
+            elif geometry == "PQ":
+                pq_dimensions = {
+                    "A": float(source_dimensions["A"]),
+                    "B": float(source_dimensions["B"]),
+                    "C": float(source_dimensions["C"]),
+                    "D": float(source_dimensions["F"]),
+                    "E": float(source_dimensions["D1"]),
+                    "F": float(source_dimensions["E"]),
+                    "G": float(source_dimensions["D2"]),
+                }
+
+                result = calculate("PQ", pq_dimensions)
+
+                self.core_magnetic_table.item(6, 3).setText(
+                    f"{result.ae_mm2:.2f}"
+                )
+                self.core_magnetic_table.item(7, 3).setText(
+                    f"{result.le_mm:.2f}"
+                )
+                self.core_magnetic_table.item(8, 3).setText(
+                    f"{result.ve_mm3:.2f}"
+                )
+
         except (KeyError, ValueError, TypeError) as exc:
             print(
                 f"[Core Calculation Error] {core_id or geometry}: {exc}"
