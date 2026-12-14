@@ -2956,6 +2956,14 @@ class MainWindow(QMainWindow):
         for row in (6, 7, 8):
             self.core_magnetic_table.item(row, 3).setText("-")
 
+        # 치수 데이터가 없는 코어는 계산 생략
+        if not source_dimensions:
+            print(
+                f"[Core Calculation Skipped] "
+                f"{core_id or geometry}: No dimension data"
+            )
+            return
+
         try:
             if geometry == "EE":
                 result = calculate("EE", source_dimensions)
@@ -3021,6 +3029,13 @@ class MainWindow(QMainWindow):
                 }
 
                 result = calculate("PQ", pq_dimensions)
+
+                print(
+                    f"[PQ Approximation] "
+                    f"J={result.pq_j_used_mm:.4f} mm, "
+                    f"L={result.pq_l_used_mm:.4f} mm, "
+                    f"used={result.approximation_used}"
+                )
 
                 self.core_magnetic_table.item(6, 3).setText(
                     f"{result.ae_mm2:.2f}"
