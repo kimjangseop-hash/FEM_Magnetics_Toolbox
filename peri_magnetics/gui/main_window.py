@@ -3700,7 +3700,34 @@ class MainWindow(QMainWindow):
                 "At least one core dimension is required."
             )
             return
+        # Validate geometry-specific dimensions before saving.
+        try:
+            numeric_dimensions = {
+                code: float(value)
+                for code, value in dimensions.items()
+                if value != ""
+            }
 
+            if geometry == "PQ":
+                calculation_dimensions = {
+                    "A": numeric_dimensions["A"],
+                    "B": numeric_dimensions["B"],
+                    "C": numeric_dimensions["C"],
+                    "D": numeric_dimensions["F"],
+                    "E": numeric_dimensions["D1"],
+                    "F": numeric_dimensions["E"],
+                    "G": numeric_dimensions["D2"],
+                }
+            else:
+                calculation_dimensions = numeric_dimensions
+
+            calculate(geometry, calculation_dimensions)
+
+        except (ValueError, KeyError) as error:
+            QMessageBox.warning(
+                self, "Invalid Core Dimensions", str(error)
+            )
+            return
         created_core = None
         try:
             if mode == "edit":
