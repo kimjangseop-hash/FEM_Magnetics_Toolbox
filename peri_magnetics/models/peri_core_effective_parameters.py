@@ -79,34 +79,58 @@ def _finish(c1: float, c2: float, minimum_area: float,
     )
 
 
+
 def calculate_ee(d: Mapping[str, float]) -> EffectiveParameters:
-    """MKF CorePieceE: EE / rectangular E-piece calculation."""
+    """Calculate EE effective parameters using PERI dimension symbols."""
+
     _require(d, "A", "B", "C", "D", "E", "F")
-    a, b, c, dd, e, f = (float(d[k]) for k in ("A", "B", "C", "D", "E", "F"))
 
-    h = b - dd
-    q = c
-    s = f / 2
-    p = (a - e) / 2
-    w = (e - f) / 2
+    A, B, C, D, E, F = (
+        float(d[k]) for k in ("A", "B", "C", "D", "E", "F")
+    )
 
-    lengths = [dd, w, dd, pi / 8 * (p + h), pi / 8 * (s + h)]
-    areas = [2 * q * p, 2 * q * h, 2 * s * q]
-    areas += [(areas[0] + areas[1]) / 2, (areas[1] + areas[2]) / 2]
+    # PERI dimensions mapped to OpenMagnetics CorePieceE:
+    # OpenMagnetics A, B, C, E, F, D
+    # PERI         A, B, C, D, E, F
+
+    h = B - F
+    q = C
+    s = E / 2
+    p = (A - D) / 2
+    w = (D - E) / 2
+
+    lengths = [
+        F,
+        w,
+        F,
+        pi / 8 * (p + h),
+        pi / 8 * (s + h),
+    ]
+
+    areas = [
+        2 * q * p,
+        2 * q * h,
+        2 * s * q,
+    ]
+    areas += [
+        (areas[0] + areas[1]) / 2,
+        (areas[1] + areas[2]) / 2,
+    ]
 
     c1 = sum(lengths[i] / areas[i] for i in range(5))
     c2 = sum(lengths[i] / (areas[i] ** 2) for i in range(5))
     amin = min(areas)
 
-    # Current MKF source supplies an exact C1 correction for rectangular E,
-    # while retaining Ae from the IEC 60205 shape constants.
     exact_c1 = (
-        dd / p + w / h + dd / s
+        F / p
+        + w / h
+        + F / s
         + _right_angle_bend_squares(p, h)
         + _right_angle_bend_squares(s, h)
     ) / (2 * q)
 
     return _finish(c1, c2, amin, exact_c1=exact_c1)
+
 
 
 def _round_post_lateral_leg_area(d: Mapping[str, float]) -> float:
@@ -303,8 +327,8 @@ def calculate(geometry: str, dimensions: Mapping[str, float]) -> EffectiveParame
 
     result = CALCULATORS[key](dimensions)
 
-    # OpenMagnetics TWO_PIECE_SET assembly correction for EFD.
-    if key == "EFD":
+    # OpenMagnetics TWO_PIECE_SET assembly correction.
+    if key in ("EE", "EFD"):
         return EffectiveParameters(
             c1_per_mm=result.c1_per_mm,
             c2_per_mm3=result.c2_per_mm3,

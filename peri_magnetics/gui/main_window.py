@@ -2955,19 +2955,20 @@ class MainWindow(QMainWindow):
         for row in (6, 7, 8):
             self.core_magnetic_table.item(row, 3).setText("-")
 
-        try:
+        try:          
             if geometry == "EE":
-                dimension_c = source_dimensions.get("C", "")
-                dimension_e = source_dimensions.get("E", "")
-
-                c_value = float(dimension_c)
-                e_value = float(dimension_e)
-
-                ae = c_value * e_value
+                result = calculate("EE", source_dimensions)
 
                 self.core_magnetic_table.item(6, 3).setText(
-                    f"{ae:.2f}"
+                    f"{result.ae_mm2:.2f}"
                 )
+                self.core_magnetic_table.item(7, 3).setText(
+                    f"{result.le_mm:.2f}"
+                )
+                self.core_magnetic_table.item(8, 3).setText(
+                    f"{result.ve_mm3:.2f}"
+                )
+
 
             elif geometry == "EFD":
                 result = calculate("EFD", source_dimensions)
