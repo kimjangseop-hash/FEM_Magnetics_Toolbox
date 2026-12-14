@@ -11,7 +11,7 @@ winding-window/column rendering or IEC 63182.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import acos, asin, atan, cos, log, pi, sin, sqrt
+from math import acos, asin, atan, cos, isfinite, log, pi, sin, sqrt
 from typing import Mapping
 
 
@@ -30,10 +30,31 @@ class EffectiveParameters:
     pq_l_used_mm: float | None = None
 
 
+
 def _require(d: Mapping[str, float], *keys: str) -> None:
-    missing = [k for k in keys if k not in d or d[k] is None]
+    missing = [
+        k for k in keys
+        if k not in d or d[k] is None or d[k] == ""
+    ]
+
     if missing:
-        raise ValueError(f"Missing required dimension(s): {', '.join(missing)}")
+        raise ValueError(
+            f"Missing required dimension(s): {', '.join(missing)}"
+        )
+
+    for key in keys:
+        try:
+            value = float(d[key])
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"Dimension {key} must be a valid number."
+            ) from None
+
+        if not isfinite(value):
+            raise ValueError(
+                f"Dimension {key} must be finite."
+            )
+
 
 
 def _positive(name: str, value: float) -> float:
@@ -89,6 +110,22 @@ def calculate_ee(d: Mapping[str, float]) -> EffectiveParameters:
         float(d[k]) for k in ("A", "B", "C", "D", "E", "F")
     )
 
+    if C <= 0:
+        raise ValueError("EE dimension C must be greater than 0.")
+
+    if E <= 0:
+        raise ValueError("EE dimension E must be greater than 0.")
+
+    if B <= F:
+        raise ValueError("EE dimension B must be greater than F.")
+
+    if A <= D:
+        raise ValueError("EE dimension A must be greater than D.")
+
+    if D <= E:
+        raise ValueError("EE dimension D must be greater than E.")
+
+
     # PERI dimensions mapped to OpenMagnetics CorePieceE:
     # OpenMagnetics A, B, C, E, F, D
     # PERI         A, B, C, D, E, F
@@ -134,8 +171,9 @@ def calculate_ee(d: Mapping[str, float]) -> EffectiveParameters:
 
 
 
+
 def _round_post_lateral_leg_area(d: Mapping[str, float]) -> float:
-    """Calculate ER round-post lateral leg area using PERI dimensions."""
+    """Calculate ER/EQ round-post lateral leg area using PERI dimensions."""
 
     _require(d, "A", "C", "D")
 
@@ -144,25 +182,40 @@ def _round_post_lateral_leg_area(d: Mapping[str, float]) -> float:
     e = float(d["D"])
 
     _positive("C", c)
-    _positive("D (ER centre leg diameter)", e)
+    _positive("D (centre leg diameter)", e)
+
+    if c > e:
+        raise ValueError(
+            "Core thickness C must not exceed centre leg diameter D."
+        )
 
     g = float(d.get("G", 0) or 0)
-    aperture = (
-        g / 2
-        if g > 0
-        else e / 2 * cos(asin(c / e))
-    )
 
     if g > 0:
+        if g > e:
+            raise ValueError(
+                "EQ dimension G must not exceed centre leg diameter D."
+            )
+
+        aperture = g / 2
         theta = acos(aperture / (e / 2))
     else:
+        aperture = e / 2 * cos(asin(c / e))
         theta = asin(c / e)
 
     segment_area = (e / 2) ** 2 / 2 * (
         2 * theta - sin(2 * theta)
     )
 
-    return c * (a / 2 - aperture) - segment_area
+    area = c * (a / 2 - aperture) - segment_area
+
+    if area <= 0:
+        raise ValueError(
+            "Calculated round-post lateral leg area must be greater than 0."
+        )
+
+    return area
+
 
 
 
@@ -175,6 +228,22 @@ def calculate_er(d: Mapping[str, float]) -> EffectiveParameters:
     A, B, C, D, E, F = (
         float(d[k]) for k in ("A", "B", "C", "D", "E", "F")
     )
+
+    if C <= 0:
+        raise ValueError("ER dimension C must be greater than 0.")
+
+    if E <= 0:
+        raise ValueError("ER dimension E must be greater than 0.")
+    
+    if A <= 0:
+        raise ValueError("ER dimension A must be greater than 0.")
+
+    if B <= F:
+        raise ValueError("ER dimension B must be greater than F.")
+
+    if D <= E:
+        raise ValueError("ER dimension D must be greater than E.")
+    
 
     # PERI dimensions mapped to OpenMagnetics CorePieceEr:
     # OpenMagnetics A, B, C, E, F, D
@@ -223,6 +292,24 @@ def calculate_eq(d):
     A, B, C, D1, D2, E, F = (
         float(d[k]) for k in ("A", "B", "C", "D1", "D2", "E", "F")
     )
+
+    if C <= 0:
+        raise ValueError("EQ dimension C must be greater than 0.")
+
+    if A <= 0:
+        raise ValueError("EQ dimension A must be greater than 0.")
+
+    if E <= 0:
+        raise ValueError("EQ dimension E must be greater than 0.")
+
+    if B <= F:
+        raise ValueError("EQ dimension B must be greater than F.")
+
+    if D1 <= E:
+        raise ValueError("EQ dimension D1 must be greater than E.")
+
+    if D2 <= 0:
+        raise ValueError("EQ dimension D2 must be greater than 0.")
 
     # OpenMagnetics CorePieceEtd dimension mapping
     etd_dimensions = {
@@ -293,6 +380,30 @@ def calculate_efd(d: Mapping[str, float]) -> EffectiveParameters:
     if K < 0:
         raise ValueError("EFD dimension K must be 0 or greater.")
 
+    for name, value in (
+        ("A", A),
+        ("B", B),
+        ("C1", C1),
+        ("C2", C2),
+        ("D", D),
+        ("E", E),
+        ("F", F),
+    ):
+        if value <= 0:
+            raise ValueError(
+                f"EFD dimension {name} must be greater than 0."
+            )
+
+    if A <= D:
+        raise ValueError("EFD dimension A must be greater than D.")
+
+    if B <= F:
+        raise ValueError("EFD dimension B must be greater than F.")
+
+    if D <= E:
+        raise ValueError("EFD dimension D must be greater than E.")
+
+
     # --------------------------------------------------
     # Effective path lengths (PERI symbols)
     # --------------------------------------------------
@@ -311,6 +422,12 @@ def calculate_efd(d: Mapping[str, float]) -> EffectiveParameters:
     )
 
     lengths = [L1, L2, L3, L4, L5]
+
+    if any(length <= 0 for length in lengths):
+        raise ValueError(
+            "EFD calculated path lengths must be greater than 0."
+        )
+
 
     # --------------------------------------------------
     # Effective cross-sectional areas
@@ -369,6 +486,42 @@ def calculate_pq(d: Mapping[str, float]) -> EffectiveParameters:
         _require(d, "L")
         j, l = float(d["J"]), float(d["L"])
 
+    # PQ input dimension validation
+    for name, value in (
+        ("A", a),
+        ("B", b),
+        ("C", c),
+        ("D", dd),
+        ("E", e),
+        ("F", f),
+        ("G", g),
+    ):
+        if value <= 0:
+            raise ValueError(
+                f"PQ dimension {name} must be greater than 0."
+            )
+
+    if e <= g:
+        raise ValueError(
+            "PQ dimension E must be greater than G."
+        )
+
+    if e <= f:
+        raise ValueError(
+            "PQ dimension E must be greater than F."
+        )
+
+    if b <= dd:
+        raise ValueError(
+            "PQ dimension B must be greater than D."
+        )
+
+    if j <= 0 or l <= 0:
+        raise ValueError(
+            "PQ dimensions J and L must be greater than 0."
+        )
+
+
     beta = acos(g / e)
     alpha = atan(l / j)
     i_dim = e * sin(beta)
@@ -395,6 +548,17 @@ def calculate_pq(d: Mapping[str, float]) -> EffectiveParameters:
 
     areas = [a1, a3, a2, a4, a5]
     lengths = [l1, l2, l3, l4, l5]
+
+    if any(area <= 0 for area in areas):
+        raise ValueError(
+            "PQ calculated cross-sectional areas must be greater than 0."
+        )
+
+    if any(length <= 0 for length in lengths):
+        raise ValueError(
+            "PQ calculated path lengths must be greater than 0."
+        )
+
     c1 = sum(lengths[i] / areas[i] / 2 for i in range(5))
     c2 = sum(lengths[i] / (areas[i] ** 2) / 2 for i in range(5))
     return _finish(
