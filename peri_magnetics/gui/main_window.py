@@ -153,25 +153,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(subtitle)
 
         # 등록된 자성재료 수 확인
-        material_file = (
-            Path(__file__).resolve().parents[1]
-            / "data"
-            / "materials"
-            / "material_database.csv"
-        )
-
-        material_count = 0
-
-        if material_file.exists():
-            import csv
-
-            with open(
-                material_file,
-                "r",
-                encoding="utf-8-sig",
-                newline=""
-            ) as file:
-                material_count = sum(1 for row in csv.DictReader(file))
+        material_count = len(self.material_db.load_materials())
 
         # 현황 카드
         card_layout = QHBoxLayout()
@@ -447,51 +429,32 @@ class MainWindow(QMainWindow):
 
         layout.addWidget(table)
 
-        # CSV 데이터 읽기
-        if database_file.exists():
+        # Material Database 초기 데이터 로딩
+        materials = self.material_db.load_materials()
 
-            with open(
-                database_file,
-                "r",
-                encoding="utf-8-sig",
-                newline=""
-            ) as file:
+        table.setRowCount(len(materials))
 
-                reader = csv.DictReader(file)
-                materials = list(reader)
+        for row_index, material in enumerate(materials):
 
-            table.setRowCount(len(materials))
+            values = [
+                material["material_id"],
+                material["manufacturer"],
+                material["material_name"],
+                material["available_temperatures_C"],
+                material["data_source"],
+            ]
 
-            for row_index, material in enumerate(materials):
+            for column_index, value in enumerate(values):
+                table.setItem(
+                    row_index,
+                    column_index,
+                    QTableWidgetItem(str(value))
+                )
 
-                values = [
-                    material.get("material_id", ""),
-                    material.get("manufacturer", ""),
-                    material.get("material_name", ""),
-                    material.get("available_temperatures_C", ""),
-                    material.get("data_source", ""),
-                ]
+        status_text = f"등록된 자성재료: {len(materials)}개"
 
-                for column_index, value in enumerate(values):
-
-                    item = QTableWidgetItem(str(value))
-
-                    table.setItem(
-                        row_index,
-                        column_index,
-                        item
-                    )
-
-            status_text = (
-                f"등록된 자성재료: {len(materials)}개"
-            )
-           
-            self.material_status_label = QLabel(status_text)
-            layout.addWidget(self.material_status_label)
-
-        else:
-
-            status_text = "재료 데이터베이스 파일을 찾을 수 없습니다."
+        self.material_status_label = QLabel(status_text)
+        layout.addWidget(self.material_status_label)
 
         status = QLabel(status_text)
         status.setStyleSheet(
@@ -825,48 +788,36 @@ class MainWindow(QMainWindow):
             )
 
     
+
     def refresh_material_table(self):
 
-        import csv
-        from pathlib import Path
+        from peri_magnetics.models.material_database import MaterialDatabase
 
-        database_file = (
-            Path(__file__).resolve().parents[1]
-            / "data"
-            / "materials"
-            / "material_database.csv"
-        )
+        materials = self.material_db.load_materials()
 
-        with open(
-            database_file,
-            "r",
-            newline="",
-            encoding="utf-8-sig"
-        ) as file:
-            rows = list(csv.DictReader(file))
+        self.material_table.setRowCount(len(materials))
 
-        self.material_table.setRowCount(len(rows))
-
-        for row_index, row in enumerate(rows):
+        for row_index, material in enumerate(materials):
 
             values = [
-                row["material_id"],
-                row["manufacturer"],
-                row["material_name"],
-                row["available_temperatures_C"],
-                row["data_source"]
+                material["material_id"],
+                material["manufacturer"],
+                material["material_name"],
+                material["available_temperatures_C"],
+                material["data_source"]
             ]
 
             for column_index, value in enumerate(values):
                 self.material_table.setItem(
                     row_index,
                     column_index,
-                    QTableWidgetItem(value)
+                    QTableWidgetItem(str(value))
                 )
 
         self.material_status_label.setText(
-            f"등록된 자성재료: {len(rows)}개"
+            f"등록된 자성재료: {len(materials)}개"
         )
+
 
     
     def delete_selected_material(self):
@@ -890,11 +841,12 @@ class MainWindow(QMainWindow):
             row_index, 0
         ).text()
 
-        if material_id.strip().lower() == "tdk_pc40":
+        if material_id.strip().lower().startswith("bh_"):
             QMessageBox.warning(
                 self,
                 "Delete Material",
-                "기본 재료인 TDK_PC40은 삭제할 수 없습니다."
+                "통합 B-H 데이터베이스에 등록된 재료입니다.\n"
+                "원본 데이터 보호를 위해 GUI에서 삭제할 수 없습니다."
             )
             return
 
@@ -947,6 +899,23 @@ class MainWindow(QMainWindow):
                 != material_id.strip().lower()
             ]
 
+            # 다른 재료가 같은 B-H 파일을 사용하는지 확인
+            shared_file = any(
+                row.get("bh_data_file", "").strip()
+                == target["bh_data_file"].strip()
+                and row.get("material_id", "").strip().lower()
+                != material_id.strip().lower()
+                for row in rows
+            )
+
+            # B-H 파일 경로 확인
+            csv_file = (materials_dir / target["bh_data_file"]).resolve()
+
+            # materials 폴더 외부 파일 삭제 방지
+            if materials_dir.resolve() not in csv_file.parents:
+                raise ValueError("허용되지 않은 B-H 파일 경로입니다.")
+
+            # 등록 정보 저장
             with open(
                 database_file,
                 "w",
@@ -960,8 +929,8 @@ class MainWindow(QMainWindow):
                 writer.writeheader()
                 writer.writerows(remaining_rows)
 
-            csv_file = materials_dir / target["bh_data_file"]
-            if csv_file.exists():
+            # 다른 재료가 사용하지 않는 경우에만 B-H 파일 삭제
+            if csv_file.exists() and not shared_file:
                 csv_file.unlink()
 
             self.refresh_material_table()
@@ -998,6 +967,15 @@ class MainWindow(QMainWindow):
 
         row_index = selected_rows[0].row()
         material_id = self.material_table.item(row_index, 0).text()
+
+        if material_id.strip().lower().startswith("bh_"):
+            QMessageBox.warning(
+                self,
+                "재료 수정",
+                "통합 B-H 데이터베이스에 등록된 재료입니다.\n"
+                "원본 데이터 보호를 위해 GUI에서 수정할 수 없습니다."
+            )
+            return
 
         database_file = (
             Path(__file__).resolve().parents[1]
@@ -1081,18 +1059,105 @@ class MainWindow(QMainWindow):
             )
             return
 
+        properties_file = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "materials"
+            / "material_properties.csv"
+        )
+
+        old_manufacturer = target["manufacturer"].strip()
+        old_material_name = target["material_name"].strip()
+
+        # 물성 데이터 읽기
+        property_rows = []
+        property_fieldnames = []
+
+        if properties_file.exists():
+            with open(
+                properties_file,
+                "r",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                reader = csv.DictReader(file)
+                property_rows = list(reader)
+                property_fieldnames = reader.fieldnames
+
+        # 기존 제조사 + 재료명이 일치하는 물성 행 확인
+        property_matches = [
+            row for row in property_rows
+            if row["manufacturer"].strip().lower() == old_manufacturer.lower()
+            and row["material_name"].strip().lower() == old_material_name.lower()
+        ]
+
+        if len(property_matches) > 1:
+            QMessageBox.warning(
+                self,
+                "수정 오류",
+                "동일한 물성 데이터가 여러 건 존재합니다.\n"
+                "데이터 보호를 위해 수정을 취소합니다."
+            )
+            return
+
+        # 변경할 데이터 준비
         target["manufacturer"] = manufacturer
         target["material_name"] = material_name
 
-        with open(
-            database_file,
-            "w",
-            newline="",
-            encoding="utf-8-sig"
-        ) as file:
-            writer = csv.DictWriter(file, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(rows)
+        for property_row in property_matches:
+            property_row["manufacturer"] = manufacturer
+            property_row["material_name"] = material_name
+
+        # 원본 파일 백업
+        database_backup = database_file.read_bytes()
+        properties_backup = (
+            properties_file.read_bytes()
+            if properties_file.exists()
+            else None
+        )
+
+        try:
+            # Material Database 저장
+            with open(
+                database_file,
+                "w",
+                newline="",
+                encoding="utf-8-sig"
+            ) as file:
+                writer = csv.DictWriter(file, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(rows)
+
+            # Material Properties 저장
+            if property_matches:
+                with open(
+                    properties_file,
+                    "w",
+                    newline="",
+                    encoding="utf-8-sig"
+                ) as file:
+                    writer = csv.DictWriter(
+                        file,
+                        fieldnames=property_fieldnames
+                    )
+                    writer.writeheader()
+                    writer.writerows(property_rows)
+
+        except Exception as e:
+            # 오류 발생 시 두 파일 모두 원상 복구
+            database_file.write_bytes(database_backup)
+
+            if properties_backup is not None:
+                properties_file.write_bytes(properties_backup)
+
+            QMessageBox.critical(
+                self,
+                "저장 오류",
+                "재료 정보 저장에 실패했습니다.\n"
+                "원본 데이터를 복구했습니다.\n\n"
+                f"오류 내용: {e}"
+            )
+            return
 
         self.refresh_material_table()
 
@@ -1101,7 +1166,6 @@ class MainWindow(QMainWindow):
             "수정 완료",
             "재료 정보가 수정되었습니다."
         )
-
     
     def replace_material_csv(self):
 
@@ -1287,9 +1351,6 @@ class MainWindow(QMainWindow):
 
     def show_material_details(self):
 
-        from pathlib import Path
-        import csv
-
         selected_rows = self.material_table.selectionModel().selectedRows()
 
         if not selected_rows:
@@ -1301,54 +1362,37 @@ class MainWindow(QMainWindow):
             return
 
         row_index = selected_rows[0].row()
-
-        material_id = self.material_table.item(
-            row_index, 0
-        ).text()
-
-        materials_dir = (
-            Path(__file__).resolve().parents[1]
-            / "data"
-            / "materials"
-        )
-
-        database_file = materials_dir / "material_database.csv"
+        material_id = self.material_table.item(row_index, 0).text()
 
         try:
-            with open(
-                database_file,
-                "r",
-                newline="",
-                encoding="utf-8-sig"
-            ) as file:
-                rows = list(csv.DictReader(file))
+            material = self.material_db.get_material(material_id)
+            validation = self.material_db.validate_material(material_id)
 
-            material = next(
-                (
-                    row for row in rows
-                    if row["material_id"].strip().lower()
-                    == material_id.strip().lower()
-                ),
-                None
-            )
-
-            if material is None:
-                raise ValueError("재료 정보를 찾을 수 없습니다.")
-
-            csv_path = (
-                materials_dir / material["bh_data_file"]
-            )
+            csv_path = material["bh_data_path"]
 
             details = (
                 f"Material ID: {material['material_id']}\n"
                 f"Manufacturer: {material['manufacturer']}\n"
                 f"Material Name: {material['material_name']}\n"
                 f"Available Temperatures: "
-                f"{material['available_temperatures_C']} ℃\n"
+                f"{material['available_temperatures_C']} °C\n"
                 f"Data Source: {material['data_source']}\n"
                 f"B-H CSV File: {csv_path}\n"
-                f"File Exists: {csv_path.exists()}"
+                f"File Exists: {csv_path.exists()}\n\n"
+                f"===== B-H Validation =====\n"
+                f"Status: {validation['status']}\n"
+                f"Data Rows: {validation['data_rows']}\n"
+                f"Model: {validation.get('model', 'BHInterpolator')}\n"
             )
+
+            if "temperatures" in validation:
+                details += (
+                    f"Temperatures: {validation['temperatures']}\n"
+                    f"Branch Counts:\n"
+                )
+
+                for temp, counts in validation["branch_counts"].items():
+                    details += f"  {temp} °C: {counts}\n"
 
             QMessageBox.information(
                 self,
@@ -1371,48 +1415,32 @@ class MainWindow(QMainWindow):
             self.refresh_material_table()
             return
 
-        import csv
-        from pathlib import Path
-
-        database_file = (
-            Path(__file__).resolve().parents[1]
-            / "data"
-            / "materials"
-            / "material_database.csv"
-        )
-
-        with open(
-            database_file,
-            "r",
-            newline="",
-            encoding="utf-8-sig"
-        ) as file:
-            rows = list(csv.DictReader(file))
+        materials = self.material_db.load_materials()
 
         filtered_rows = [
-            row for row in rows
-            if keyword in row["material_id"].lower()
-            or keyword in row["manufacturer"].lower()
-            or keyword in row["material_name"].lower()
+            material for material in materials
+            if keyword in str(material["material_id"]).lower()
+            or keyword in str(material["manufacturer"]).lower()
+            or keyword in str(material["material_name"]).lower()
         ]
 
         self.material_table.setRowCount(len(filtered_rows))
 
-        for row_index, row in enumerate(filtered_rows):
+        for row_index, material in enumerate(filtered_rows):
 
             values = [
-                row["material_id"],
-                row["manufacturer"],
-                row["material_name"],
-                row["available_temperatures_C"],
-                row["data_source"]
+                material["material_id"],
+                material["manufacturer"],
+                material["material_name"],
+                material["available_temperatures_C"],
+                material["data_source"]
             ]
 
             for column_index, value in enumerate(values):
                 self.material_table.setItem(
                     row_index,
                     column_index,
-                    QTableWidgetItem(value)
+                    QTableWidgetItem(str(value))
                 )
 
         self.material_status_label.setText(
