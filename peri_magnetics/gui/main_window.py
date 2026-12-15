@@ -2383,7 +2383,7 @@ class MainWindow(QMainWindow):
             self.core_form_geometry.setCurrentText("EE")
             self.core_form_size.clear()
             self.core_form_part_number.clear()
-            self.core_form_manufacturer.setCurrentIndex(0)
+            self.core_form_manufacturer.setCurrentIndex(-1)
 
             self.rebuild_core_form_dimension_fields("EE")
 
@@ -2406,13 +2406,8 @@ class MainWindow(QMainWindow):
                 else source_core["manufacturer_part_number"]
             )
 
-            manufacturer_index = self.core_form_manufacturer.findData(
-                source_core["manufacturer_id"]
-            )
-
-            self.core_form_manufacturer.setCurrentIndex(
-                manufacturer_index
-            )
+            # Copy / Edit 모두 제조사 자동 선택하지 않음
+            self.core_form_manufacturer.setCurrentIndex(-1)
 
             self.rebuild_core_form_dimension_fields(
                 source_core["geometry"]
@@ -2666,6 +2661,19 @@ class MainWindow(QMainWindow):
             self.show_core_details(selected_core_id)
         else:
             self._selected_core_id = None
+
+            # Manufacturer Magnetic Properties 초기화
+            for row in range(10):
+                item = self.core_magnetic_table.item(row, 2)
+                if item:
+                    item.setText("-")
+
+            # Calculated Data 초기화
+            for row in range(6, 10):
+                item = self.core_magnetic_table.item(row, 3)
+                if item:
+                    item.setText("-")
+
             self.core_detail_material_combo.clear()
             
             manufacturer_combo = self.core_detail_manufacturer_combo
@@ -2768,16 +2776,32 @@ class MainWindow(QMainWindow):
         if not matching_core:
             return
 
-        # 제조사 자기 특성 데이터 표시
+        # 현재 선택된 Core ID 갱신
         core_id = matching_core["core_id"]
+        self._selected_core_id = core_id
 
+        # 현재 코어의 기본 재질 조회
+        self._refresh_core_detail_materials(
+            matching_core["manufacturer_id"]
+        )
+
+        material_combo = self.core_detail_material_combo
+        material_combo.blockSignals(True)
+        material_combo.setCurrentIndex(-1)
+        material_combo.blockSignals(False)
+
+        self._selected_material_id = None
+
+        # 제조사 자기 특성 데이터 표시
+   
         property_row_map = {
             "Ae": 6,
             "le": 7,
             "Ve": 8,
+            "AL": 9,
         }
 
-        for row in (6, 7, 8):
+        for row in (6, 7, 8, 9):
             self.core_magnetic_table.item(row, 2).setText("-")
 
         core_properties = self.core_db.get_core_magnetic_properties(
@@ -2829,7 +2853,10 @@ class MainWindow(QMainWindow):
             )
 
         self._update_calculated_magnetic_properties(
-            geometry, source_dimensions, matching_core["core_id"]
+            geometry,
+            source_dimensions,
+            core_id,
+            self._selected_material_id
         )
 
     def _on_detail_material_changed(self, index):
@@ -2846,8 +2873,8 @@ class MainWindow(QMainWindow):
 
         self._selected_material_id = material_id
 
-        # 제조사 데이터 표시값 초기화
-        for row in range(self.core_magnetic_table.rowCount()):
+        # 재질 제조사 데이터(μi, Bsat, Hsat)만 초기화
+        for row in range(6):
             item = self.core_magnetic_table.item(row, 2)
             if item:
                 item.setText("-")
@@ -2917,6 +2944,37 @@ class MainWindow(QMainWindow):
             if hsat else "-"
         )
 
+        # 현재 선택된 코어의 계산 데이터 갱신
+        core_id = self._selected_core_id
+
+        if not core_id:
+            return
+
+        core = next(
+            (
+                item for item in self.core_db.get_cores()
+                if item["core_id"] == core_id
+            ),
+            None
+        )
+
+        if not core:
+            return
+
+        geometry = core["geometry"].upper()
+
+        source_dimensions = {
+            item["dimension_code"]: item["dimension_value"]
+            for item in self.core_db.get_core_dimensions(core_id)
+        }
+
+        self._update_calculated_magnetic_properties(
+            geometry,
+            source_dimensions,
+            core_id,
+            material_id
+        )
+
 
     def _on_magnetic_temperature_changed(self, index):
 
@@ -2949,11 +3007,11 @@ class MainWindow(QMainWindow):
             )
 
     def _update_calculated_magnetic_properties(
-        self, geometry, source_dimensions, core_id=None
+    self, geometry, source_dimensions, core_id=None, material_id=None
     ):
 
         # Calculated Data 초기화
-        for row in (6, 7, 8):
+        for row in (6, 7, 8, 9):
             self.core_magnetic_table.item(row, 3).setText("-")
 
         # 치수 데이터가 없는 코어는 계산 생략
@@ -3047,6 +3105,44 @@ class MainWindow(QMainWindow):
                     f"{result.ve_mm3:.2f}"
                 )
 
+            # Calculated AL 계산 (Ungapped Core)
+            if material_id:
+                material_info = self.material_db.get_material(
+                    material_id
+                )
+
+                if material_info:
+                    property_data = (
+                        self.material_db.get_material_property(
+                            material_info["manufacturer"],
+                            material_info["material_name"]
+                        )
+                    )
+
+                    if property_data:
+                        mu_i = property_data.get(
+                            "initial_permeability", ""
+                        )
+
+                        if mu_i not in ("", None):
+                            mu_i = float(mu_i)
+
+                            if (
+                                mu_i > 0
+                                and result.ae_mm2 > 0
+                                and result.le_mm > 0
+                            ):
+                                al_value = (
+                                    1.2566370614
+                                    * mu_i
+                                    * result.ae_mm2
+                                    / result.le_mm
+                                )
+
+                                self.core_magnetic_table.item(
+                                    9, 3
+                                ).setText(f"{al_value:.2f}")
+
         except (KeyError, ValueError, TypeError) as exc:
             print(
                 f"[Core Calculation Error] {core_id or geometry}: {exc}"
@@ -3093,8 +3189,7 @@ class MainWindow(QMainWindow):
                 manufacturer["manufacturer_id"]
             )
 
-        manufacturer_index = combo.findData(manufacturer_id)
-        combo.setCurrentIndex(manufacturer_index)
+        combo.setCurrentIndex(-1)
 
         combo.blockSignals(False)
 
@@ -3190,88 +3285,17 @@ class MainWindow(QMainWindow):
         for row in range(9):
             self.core_magnetic_table.item(row, 2).setText("-")
 
-        # 현재 Core에 연결된 기본 재질 검색
-        core_materials = self.core_db.get_core_materials(core_id)
+        # 재질은 자동 선택하지 않음
+        material_combo = self.core_detail_material_combo
+        material_combo.blockSignals(True)
+        material_combo.setCurrentIndex(-1)
+        material_combo.blockSignals(False)
 
-        default_mapping = next(
-            (
-                item for item in core_materials
-                if item["is_default"].strip().lower() == "true"
-            ),
-            None
-        )
+        self._selected_material_id = None
 
-        if default_mapping:
-
-            material_id = default_mapping["material_id"]
-
-            material_info = self.material_db.get_material(
-                material_id
-            )
-
-            if material_info:
-
-                manufacturer = material_info["manufacturer"]
-                material_name = material_info["material_name"]
-
-                property_data = self.material_db.get_material_property(
-                    manufacturer,
-                    material_name
-                )
-
-                if property_data:
-
-                    # Initial Permeability (μi)
-                    mu_i = property_data.get(
-                        "initial_permeability", ""
-                    )
-
-                    if mu_i:
-                        mu_text = f"{float(mu_i):g}"
-
-                        self.core_magnetic_table.item(0, 2).setText(
-                            mu_text
-                        )
-                        self.core_magnetic_table.item(1, 2).setText(
-                            mu_text
-                        )
-
-
-                    # Saturation Flux Density (Bsat)
-                    # CSV unit: mT → Table unit: T
-                    b25 = property_data.get(
-                        "saturation_flux_density_25C_mT", ""
-                    )
-
-                    b100 = property_data.get(
-                        "saturation_flux_density_100C_mT", ""
-                    )
-
-                    if b25:
-                        self.core_magnetic_table.item(2, 2).setText(
-                            f"{float(b25) / 1000:.3f}"
-                        )
-
-                    if b100:
-                        self.core_magnetic_table.item(3, 2).setText(
-                            f"{float(b100) / 1000:.3f}"
-                        )
-
-                    # Saturation Field Strength (Hsat)
-                    # Manufacturer provides one common value
-                    hsat = property_data.get(
-                        "saturation_field_strength_Apm", ""
-                    )
-
-                    if hsat:
-                        hsat_text = f"{float(hsat):g}"
-
-                        self.core_magnetic_table.item(4, 2).setText(
-                            hsat_text
-                        )
-                        self.core_magnetic_table.item(5, 2).setText(
-                            hsat_text
-                        )
+        # 재질 제조사 데이터 초기화
+        for row in range(6):
+            self.core_magnetic_table.item(row, 2).setText("-")
 
 
         # Core Manufacturer Magnetic Properties
@@ -3279,10 +3303,14 @@ class MainWindow(QMainWindow):
             core_id
         )
 
+        for row in (6, 7, 8, 9):
+            self.core_magnetic_table.item(row, 2).setText("-")
+
         property_row_map = {
             "Ae": 6,
             "le": 7,
             "Ve": 8,
+            "AL": 9,
         }
 
         for property_data in core_properties:
@@ -3304,21 +3332,14 @@ class MainWindow(QMainWindow):
                     row, 2
                 ).setText(str(manufacturer_value))
 
-        for row in (6, 7, 8):
-            item = self.core_magnetic_table.item(row, 2)
-            print(
-                f"[DEBUG] Row {row}:",
-                "text =", repr(item.text()) if item else None,
-                "hidden =", self.core_magnetic_table.isRowHidden(row),
-                "height =", self.core_magnetic_table.rowHeight(row),
-                "rect =", self.core_magnetic_table.visualItemRect(item) if item else None
-            )
-
         # ---------------------------------------------------------
         # Calculated Magnetic Properties
         # ---------------------------------------------------------
         self._update_calculated_magnetic_properties(
-            geometry, source_dimensions, core_id
+            geometry,
+            source_dimensions,
+            core_id,
+            self._selected_material_id
         )
 
         self.core_right_stack.setCurrentWidget(self.core_detail_page)
@@ -3361,22 +3382,27 @@ class MainWindow(QMainWindow):
         ve_input = QLineEdit(
             str(existing_values.get("Ve", ""))
         )
+        al_input = QLineEdit(
+            str(existing_values.get("AL", ""))
+        )
 
         ae_input.setPlaceholderText("mm²")
         le_input.setPlaceholderText("mm")
         ve_input.setPlaceholderText("mm³")
+        al_input.setPlaceholderText("nH/N²")
 
         form_layout.addRow("Effective Area (Ae):", ae_input)
         form_layout.addRow("Effective Length (le):", le_input)
         form_layout.addRow("Core Volume (Ve):", ve_input)
+        form_layout.addRow("Inductance Factor (AL):", al_input)
 
         layout.addLayout(form_layout)
 
-        
         delete_code_combo = QComboBox()
         delete_code_combo.addItem("Effective Area (Ae)", "Ae")
         delete_code_combo.addItem("Effective Length (le)", "le")
         delete_code_combo.addItem("Core Volume (Ve)", "Ve")
+        delete_code_combo.addItem("Inductance Factor (AL)", "AL")
 
         delete_button = QPushButton("Delete Selected Data")
 
@@ -3414,6 +3440,7 @@ class MainWindow(QMainWindow):
                     "Ae": ae_input,
                     "le": le_input,
                     "Ve": ve_input,
+                    "AL": al_input,
                 }
 
                 input_map[property_code].clear()
@@ -3422,6 +3449,7 @@ class MainWindow(QMainWindow):
                     "Ae": 6,
                     "le": 7,
                     "Ve": 8,
+                    "AL": 9,
                 }
 
                 self.core_magnetic_table.item(
@@ -3467,6 +3495,7 @@ class MainWindow(QMainWindow):
             "Ae": ae_input.text().strip(),
             "le": le_input.text().strip(),
             "Ve": ve_input.text().strip(),
+            "AL": al_input.text().strip(),
         }
 
         try:
@@ -3483,6 +3512,7 @@ class MainWindow(QMainWindow):
                 "Ae": "mm²",
                 "le": "mm",
                 "Ve": "mm³",
+                "AL": "nH/N²",
             }
 
             manufacturer_properties = {
@@ -3513,6 +3543,7 @@ class MainWindow(QMainWindow):
             6: "Ae",
             7: "le",
             8: "Ve",
+            9: "AL",
         }.items():
             value = properties[code]
             self.core_magnetic_table.item(row, 2).setText(
@@ -3648,10 +3679,10 @@ class MainWindow(QMainWindow):
         manufacturer_id = self.core_form_manufacturer.currentData()
         part_number = self.core_form_part_number.text().strip()
 
-        if not nominal_size or not manufacturer_id or not part_number:
+        if not nominal_size or not part_number:
             QMessageBox.warning(
                 self, "Input Error",
-                "Nominal Size, Manufacturer and Part Number are required."
+                "Nominal Size and Part Number are required."
             )
             return
 
@@ -3686,10 +3717,20 @@ class MainWindow(QMainWindow):
                     f"{code} must be a numeric value."
                 )
                 return
-            if number <= 0:
+            # EFD의 q와 K는 0 허용, 음수만 금지
+            if geometry.strip().upper() == "EFD" and code.strip().lower() in ("q", "k"):
+                invalid = number < 0
+            else:
+                invalid = number <= 0
+
+            if invalid:
                 QMessageBox.warning(
                     self, "Input Error",
-                    f"{code} must be greater than zero."
+                    (
+                        f"{code} must be zero or greater."
+                        if geometry.strip().upper() == "EFD" and code.strip().lower() in ("q", "k")
+                        else f"{code} must be greater than zero."
+                    )
                 )
                 return
             has_dimension = True
@@ -3777,6 +3818,9 @@ class MainWindow(QMainWindow):
                             default_assigned = True
 
         except Exception as error:
+            import traceback
+            traceback.print_exc()
+
             # Roll back a newly created core if a later save step fails.
             if created_core is not None:
                 try:

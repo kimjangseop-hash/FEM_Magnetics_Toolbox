@@ -1,6 +1,5 @@
 ﻿core_id,material_id,is_default,notes
 CORE002,TDK_PC40,1,Initial default material
-CORE004,TDK_PC40,1,Initial default material
 CORE005,TDK_PC40,1,Initial default material
 CORE006,TDK_PC40,1,Initial default material
 CORE007,TDK_PC40,1,Initial default material
@@ -13,3 +12,5 @@ CORE013,TDK_PC40,1,Initial default material
 CORE014,TDK_PC40,1,Initial default material
 CORE015,TDK_PC40,1,Initial default material
 CORE016,TDK_PC40,1,
+CORE023,TDK_PC40,True,
+CORE024,TDK_PC40,True,

@@ -398,9 +398,26 @@ class CoreDatabase:
                     f"{dimension_code} must be a numeric value."
                 )
 
-            if numeric_value <= 0:
+            # EFD의 q와 K는 0 허용, 음수만 금지
+            if (
+                dimension_code.strip().lower() in ("q", "k")
+                and any(
+                    core["core_id"] == core_id
+                    and core["geometry"].upper() == "EFD"
+                    for core in self.cores
+                )
+            ):
+                invalid = numeric_value < 0
+            else:
+                invalid = numeric_value <= 0
+
+            if invalid:
                 raise ValueError(
-                    f"{dimension_code} must be greater than zero."
+                    (
+                        f"{dimension_code} must be zero or greater."
+                        if dimension_code.strip().lower() in ("q", "k")
+                        else f"{dimension_code} must be greater than zero."
+                    )
                 )
 
             new_dimensions.append({
@@ -572,7 +589,7 @@ class CoreDatabase:
         core_type = core_type.strip()
         geometry = geometry.strip()
         nominal_size = nominal_size.strip()
-        manufacturer_id = manufacturer_id.strip()
+        manufacturer_id = (manufacturer_id or "").strip()
         manufacturer_part_number = manufacturer_part_number.strip()
 
         if core_type not in ["Standard", "Custom"]:
@@ -583,9 +600,6 @@ class CoreDatabase:
 
         if not nominal_size:
             raise ValueError("Nominal size is required.")
-
-        if not manufacturer_id:
-            raise ValueError("Manufacturer is required.")
 
         if not manufacturer_part_number:
             raise ValueError("Manufacturer Part Number is required.")
@@ -683,7 +697,7 @@ class CoreDatabase:
         core_type = core_type.strip()
         geometry = geometry.strip()
         nominal_size = nominal_size.strip()
-        manufacturer_id = manufacturer_id.strip()
+        manufacturer_id = (manufacturer_id or "").strip()
         manufacturer_part_number = manufacturer_part_number.strip()
 
         if core_type not in ["Standard", "Custom"]:
@@ -692,10 +706,11 @@ class CoreDatabase:
         if not all([
             geometry,
             nominal_size,
-            manufacturer_id,
             manufacturer_part_number
         ]):
-            raise ValueError("All core fields are required.")
+            raise ValueError(
+                "Geometry, Nominal Size and Manufacturer Part Number are required."
+            )
 
         target_core = None
 
